@@ -107,6 +107,9 @@
                 <router-link to="/app/thl-shot" class="link-featured">
                   糖葫芦截屏 <span class="sub-pill">macOS</span>
                 </router-link>
+                <router-link to="/app/thl-ntfs" class="link-featured">
+                  THLNTFS <span class="sub-pill">macOS</span>
+                </router-link>
                 <router-link to="/app/thl-markdown">糖葫芦墨记</router-link>
                 <router-link to="/app/thl-play">糖葫芦享屏</router-link>
                 <router-link to="/app/thl-browser">糖葫芦浏览器</router-link>
@@ -129,6 +132,7 @@
             <div class="privacy-link-list">
               <router-link to="/privacy/thl-dance">糖葫芦Dance 隐私政策</router-link>
               <router-link to="/privacy/thl-shot">截屏隐私政策</router-link>
+              <router-link to="/privacy/thl-ntfs">THLNTFS 隐私政策</router-link>
               <router-link to="/privacy/thl-markdown">墨记隐私政策</router-link>
               <router-link to="/privacy/thl-browser">浏览器隐私政策</router-link>
               <router-link to="/privacy/thl-screen">投屏隐私政策</router-link>

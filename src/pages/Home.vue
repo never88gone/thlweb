@@ -253,6 +253,17 @@ const baseProducts = [
     badge: 'Mac 精品'
   },
   {
+    id: 'thl-ntfs',
+    name: 'THLNTFS',
+    desc: '基于 Apple FSKit 与纯 Rust 引擎的 macOS 原生 NTFS 外置磁盘读写工具，100% App Sandbox 合规，免关闭 SIP。',
+    img: new URL('../assets/ntfs/logo.png', import.meta.url).href,
+    bg: 'bg-gradient-ntfs',
+    platforms: ['macOS'],
+    categories: ['macos'],
+    tags: ['Apple FSKit', '纯 Rust 引擎', '纯沙盒免 SIP', 'IOKit 吞吐监控'],
+    badge: 'Mac 新品'
+  },
+  {
     id: 'thl-markdown',
     name: '糖葫芦墨记',
     desc: '落笔生墨，文以载道。融合东方文人雅致与现代异构渲染技术的高性能 Markdown 写作与排版套件。',
@@ -825,6 +836,7 @@ onUnmounted(() => {
 .bg-gradient-pink { background: radial-gradient(circle at 50% 50%, #ec4899 0%, #4c1d95 65%, #0d0b0a 100%); }
 .bg-gradient-markdown { background: radial-gradient(circle at 50% 50%, #8b5cf6 0%, #2e1065 65%, #0d0b0a 100%); }
 .bg-gradient-shot { background: radial-gradient(circle at 50% 50%, #0284c7 0%, #0c4a6e 65%, #0d0b0a 100%); }
+.bg-gradient-ntfs { background: radial-gradient(circle at 50% 50%, #2563eb 0%, #172554 65%, #0d0b0a 100%); }
 .bg-gradient-dance {
   overflow: hidden;
   background:

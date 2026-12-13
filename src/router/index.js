@@ -57,6 +57,18 @@ const routes = [
     redirect: '/privacy/thl-shot'
   },
   {
+    path: '/thlntfs',
+    redirect: '/app/thl-ntfs'
+  },
+  {
+    path: '/thlntfs/privacy',
+    redirect: '/privacy/thl-ntfs'
+  },
+  {
+    path: '/thl-ntfs/privacy',
+    redirect: '/privacy/thl-ntfs'
+  },
+  {
     path: '/testflight',
     name: 'TestFlightApply',
     component: () => import('../pages/TestFlightApply.vue')

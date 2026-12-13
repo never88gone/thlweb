@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "npm run build && node scripts/verify-thldance.mjs && node scripts/verify-thlshot.mjs"
+    "test": "npm run build && node scripts/verify-thldance.mjs && node scripts/verify-thlshot.mjs && node scripts/verify-thlntfs.mjs"
   },
   "dependencies": {
     "jose": "^6.2.9",

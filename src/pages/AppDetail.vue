@@ -88,6 +88,7 @@
         <DytvReadme v-if="$route.params.appid === 'thl-dytv'" />
         <RemoteReadme v-if="$route.params.appid === 'thl-remote'" />
         <ShotReadme v-if="$route.params.appid === 'thl-shot'" />
+        <NtfsReadme v-if="$route.params.appid === 'thl-ntfs'" />
       </div>
     </div>
   </div>
@@ -107,6 +108,7 @@ import SendReadme from '../components/SendReadme.vue'
 import DytvReadme from '../components/DytvReadme.vue'
 import RemoteReadme from '../components/RemoteReadme.vue'
 import ShotReadme from '../components/ShotReadme.vue'
+import NtfsReadme from '../components/NtfsReadme.vue'
 
 const route = useRoute()
 
@@ -231,6 +233,16 @@ const APP_META = {
       { title: '平滑滚动长拼图', detail: '滚轮平滑驱动，智能去除重复重叠区域，为长网页、代码与长文档毫秒级生成无缝高清长图。', iconPath: ICON_PLAY },
       { title: '中英文 OCR 与系统翻译', detail: '使用 Apple Vision 在本机识别简体中文、繁体中文和英文；翻译调用 macOS Translation，缺少语言模型时由系统提示下载。', iconPath: ICON_DB }
     ]
+  },
+  'thl-ntfs': {
+    name: 'THLNTFS',
+    desc: '专为 macOS 15.4 及以上版本打造的原生 NTFS 外置磁盘读写与管理工具。依托 Apple FSKit 与纯 Rust 引擎，全沙盒安全运行，无需关闭 SIP。',
+    features: [
+      { title: 'Apple FSKit 原生框架', detail: '以独立用户态扩展模块接管 NTFS 外置卷读写，杜绝传统 KEXT 内核崩溃风险，全面适配 App Sandbox。', iconPath: ICON_MODE },
+      { title: '纯 Rust 内存安全引擎', detail: '支持 MFT 主文件表解析、B-Tree 目录索引、动态扩展簇链以及干净同步落盘与脏日志保护降级。', iconPath: ICON_DB },
+      { title: '真实硬件参数与 I/O 监控', detail: '基于 IOKit 与 DiskArbitration 展示真实 MBR/GPT 分区图谱、实时读写速度与物理存储设备参数。', iconPath: ICON_PLAY },
+      { title: '沙盒合规的磁盘管理', detail: '通过系统 NSOpenPanel 目录授权安全修改卷标与 Spotlight 控制文件，一键定位访达、推出或联动系统磁盘工具。', iconPath: ICON_UI }
+    ]
   }
 }
 
@@ -243,6 +255,7 @@ const currentFeatures = computed(() => {
 })
 
 const PLATFORM_MAP = {
+  'thl-ntfs': 'macOS 15.4+',
   'thl-shot': 'macOS 15+',
   'thl-markdown': 'macOS / iPadOS · 异构渲染',
   'thl-dance': 'Apple TV · iPhone · Apple Watch',

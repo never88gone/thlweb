@@ -481,6 +481,39 @@ const PRIVACY_DATA = {
         ]
       }
     ]
+  },
+  'thl-ntfs': {
+    name: 'THLNTFS',
+    updatedAt: '2026年12月13日',
+    contactEmail: 'support@thltv.com',
+    badges: ['适用于 macOS 15.4+', '纯本地沙盒 FSKit 架构', '无广告·无账号·零网络上报'],
+    intro: 'THLNTFS 是一款严格运行在 macOS App Sandbox 内的本地 NTFS 磁盘读写与管理工具。应用不需要注册账号，不包含广告或跟踪 SDK，也不会读取上传您的磁盘数据或个人身份信息。',
+    sections: [
+      {
+        title: '纯本地磁盘识别与 FSKit 扩展机制',
+        paragraphs: [
+          'THLNTFS 通过 Apple 原生 FSKit 扩展模块（THLNTFSFileSystem.appex）在本地用户态沙盒空间挂载和读写您的 NTFS 外置硬盘与 U 盘。',
+          '通过 Apple IOKit 与 DiskArbitration 读取的设备名称、容量、分区表布局和实时块设备 I/O 统计信息仅用于主窗口可视化呈现，不会联网发送至任何服务器。'
+        ]
+      },
+      {
+        title: '用户选定目录授权（NSOpenPanel）',
+        paragraphs: [
+          '仅当您在应用内主动点击修改 NTFS 卷标名称或切换 `.metadata_never_index`（Spotlight 索引控制）时，系统才会调起标准 NSOpenPanel 文件夹授权面板由您亲自确认。',
+          '由此生成的 Security-Scoped Bookmark 安全书签与界面语言、通知偏好仅本地保存于本机沙盒的 UserDefaults 中，随时可移除。'
+        ],
+        list: [
+          { label: '系统磁盘工具联动', detail: '底层抹掉格式化与急救检查功能由系统自带「磁盘工具」接管，本应用不请求 Root 提权，也不安装内核扩展（KEXT）。' },
+          { label: 'Apple 隐私清单合规', detail: '主程序与 FSKit 扩展均内置 PrivacyInfo.xcprivacy，明确声明仅在本地使用 UserDefaults（CA92.1）与磁盘可用空间接口（85F4.1 / E174.1）。' }
+        ]
+      },
+      {
+        title: '联系我们',
+        paragraphs: [
+          '如对本隐私政策、Mac App Store 审核合规或应用行为有任何疑问，请联系 support@thltv.com，或在开源仓库 github.com/never88gone/thlntfs 提交 Issue。'
+        ]
+      }
+    ]
   }
 }
 

@@ -219,6 +219,7 @@ const props = defineProps({
 const APP_LIST = [
   { id: 'thl-dance',    name: '糖葫芦Dance',   icon: '💃' },
   { id: 'thl-shot',     name: '糖葫芦截屏',   icon: '📸' },
+  { id: 'thl-ntfs',     name: 'THLNTFS',      icon: '💾' },
   { id: 'thl-markdown', name: '糖葫芦墨记',   icon: '📝' },
   { id: 'thl-browser',  name: '糖葫芦浏览器', icon: '🌐' },
   { id: 'thl-screen',   name: '糖葫芦投屏',   icon: '📡' },
@@ -235,6 +236,7 @@ function getAppImage(id) {
   const map = {
     'thl-dance': new URL('../assets/dance/app-icon.jpg', import.meta.url).href,
     'thl-shot': new URL('../assets/shot/logo.png', import.meta.url).href,
+    'thl-ntfs': new URL('../assets/ntfs/logo.png', import.meta.url).href,
     'thl-markdown': new URL('../assets/markdown/logo.png', import.meta.url).href,
     'thl-browser': new URL('../assets/thlbrowser.png', import.meta.url).href,
     'thl-screen': new URL('../assets/thlairplay.png', import.meta.url).href,
