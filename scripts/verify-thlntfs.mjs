@@ -44,7 +44,7 @@ assert.ok(appDetail.includes("'thl-ntfs': 'macOS 15.4+'"), 'AppDetail.vue must m
 
 // 5. 验证 NtfsReadme.vue 核心内容
 const ntfsReadme = await source('src/components/NtfsReadme.vue')
-for (const phrase of ['Apple 原生 FSKit', '纯 Rust', 'App Sandbox', '磁盘工具']) {
+for (const phrase of ['Apple 原生 FSKit', '纯 Rust', 'App Sandbox', '磁盘工具', 'https://testflight.apple.com/join/M4m7u1uJ']) {
   assert.ok(ntfsReadme.includes(phrase), `NtfsReadme.vue missing: ${phrase}`)
 }
 

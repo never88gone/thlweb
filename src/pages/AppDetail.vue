@@ -271,7 +271,8 @@ const PLATFORM_MAP = {
 }
 
 const PUBLIC_TF_MAP = {
-  'thl-browser': 'https://testflight.apple.com/join/WpRhUUyp'
+  'thl-browser': 'https://testflight.apple.com/join/WpRhUUyp',
+  'thl-ntfs': 'https://testflight.apple.com/join/M4m7u1uJ'
 }
 
 const currentPublicTfLink = computed(() => {

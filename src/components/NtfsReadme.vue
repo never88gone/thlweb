@@ -10,9 +10,9 @@
           全面运行于 App Sandbox 沙箱内，无需关闭系统完整性保护（SIP）或安装传统内核扩展（KEXT），即插即用稳定读写 Windows NTFS 外置磁盘。
         </p>
         <div class="download-options">
-          <router-link :to="{ path: '/testflight', query: { app_id: 'thl-ntfs' } }" class="tf-badge">
-            <span class="icon"></span> 申请加入 TestFlight / Mac App Store 体验
-          </router-link>
+          <a href="https://testflight.apple.com/join/M4m7u1uJ" target="_blank" rel="noopener noreferrer" class="tf-badge">
+            <span class="icon"></span> 加入 TestFlight 公测体验
+          </a>
           <a href="https://github.com/never88gone/thlntfs" target="_blank" rel="noopener noreferrer" class="store-badge bg-black">
             <span class="store-icon">⌥</span>
             <div class="store-text">
