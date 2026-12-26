@@ -7,9 +7,9 @@
     </div>
     
     <div v-else-if="error" class="error-panel glass-card reveal active">
-      <h3>加载错误</h3>
+      <h3>{{ pick('加载错误', 'Loading Error') }}</h3>
       <p>{{ error }}</p>
-      <router-link to="/" class="btn-primary mt-4">返回主页</router-link>
+      <router-link to="/" class="btn-primary mt-4">{{ pick('返回主页', 'Back to Home') }}</router-link>
     </div>
 
     <div v-else class="detail-container">
@@ -17,17 +17,17 @@
       <section class="app-hero">
         <!-- Breadcrumb & Back Link -->
         <div class="nav-breadcrumbs reveal">
-          <router-link to="/" class="breadcrumb-item">首页</router-link>
+          <router-link to="/" class="breadcrumb-item">{{ pick('首页', 'Home') }}</router-link>
           <span class="breadcrumb-sep">/</span>
-          <router-link to="/#products" class="breadcrumb-item">产品矩阵</router-link>
+          <router-link to="/#products" class="breadcrumb-item">{{ pick('产品矩阵', 'Products') }}</router-link>
           <span class="breadcrumb-sep">/</span>
-          <span class="breadcrumb-current">{{ currentApp.app_name }}</span>
+          <span class="breadcrumb-current">{{ isEn ? currentApp.app_name_en : currentApp.app_name }}</span>
         </div>
         
         <div class="hero-content">
           <div class="app-title-row reveal" style="transition-delay: 0.1s">
             <h1 class="display-text">
-              <span class="gradient-text">{{ currentApp.app_name }}</span>
+              <span class="gradient-text">{{ isEn ? currentApp.app_name_en : currentApp.app_name }}</span>
             </h1>
             <span v-if="appPlatformTag" class="detail-platform-tag">{{ appPlatformTag }}</span>
           </div>
@@ -45,16 +45,16 @@
               class="btn-primary tf-apply-btn"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-              <span>加入 TestFlight 内测</span>
+              <span>{{ pick('加入 TestFlight 内测', 'Join TestFlight Beta') }}</span>
             </a>
             <router-link v-else :to="{ path: '/testflight', query: { app_id: $route.params.appid } }" class="btn-primary tf-apply-btn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-              <span>申请 TestFlight 内测</span>
+              <span>{{ pick('申请 TestFlight 内测', 'Apply for TestFlight') }}</span>
             </router-link>
 
             <router-link :to="`/privacy/${$route.params.appid}`" class="privacy-btn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span>隐私政策声明</span>
+              <span>{{ pick('隐私政策声明', 'Privacy Policy') }}</span>
             </router-link>
           </div>
         </div>
@@ -62,15 +62,15 @@
 
       <!-- App Highlights Showcase -->
       <section class="info-section" v-if="currentFeatures.length > 0">
-        <h2 class="section-title reveal">核心功能与架构特性</h2>
+        <h2 class="section-title reveal">{{ pick('核心功能与架构特性', 'Core Features & Architecture') }}</h2>
         
         <div class="features-grid">
           <div v-for="(feat, index) in currentFeatures" :key="index" class="feature-card glass-card reveal" :style="{ 'transition-delay': (0.1 * (index + 1)) + 's' }">
              <div class="feature-icon bg-gradient-accent">
                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="feat.iconPath"></path></svg>
              </div>
-             <h3 class="display-text">{{ feat.title }}</h3>
-             <p>{{ feat.detail }}</p>
+             <h3 class="display-text">{{ isEn ? feat.titleEn : feat.title }}</h3>
+             <p>{{ isEn ? feat.detailEn : feat.detail }}</p>
           </div>
         </div>
       </section>
@@ -97,6 +97,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch, computed, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from '../i18n'
 import MarkdownReadme from '../components/MarkdownReadme.vue'
 import BrowserReadme from '../components/BrowserReadme.vue'
 import ScreenReadme from '../components/ScreenReadme.vue'
@@ -111,6 +112,7 @@ import ShotReadme from '../components/ShotReadme.vue'
 import NtfsReadme from '../components/NtfsReadme.vue'
 
 const route = useRoute()
+const { isEn, pick } = useI18n()
 
 const loading = ref(true)
 const error = ref('')
@@ -127,127 +129,153 @@ const ICON_DB = "M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0-2.21 3.582-4 8-4s
 const APP_META = {
   'thl-markdown': {
     name: '糖葫芦墨记',
+    nameEn: 'THLMoji (Tanghulu Notes)',
     desc: '落笔生墨，文以载道。融合东方文人雅致与现代异构渲染技术的高性能 Markdown 写作与排版套件。',
+    descEn: 'A high-performance Markdown writing and typesetting suite blending Eastern literary aesthetics with modern heterogeneous rendering.',
     features: [
-      { title: '独创·墨记雅卡', detail: '一键提取段落生成东方美学知识卡片，内置宣纸松烟、竹青、泥金等主题，支持印章与高清无损导出。', iconPath: ICON_UI },
-      { title: '独创·思维脉络看板', detail: '智能解析多层级标题自动生成拓扑脑图，支持节点折叠、字数热度感知与正文双向联动跳转。', iconPath: ICON_MODE },
-      { title: '独创·多维深度透视仪', detail: '加权阅读时长预估、语法与图表要素可视化分布、文档结构健康度评分与专业透视报告。', iconPath: ICON_PLAY },
-      { title: '独创·双轨高保真导出', detail: '物理隔离深色编辑界面与出版级白底排版，消除深色 PDF 污染，高保真输出 PDF、Word、HTML 与长图。', iconPath: ICON_DB }
+      { title: '独创·墨记雅卡', titleEn: 'Signature Knowledge Cards', detail: '一键提取段落生成东方美学知识卡片，内置宣纸松烟、竹青、泥金等主题，支持印章与高清无损导出。', detailEn: 'Extract quotes or paragraphs into refined knowledge cards with classic themes, custom seals, and lossless image export.', iconPath: ICON_UI },
+      { title: '独创·思维脉络看板', titleEn: 'Interactive Mind Board', detail: '智能解析多层级标题自动生成拓扑脑图，支持节点折叠、字数热度感知与正文双向联动跳转。', detailEn: 'Automatically turns nested Markdown headings into an interactive tree board with word-count heat indicators and two-way navigation.', iconPath: ICON_MODE },
+      { title: '独创·多维深度透视仪', titleEn: 'Document Telemetry & Diagnostics', detail: '加权阅读时长预估、语法与图表要素可视化分布、文档结构健康度评分与专业透视报告。', detailEn: 'Weighted reading time estimates, syntax/diagram breakdown, and a comprehensive document structure health report.', iconPath: ICON_PLAY },
+      { title: '独创·双轨高保真导出', titleEn: 'Dual-Track High-Fidelity Export', detail: '物理隔离深色编辑界面与出版级白底排版，消除深色 PDF 污染，高保真输出 PDF、Word、HTML 与长图。', detailEn: 'Physically isolates dark editing from print-grade light output—exporting crisp PDF, DOCX, HTML, and long images.', iconPath: ICON_DB }
     ]
   },
   'thl-browser': {
     name: '糖葫芦浏览器',
+    nameEn: 'THLBrowser',
     desc: '极速、私密的下一代网络引擎。针对 TV 硬件深度优化，保障媒体最大化兼容性的同时，提供了极其丰富的控制交互逻辑层。',
+    descEn: 'A fast, private web browser engineered for Apple TV, combining wide media compatibility with a versatile 4D remote interaction layer.',
     features: [
-      { title: '全能播放控制器', detail: '双击呼出高级菜单；长按全屏沉浸；左右防误触快进退设计，全局掌控所有网页媒体。', iconPath: ICON_PLAY },
-      { title: '多维交互引擎', detail: '支持无缝切换四种形态：浮窗鼠标模式、滚动驱动模式、精准触控识别以及原生拖拽模式，完美适配复杂验证组件。', iconPath: ICON_MODE },
-      { title: '个性化脚本注入', detail: '内置脚本管理器，允许向应用程序输入本地 JS 增强底层组件，实现自动化功能跨越。', iconPath: ICON_UI },
-      { title: '极简专注主屏', detail: '采用低干扰待机时钟界面保障资源；双击唤醒高能主页，足迹与收藏无缝串联。', iconPath: ICON_DB }
+      { title: '全能播放控制器', titleEn: 'Universal Media Controller', detail: '双击呼出高级菜单；长按全屏沉浸；左右防误触快进退设计，全局掌控所有网页媒体。', detailEn: 'Double-tap for the quick menu, long-press for fullscreen immersion, and seek effortlessly across web video players.', iconPath: ICON_PLAY },
+      { title: '多维交互引擎', titleEn: '4D Interaction Engine', detail: '支持无缝切换四种形态：浮窗鼠标模式、滚动驱动模式、精准触控识别以及原生拖拽模式，完美适配复杂验证组件。', detailEn: 'Seamlessly switch between Cursor, Scroll, Touch, and Drag modes to conquer hover menus, iframes, and slider CAPTCHAs.', iconPath: ICON_MODE },
+      { title: '个性化脚本注入', titleEn: 'Local JS Script Injection', detail: '内置脚本管理器，允许向应用程序输入本地 JS 增强底层组件，实现自动化功能跨越。', detailEn: 'Built-in script manager lets you upload local JS scripts via Wi-Fi for custom page automation and macros.', iconPath: ICON_UI },
+      { title: '极简专注主屏', titleEn: 'Minimalist Clock Standby', detail: '采用低干扰待机时钟界面保障资源；双击唤醒高能主页，足迹与收藏无缝串联。', detailEn: 'Starts as a clean ambient clock to save memory and protect privacy; double-tap Play/Pause to reveal your portal.', iconPath: ICON_DB }
     ]
   },
   'thl-screen': {
     name: '糖葫芦投屏',
+    nameEn: 'THLScreen',
     desc: '打破屏幕尺寸界限的强悍无线投屏工具。无论您身处何处，皆可通过极低延迟的数据传递技术，让影像跃然于大屏之上。',
+    descEn: 'Break screen boundaries with low-latency wireless casting—stream videos and web media straight to your Apple TV.',
     features: [
-      { title: '极简时钟主屏', detail: '以极致简约为主干。默认屏显时钟保障常驻待机性能，随需下拉呼出全功能操作面板。', iconPath: ICON_UI },
-      { title: '原生 DLNA 推流', detail: '完美适配包括优酷在内的主流视频软件，全链路保障推流质量与音频同步。', iconPath: ICON_PLAY },
-      { title: '无主态 HTTP 投屏', detail: '只需在相同网络环境下手机扫码，即可利用跨域引擎将任何网页媒体直投至大屏端。', iconPath: ICON_WIFI }
+      { title: '极简时钟主屏', titleEn: 'Minimalist Clock Standby', detail: '以极致简约为主干。默认屏显时钟保障常驻待机性能，随需下拉呼出全功能操作面板。', detailEn: 'A clean standby clock keeps distractions away and wakes instantly into a full-screen player when a cast arrives.', iconPath: ICON_UI },
+      { title: '原生 DLNA 推流', titleEn: 'Native DLNA Streaming', detail: '完美适配包括优酷在内的主流视频软件，全链路保障推流质量与音频同步。', detailEn: 'Compatible with mainstream DLNA apps for smooth playback quality and tight audio-video synchronization.', iconPath: ICON_PLAY },
+      { title: '无主态 HTTP 投屏', titleEn: 'App-Free HTTP QR Casting', detail: '只需在相同网络环境下手机扫码，即可利用跨域引擎将任何网页媒体直投至大屏端。', detailEn: 'Scan a QR code from your phone on the same Wi-Fi to push web URLs or local videos without installing a sender app.', iconPath: ICON_WIFI }
     ]
   },
   'thl-tv': {
     name: '糖葫芦TV',
+    nameEn: 'THLTV',
     desc: '旗舰级的高端流媒体 IPTV 播放架构，带给您极具奢华感的用户操作界面，聚合无穷无尽的频道和视频媒体网络。',
+    descEn: 'Flagship Apple TV IPTV player with an elegant drawer interface, smart playlist verification, EPG guide decoding, and cinema playback.',
     features: [
-      { title: '奢华终端大屏', detail: '左侧快速导航搭配右侧丰富的频道流矩阵展现，无死角掌控一切订阅资源。', iconPath: ICON_UI },
-      { title: '智慧播单管理', detail: '提供自动化网络连通性监测、极速切换上下频道与一键无效源清理能力。', iconPath: ICON_WIFI },
-      { title: 'EPG 前瞻解析', detail: '高兼容架构：支持获取并解码完整的 EPG 电子指南信息，纵览全天候精彩节目单。', iconPath: ICON_DB },
-      { title: '沉浸影音舱', detail: '一键进入极度专注的无边框播放模式，最高效编解码内核驱动。', iconPath: ICON_PLAY }
+      { title: '奢华终端大屏', titleEn: 'Refined Big-Screen UI', detail: '左侧快速导航搭配右侧丰富的频道流矩阵展现，无死角掌控一切订阅资源。', detailEn: 'Quick left-side navigation paired with a rich channel matrix keeps all your playlists effortlessly organized.', iconPath: ICON_UI },
+      { title: '智慧播单管理', titleEn: 'Smart Playlist Health Check', detail: '提供自动化网络连通性监测、极速切换上下频道与一键无效源清理能力。', detailEn: 'Automated stream connectivity probing, instant channel zapping, and one-click cleanup for dead links.', iconPath: ICON_WIFI },
+      { title: 'EPG 前瞻解析', titleEn: 'EPG Guide Decoding', detail: '高兼容架构：支持获取并解码完整的 EPG 电子指南信息，纵览全天候精彩节目单。', detailEn: 'Decode XMLTV EPG feeds cleanly so you can browse full-day schedules and program details right on TV.', iconPath: ICON_DB },
+      { title: '沉浸影音舱', titleEn: 'Borderless Cinema Deck', detail: '一键进入极度专注的无边框播放模式，最高效编解码内核驱动。', detailEn: 'Switch to a distraction-free borderless player powered by high-efficiency native decoding.', iconPath: ICON_PLAY }
     ]
   },
   'thl-pdf': {
     name: '糖葫芦PDF',
+    nameEn: 'THLPDF',
     desc: '处理文档的决定性解决方案。支持本地及远端跨网协议读取，满足严苛的大屏阅读场景。',
+    descEn: 'A dedicated big-screen PDF document reader supporting local files, LAN SMB shares, and instant phone-to-TV wireless push.',
     features: [
-      { title: '全场景协议支持', detail: '不局限于本地读取，原生支持与局域网内挂载的 SMB 商业级文件共享服务器对话。', iconPath: ICON_DB },
-      { title: '手机端无线直推', detail: '开启扫码配对机制。无论是推送外部云端 URL，或直传 iCloud 与手机文档，全部实现隔空瞬间投送。', iconPath: ICON_WIFI },
-      { title: '智能足迹漫游', detail: '自动记忆多端文稿阅读历史进度，轻松从上次离开的地方无缝衔接。', iconPath: ICON_UI },
-      { title: '多维度设置面板', detail: '定制您的舒适阅读视界：精细调整字号、翻页过渡及暗场护眼模式。', iconPath: ICON_MODE }
+      { title: '全场景协议支持', titleEn: 'Native SMB & Local Storage', detail: '不局限于本地读取，原生支持与局域网内挂载的 SMB 商业级文件共享服务器对话。', detailEn: 'Access PDFs stored locally or directly from enterprise and home LAN SMB file servers.', iconPath: ICON_DB },
+      { title: '手机端无线直推', titleEn: 'Instant QR Wireless Push', detail: '开启扫码配对机制。无论是推送外部云端 URL，或直传 iCloud 与手机文档，全部实现隔空瞬间投送。', detailEn: 'Scan a QR code to push cloud URLs or local iPhone/iCloud PDF documents directly to your TV.', iconPath: ICON_WIFI },
+      { title: '智能足迹漫游', titleEn: 'Smart Reading History', detail: '自动记忆多端文稿阅读历史进度，轻松从上次离开的地方无缝衔接。', detailEn: 'Automatically remembers your reading progress so you can resume right where you left off.', iconPath: ICON_UI },
+      { title: '多维度设置面板', titleEn: 'Ergonomic Display Controls', detail: '定制您的舒适阅读视界：精细调整字号、翻页过渡及暗场护眼模式。', detailEn: 'Customize zoom, page transitions, and dark-room eye-comfort reading modes.', iconPath: ICON_MODE }
     ]
   },
   'thl-watch': {
     name: '糖葫芦修仙',
+    nameEn: 'THLCultivate',
     desc: '将日常运动化作经脉真气，数字洞府随身运转。内置纯本地离线端侧 AI 戒灵“墨老”，伴你自律修行、渡劫飞升。',
+    descEn: 'Turn daily workouts into mystical Qi cultivation on Apple Watch & iPhone, guided by Elder Mo—a 100% offline on-device AI spirit.',
     features: [
-      { title: '五行灵气转化', detail: '深度融合 Apple HealthKit，步数、卡路里与睡眠静息实时折算为金木水火土五行灵气。', iconPath: ICON_DB },
-      { title: '随身离线戒灵', detail: '内置端侧大模型“墨老”，性格孤傲毒舌护短。100% 设备本地离线推理，绝不上云，守护绝对隐私。', iconPath: ICON_PLAY },
-      { title: '法器宝阁心法', detail: '按需轻量接引高效量化模型，支持从本地沙盒自由导入与管理 GGUF 专属心法法宝。', iconPath: ICON_MODE },
-      { title: '天降造化机缘', detail: '坚持日常自律锻炼即可触发天降奇遇，开启惊喜机缘盲盒收纳海量额外修为，飞跃境界。', iconPath: ICON_UI }
+      { title: '五行灵气转化', titleEn: 'Five-Element Qi Conversion', detail: '深度融合 Apple HealthKit，步数、卡路里与睡眠静息实时折算为金木水火土五行灵气。', detailEn: 'Integrates with Apple HealthKit to transform steps, active calories, and sleep into Five-Element cultivation energy.', iconPath: ICON_DB },
+      { title: '随身离线戒灵', titleEn: '100% Offline AI Mentor', detail: '内置端侧大模型“墨老”，性格孤傲毒舌护短。100% 设备本地离线推理，绝不上云，守护绝对隐私。', detailEn: 'Features Elder Mo, a sharp-tongued yet protective ring-spirit LLM running completely offline on your device.', iconPath: ICON_PLAY },
+      { title: '法器宝阁心法', titleEn: 'GGUF Model Armory', detail: '按需轻量接引高效量化模型，支持从本地沙盒自由导入与管理 GGUF 专属心法法宝。', detailEn: 'Keep the app lightweight and download or import custom quantized GGUF models directly in your sandbox.', iconPath: ICON_MODE },
+      { title: '天降造化机缘', titleEn: 'Daily Fortune Chests', detail: '坚持日常自律锻炼即可触发天降奇遇，开启惊喜机缘盲盒收纳海量额外修为，飞跃境界。', detailEn: 'Stay consistent with daily activity goals to unlock surprise fortune chests packed with bonus cultivation XP.', iconPath: ICON_UI }
     ]
   },
   'thl-play': {
     name: '糖葫芦享屏',
+    nameEn: 'THLPlay',
     desc: '极致的高性能 AirPlay 与音频接收解决方案。基于私有优化协议栈，专为 Apple 生态设计，支持高清投屏与超低延迟音频流。',
+    descEn: 'High-performance AirPlay & audio receiver designed for Apple devices and cross-platform screens, delivering 60fps mirroring and low-latency audio.',
     features: [
-      { title: '硬件镜像引擎', detail: '深度集成 AVSampleBufferDisplayLayer 硬件加速，支持 60fps 极速镜像流，丝滑流畅。', iconPath: ICON_PLAY },
-      { title: 'NW 现代通讯', detail: '基于 NWListenerBridge 技术，绕过传统 Socket 限制，显著提升搜索成功率与稳定性。', iconPath: ICON_WIFI },
-      { title: '无损音频舱', detail: '基于 AudioQueue Services 的渲染引擎，内置 16 级高性能缓冲池，彻底消除杂音。', iconPath: ICON_DB },
-      { title: '全端原生适配', detail: '深度适配 iPhone, iPad, Apple TV 及 Mac (Catalyst)，提供一致的毛玻璃美学体验。', iconPath: ICON_UI }
+      { title: '硬件镜像引擎', titleEn: 'Hardware Mirroring Engine', detail: '深度集成 AVSampleBufferDisplayLayer 硬件加速，支持 60fps 极速镜像流，丝滑流畅。', detailEn: 'Powered by AVSampleBufferDisplayLayer hardware acceleration for smooth 60fps screen mirroring.', iconPath: ICON_PLAY },
+      { title: 'NW 现代通讯', titleEn: 'Modern NWListenerBridge', detail: '基于 NWListenerBridge 技术，绕过传统 Socket 限制，显著提升搜索成功率与稳定性。', detailEn: 'Built on Apple Network.framework to deliver faster discovery and rock-solid LAN connections.', iconPath: ICON_WIFI },
+      { title: '无损音频舱', titleEn: 'Lossless Audio Engine', detail: '基于 AudioQueue Services 的渲染引擎，内置 16 级高性能缓冲池，彻底消除杂音。', detailEn: 'AudioQueue Services rendering with a 16-stage buffer pool eliminates crackles and delivers Hi-Fi audio.', iconPath: ICON_DB },
+      { title: '全端原生适配', titleEn: 'Cross-Device Native UI', detail: '深度适配 iPhone, iPad, Apple TV 及 Mac (Catalyst)，提供一致的毛玻璃美学体验。', detailEn: 'Tailored Glassmorphism interfaces across iPhone, iPad, Apple TV, Mac, Android, and HarmonyOS.', iconPath: ICON_UI }
     ]
   },
   'thl-send': {
     name: '糖葫芦投送',
+    nameEn: 'THLSend',
     desc: '基于 LocalSend 开源协议的鸿蒙 Next 原生跨端局域网免流量点对点（P2P）文件与文本传输投送利器。',
+    descEn: 'Native HarmonyOS NEXT peer-to-peer LAN file and text transfer tool compatible with the open-source LocalSend protocol.',
     features: [
-      { title: '鸿蒙原生体验', detail: '专为 HarmonyOS NEXT 深度定制开发，完美支持 ArkUI 动效及系统原生文件管理器桥接。', iconPath: ICON_UI },
-      { title: '极速免流投送', detail: '采用高级 P2P 局域网自组网直连，文件及大容量视频无需上传云端，享受物理带宽上限速度。', iconPath: ICON_PLAY },
-      { title: '端对端隐私安全', detail: '全流程在局域网内进行，无中转服务器，默认不收集、不上传任何个人隐私及操作轨迹。', iconPath: ICON_DB },
-      { title: '跨平台无缝联通', detail: '与 Windows, macOS, Linux, iOS, Android 各大平台上的 LocalSend 客户端原生完全互通。', iconPath: ICON_WIFI }
+      { title: '鸿蒙原生体验', titleEn: 'Native HarmonyOS NEXT', detail: '专为 HarmonyOS NEXT 深度定制开发，完美支持 ArkUI 动效及系统原生文件管理器桥接。', detailEn: 'Crafted natively with ArkUI animations and seamless HarmonyOS file picker integration.', iconPath: ICON_UI },
+      { title: '极速免流投送', titleEn: 'Zero-Data LAN Speed', detail: '采用高级 P2P 局域网自组网直连，文件及大容量视频无需上传云端，享受物理带宽上限速度。', detailEn: 'Direct LAN peer-to-peer transfers saturate your local Wi-Fi bandwidth without touching cloud servers.', iconPath: ICON_PLAY },
+      { title: '端对端隐私安全', titleEn: 'Pure LAN Privacy', detail: '全流程在局域网内进行，无中转服务器，默认不收集、不上传任何个人隐私及操作轨迹。', detailEn: 'Zero relay servers and zero analytics—your files never leave your local Wi-Fi network.', iconPath: ICON_DB },
+      { title: '跨平台无缝联通', titleEn: 'Universal Interoperability', detail: '与 Windows, macOS, Linux, iOS, Android 各大平台上的 LocalSend 客户端原生完全互通。', detailEn: 'Works out of the box with LocalSend clients on Windows, macOS, Linux, iOS, and Android.', iconPath: ICON_WIFI }
     ]
   },
   'thl-dytv': {
     name: '糖葫芦视界',
+    nameEn: 'THLDYTV',
     desc: '专为 Apple TV (tvOS) 打造，提供沉浸式的大屏刷视频体验，智能后台无感预缓冲，零等待的开屏体验。',
+    descEn: 'Immersive short-video streaming client for Apple TV and Android TV with zero-wait pre-buffering and ambient glass framing.',
     features: [
-      { title: '原生交互', detail: '完全适配 Apple TV 焦点引擎，支持 Siri Remote 丝滑滑动，一键上下切换视频。', iconPath: ICON_UI },
-      { title: '极致秒开', detail: '智能后台无感预缓冲，结合绝美的“毛玻璃”背景效果，打造真正的“零等待”体验。', iconPath: ICON_PLAY },
-      { title: '空间管理', detail: '自定义本地缓存上限，自动在后台静默清理最旧的视频，保护电视存储空间不受侵占。', iconPath: ICON_DB },
-      { title: '多端同步', detail: '支持手机扫码登录，一键同步您的账号推荐算法，在电视上也能刷到懂您的内容。', iconPath: ICON_WIFI }
+      { title: '原生交互', titleEn: 'Native Focus Navigation', detail: '完全适配 Apple TV 焦点引擎，支持 Siri Remote 丝滑滑动，一键上下切换视频。', detailEn: 'Tailored for the tvOS focus engine and Siri Remote swipe gestures for effortless channel flipping.', iconPath: ICON_UI },
+      { title: '极致秒开', titleEn: 'Zero-Wait Pre-Buffering', detail: '智能后台无感预缓冲，结合绝美的“毛玻璃”背景效果，打造真正的“零等待”体验。', detailEn: 'Smart background preloading paired with adaptive blurred backdrop framing eliminates loading pauses.', iconPath: ICON_PLAY },
+      { title: '空间管理', titleEn: 'Smart Cache Management', detail: '自定义本地缓存上限，自动在后台静默清理最旧的视频，保护电视存储空间不受侵占。', detailEn: 'Configurable cache limits automatically evict older clips in the background to protect TV storage.', iconPath: ICON_DB },
+      { title: '多端同步', titleEn: 'Multi-Device Feed Sync', detail: '支持手机扫码登录，一键同步您的账号推荐算法，在电视上也能刷到懂您的内容。', detailEn: 'Scan a QR code from your phone to sync your personalized feed directly to the big screen.', iconPath: ICON_WIFI }
     ]
   },
   'thl-remote': {
     name: '糖葫芦遥控器',
+    nameEn: 'THLRemote (Smart Remote)',
     desc: '基于端侧大模型与实时计算机视觉构建的多屏互动引擎，将边缘计算与 Apple 极致生态完美融合的客厅革命。',
+    descEn: 'A dual-mode wireless remote and edge-AI hub for Apple TV, macOS, and Apple Watch powered by MLX-Swift and Vision OCR.',
     features: [
-      { title: '端侧大模型驱动', detail: '深度集成 MLX-Swift 与 CoreML，为局域网内的 Apple TV 提供专属翻译与智能推理，数据 100% 隐私安全。', iconPath: ICON_DB },
-      { title: '毫秒级 OCR 视频翻译', detail: '利用 Apple Vision 框架，精准锁定大屏字幕区域。独创的翻译缓存调度机制，将翻译延迟降至毫秒级。', iconPath: ICON_UI },
-      { title: '超低延迟局域网通讯', detail: '通过 UDP 广播、多播 DNS 协议，实现多设备极速连接。120Hz 丝滑触控映射，告别迟滞感。', iconPath: ICON_WIFI },
-      { title: '全生态矩阵万能遥控', detail: '智能识别当前大屏端运行的应用类型，并动态提供专属的控制与 AI 服务面板。', iconPath: ICON_PLAY }
+      { title: '端侧大模型驱动', titleEn: 'On-Device MLX LLM', detail: '深度集成 MLX-Swift 与 CoreML，为局域网内的 Apple TV 提供专属翻译与智能推理，数据 100% 隐私安全。', detailEn: 'Runs MLX-Swift and CoreML models locally on iPhone for private LAN translation and smart control.', iconPath: ICON_DB },
+      { title: '毫秒级 OCR 视频翻译', titleEn: 'Millisecond Vision OCR Translation', detail: '利用 Apple Vision 框架，精准锁定大屏字幕区域。独创的翻译缓存调度机制，将翻译延迟降至毫秒级。', detailEn: 'Locks onto TV subtitle regions with Apple Vision and caches translations for millisecond responsiveness.', iconPath: ICON_UI },
+      { title: '超低延迟局域网通讯', titleEn: '120Hz Low-Latency Control', detail: '通过 UDP 广播、多播 DNS 协议，实现多设备极速连接。120Hz 丝滑触控映射，告别迟滞感。', detailEn: 'Instant Bonjour/mDNS discovery with 120Hz 5.5x ballistics trackpad mapping.', iconPath: ICON_WIFI },
+      { title: '全生态矩阵万能遥控', titleEn: 'Ecosystem App Hub', detail: '智能识别当前大屏端运行的应用类型，并动态提供专属的控制与 AI 服务面板。', detailEn: 'Automatically adapts control decks for THLBrowser, THLTV, THLPDF, macOS, and Apple Watch.', iconPath: ICON_PLAY }
     ]
   },
   'thl-shot': {
     name: '糖葫芦截屏',
+    nameEn: 'THLShot',
     desc: '专为 macOS 打造的截图标注与长图拼接工具。支持像素放大镜、桌面贴图、滚动长图，以及简体中文、繁体中文和英文的本机 OCR。',
+    descEn: 'A native macOS screenshot, annotation, and scrolling capture tool featuring a pixel loupe, pinned floating windows, and on-device OCR for Simplified Chinese, Traditional Chinese, and English.',
     features: [
-      { title: '智能截屏与放大镜', detail: '智能吸附应用窗口，4x 像素放大镜精准拾色，RGB/HEX 一键复制，8 方向手柄与微像素键盘调整。', iconPath: ICON_UI },
-      { title: '桌面贴图与二次切图', detail: '一键置顶悬浮于桌面，支持双指自由缩放与透明度调节，图钉锁定后支持带贴图再次截图标注。', iconPath: ICON_MODE },
-      { title: '平滑滚动长拼图', detail: '滚轮平滑驱动，智能去除重复重叠区域，为长网页、代码与长文档毫秒级生成无缝高清长图。', iconPath: ICON_PLAY },
-      { title: '中英文 OCR 与系统翻译', detail: '使用 Apple Vision 在本机识别简体中文、繁体中文和英文；翻译调用 macOS Translation，缺少语言模型时由系统提示下载。', iconPath: ICON_DB }
+      { title: '智能截屏与放大镜', titleEn: 'Smart Capture & 4x Loupe', detail: '智能吸附应用窗口，4x 像素放大镜精准拾色，RGB/HEX 一键复制，8 方向手柄与微像素键盘调整。', detailEn: 'Auto-snaps to windows with a 4x pixel loupe, instant RGB/HEX color picking, and 1px keyboard nudging.', iconPath: ICON_UI },
+      { title: '桌面贴图与二次切图', titleEn: 'Pinned Windows & Re-Crop', detail: '一键置顶悬浮于桌面，支持双指自由缩放与透明度调节，图钉锁定后支持带贴图再次截图标注。', detailEn: 'Pin screenshots above all windows with zoom and opacity controls, and lock pins for nested re-capture.', iconPath: ICON_MODE },
+      { title: '平滑滚动长拼图', titleEn: 'Seamless Scrolling Capture', detail: '滚轮平滑驱动，智能去除重复重叠区域，为长网页、代码与长文档毫秒级生成无缝高清长图。', detailEn: 'Scroll-wheel driven capture automatically stitches long pages, chats, and code with overlap removal.', iconPath: ICON_PLAY },
+      { title: '中英文 OCR 与系统翻译', titleEn: 'Offline OCR & System Translation', detail: '使用 Apple Vision 在本机识别简体中文、繁体中文和英文；翻译调用 macOS Translation，缺少语言模型时由系统提示下载。', detailEn: 'Recognizes Simplified Chinese, Traditional Chinese, and English locally via Apple Vision; translation uses macOS Translation.', iconPath: ICON_DB }
     ]
   },
   'thl-ntfs': {
     name: 'THLNTFS',
+    nameEn: 'THLNTFS',
     desc: '专为 macOS 15.4 及以上版本打造的原生 NTFS 外置磁盘读写与管理工具。依托 Apple FSKit 与纯 Rust 引擎，全沙盒安全运行，无需关闭 SIP。',
+    descEn: 'Native NTFS read/write and disk manager built for macOS 15.4+ using Apple FSKit and a pure Rust engine inside App Sandbox—no SIP disabling required.',
     features: [
-      { title: 'Apple FSKit 原生框架', detail: '以独立用户态扩展模块接管 NTFS 外置卷读写，杜绝传统 KEXT 内核崩溃风险，全面适配 App Sandbox。', iconPath: ICON_MODE },
-      { title: '纯 Rust 内存安全引擎', detail: '支持 MFT 主文件表解析、B-Tree 目录索引、动态扩展簇链以及干净同步落盘与脏日志保护降级。', iconPath: ICON_DB },
-      { title: '真实硬件参数与 I/O 监控', detail: '基于 IOKit 与 DiskArbitration 展示真实 MBR/GPT 分区图谱、实时读写速度与物理存储设备参数。', iconPath: ICON_PLAY },
-      { title: '沙盒合规的磁盘管理', detail: '通过系统 NSOpenPanel 目录授权安全修改卷标与 Spotlight 控制文件，一键定位访达、推出或联动系统磁盘工具。', iconPath: ICON_UI }
+      { title: 'Apple FSKit 原生框架', titleEn: 'Native Apple FSKit Module', detail: '以独立用户态扩展模块接管 NTFS 外置卷读写，杜绝传统 KEXT 内核崩溃风险，全面适配 App Sandbox。', detailEn: 'Mounts and writes NTFS volumes via user-space FSKit extensions, eliminating KEXT kernel panics and staying App Sandbox compliant.', iconPath: ICON_MODE },
+      { title: '纯 Rust 内存安全引擎', titleEn: 'Memory-Safe Pure Rust Engine', detail: '支持 MFT 主文件表解析、B-Tree 目录索引、动态扩展簇链以及干净同步落盘与脏日志保护降级。', detailEn: 'Handles MFT parsing, B-Tree directories, dynamic cluster allocation, clean sync flushes, and dirty-journal read-only fallback.', iconPath: ICON_DB },
+      { title: '真实硬件参数与 I/O 监控', titleEn: 'Real IOKit Hardware Telemetry', detail: '基于 IOKit 与 DiskArbitration 展示真实 MBR/GPT 分区图谱、实时读写速度与物理存储设备参数。', detailEn: 'Reads authentic MBR/GPT partition layouts and live block I/O throughput directly via IOKit and DiskArbitration.', iconPath: ICON_PLAY },
+      { title: '沙盒合规的磁盘管理', titleEn: 'Sandboxed Disk Management', detail: '通过系统 NSOpenPanel 目录授权安全修改卷标与 Spotlight 控制文件，一键定位访达、推出或联动系统磁盘工具。', detailEn: 'Uses NSOpenPanel user consent for volume label edits and Spotlight controls, with Finder reveal and Disk Utility integration.', iconPath: ICON_UI }
     ]
   }
 }
 
 const appDescription = computed(() => {
-  return APP_META[route.params.appid]?.desc || '探索这枚精心雕琢的优秀工具。'
+  const meta = APP_META[route.params.appid]
+  if (!meta) return pick('探索这枚精心雕琢的优秀工具。', 'Explore this carefully crafted native application.')
+  return isEn.value ? meta.descEn : meta.desc
 })
 
 const currentFeatures = computed(() => {
@@ -270,6 +298,11 @@ const PLATFORM_MAP = {
   'thl-remote': 'Apple TV · iOS (CoreML/MLX)'
 }
 
+const PLATFORM_MAP_EN = {
+  'thl-markdown': 'macOS / iPadOS · Heterogeneous Render',
+  'thl-send': 'HarmonyOS NEXT · Native'
+}
+
 const PUBLIC_TF_MAP = {
   'thl-browser': 'https://testflight.apple.com/join/WpRhUUyp',
   'thl-ntfs': 'https://testflight.apple.com/join/M4m7u1uJ'
@@ -280,19 +313,30 @@ const currentPublicTfLink = computed(() => {
 })
 
 const appPlatformTag = computed(() => {
-  return PLATFORM_MAP[route.params.appid] || ''
+  const id = route.params.appid
+  if (isEn.value && PLATFORM_MAP_EN[id]) {
+    return PLATFORM_MAP_EN[id]
+  }
+  return PLATFORM_MAP[id] || ''
 })
 
 const loadApp = (appid) => {
   const meta = APP_META[appid]
   if (meta) {
-    currentApp.value = { app_name: meta.name }
+    currentApp.value = { app_name: meta.name, app_name_en: meta.nameEn }
     error.value = ''
+    document.title = `${isEn.value ? meta.nameEn : meta.name} | ${pick('糖葫芦', 'THL Studio')}`
   } else {
-    error.value = `请求的应用 (${appid}) 不在目录中。`
+    error.value = pick(`请求的应用 (${appid}) 不在目录中。`, `Requested app (${appid}) was not found in our catalog.`)
     currentApp.value = null
   }
 }
+
+watch(isEn, () => {
+  if (route.params.appid) {
+    loadApp(route.params.appid)
+  }
+})
 
 let observer = null;
 

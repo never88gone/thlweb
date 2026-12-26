@@ -3,24 +3,29 @@
     <!-- Clean Minimalist Hero -->
     <section class="hero-showcase">
       <div class="hero-text center-aligned">
-        <h1 class="display-title serif-accent">宁静致远的文稿视界</h1>
+        <h1 class="display-title serif-accent">{{ pick('宁静致远的文稿视界', 'Calm, Crisp Document Reading') }}</h1>
         <p class="hero-subtitle">
-          抛下眼前的杂乱与疲倦。我们以严苛的排版引擎与护眼视觉交互重构了 PDF 在大屏的演绎方式。<br/>无论是汇报、学习还是私有云档案，统统一站式读取。
+          <template v-if="!isEn">
+            抛下眼前的杂乱与疲倦。我们以严苛的排版引擎与护眼视觉交互重构了 PDF 在大屏的演绎方式。<br/>无论是汇报、学习还是私有云档案，统统一站式读取。
+          </template>
+          <template v-else>
+            Read sheet music, research papers, slides, and NAS archives on Apple TV with a distraction-free, eye-friendly rendering engine.
+          </template>
         </p>
         <div class="download-options">
           <a href="https://apps.apple.com/us/app/糖葫芦pdf/id6757695178" target="_blank" class="store-badge bg-black">
             <span class="store-icon"></span>
             <div class="store-text">
-              <span class="store-title">App Store 下载</span>
+              <span class="store-title">{{ pick('App Store 下载', 'Get on App Store') }}</span>
             </div>
           </a>
           <router-link :to="{ path: '/testflight', query: { app_id: 'thl-pdf' } }" class="tf-badge">
-            申请加入 TestFlight 内测
+            {{ pick('申请加入 TestFlight 内测', 'Apply for TestFlight') }}
           </router-link>
         </div>
       </div>
       <div class="hero-gallery">
-        <img loading="lazy" src="../assets/pdf/PDF操作指南.png" alt="高级操作面板向导" class="main-mockup drop-shadow" />
+        <img loading="lazy" src="../assets/pdf/PDF操作指南.png" :alt="pick('高级操作面板向导', 'PDF Reading Controls')" class="main-mockup drop-shadow" />
       </div>
     </section>
 
@@ -30,18 +35,22 @@
       <!-- Feature 1: Connectivity -->
       <section class="split-section">
         <div class="split-info">
-          <div class="minimal-tag">多端桥接</div>
-          <h2>无限载入引擎，<br/>随处都是你的书房</h2>
-          <p>从物理按键到云端网络，我们构筑了三种跨端方式：</p>
+          <div class="minimal-tag">{{ pick('多端桥接', 'Seamless Import') }}</div>
+          <h2 v-if="!isEn">无限载入引擎，<br/>随处都是你的书房</h2>
+          <h2 v-else>Any Source.<br/>Your Big-Screen Study.</h2>
+          <p>{{ pick('从物理按键到云端网络，我们构筑了三种跨端方式：', 'Open documents seamlessly across three convenient channels:') }}</p>
           <ul class="clean-list">
-            <li><strong>闪投 URL：</strong>只需在系统上提供文稿链接即刻远端抓取渲染。</li>
-            <li><strong>移动端扫码对传：</strong>利用 Wi-Fi 热点组建通道，把相册和文件直接射向大屏。</li>
-            <li><strong>文件管理抽屉：</strong>自带本地暂存柜，即使离线也不丢失那些重要的研究资料。</li>
+            <li v-if="!isEn"><strong>闪投 URL：</strong>只需在系统上提供文稿链接即刻远端抓取渲染。</li>
+            <li v-else><strong>Instant URL Fetch:</strong> Provide a document URL to fetch and render immediately.</li>
+            <li v-if="!isEn"><strong>移动端扫码对传：</strong>利用 Wi-Fi 热点组建通道，把相册和文件直接射向大屏。</li>
+            <li v-else><strong>QR Mobile Push:</strong> Scan a QR code on your Wi-Fi to push iPhone or iCloud PDFs straight to TV.</li>
+            <li v-if="!isEn"><strong>文件管理抽屉：</strong>自带本地暂存柜，即使离线也不丢失那些重要的研究资料。</li>
+            <li v-else><strong>Local Library & SMB:</strong> Browse local storage or mount LAN SMB shares for offline-ready reading.</li>
           </ul>
         </div>
         <div class="split-visual combo-visual">
-          <img loading="lazy" src="../assets/pdf/上传PDF.png" alt="多网络载入界面" class="combo-1 drop-shadow rounded" />
-          <img loading="lazy" src="../assets/pdf/文件列表.png" alt="内建文件历史管理器" class="combo-2 drop-shadow rounded blur-behind" />
+          <img loading="lazy" src="../assets/pdf/上传PDF.png" :alt="pick('多网络载入界面', 'Upload & Transfer PDF')" class="combo-1 drop-shadow rounded" />
+          <img loading="lazy" src="../assets/pdf/文件列表.png" :alt="pick('内建文件历史管理器', 'File Browser')" class="combo-2 drop-shadow rounded blur-behind" />
         </div>
       </section>
 
@@ -51,25 +60,28 @@
       <!-- Feature 2: Ergonomics -->
       <section class="split-section reversed">
         <div class="split-info">
-          <div class="minimal-tag">环境自适应</div>
-          <h2>阅读环境，如影随形</h2>
+          <div class="minimal-tag">{{ pick('环境自适应', 'Adaptive Display') }}</div>
+          <h2>{{ pick('阅读环境，如影随形', 'Comfort Tuned to Any Room') }}</h2>
           <p>
-            文档不该只有一种姿态。利用大屏幕的极宽画幅特性，无论多细致和极端的 PDF 横滚页面亦或是高复杂图纸，系统皆可以为您带来全屏净透的观感。
+            {{ pick(
+              '文档不该只有一种姿态。利用大屏幕的极宽画幅特性，无论多细致和极端的 PDF 横滚页面亦或是高复杂图纸，系统皆可以为您带来全屏净透的观感。',
+              'From wide blueprints to multi-page scores, enjoy sharp 1.0x–5.0x zoom and four adaptive layout modes on your 4K screen.'
+            ) }}
           </p>
-          <p>配置中心更能控制系统深色转换、排版缩放甚至强制转换阅读流，适应从暗房直至强光环境下的不同浏览需求。</p>
+          <p>{{ pick('配置中心更能控制系统深色转换、排版缩放甚至强制转换阅读流，适应从暗房直至强光环境下的不同浏览需求。', 'Configure dark mode, sepia eye-care paper tint, auto page-turning speeds, and page orientation to suit any lighting.') }}</p>
         </div>
         <div class="split-visual solo-visual">
-          <img loading="lazy" src="../assets/pdf/PDF设置.png" alt="高度可定制的阅读参数" class="drop-shadow rounded hover-elevate" />
+          <img loading="lazy" src="../assets/pdf/PDF设置.png" :alt="pick('高度可定制的阅读参数', 'PDF Display Settings')" class="drop-shadow rounded hover-elevate" />
         </div>
       </section>
       
       <!-- Bottom Gallery -->
       <section class="gallery-showcase">
-        <h2>记忆你的每一步探索</h2>
-        <p>系统化追踪你的上次阅读锚点和无网络环境下的历史状态留存。</p>
+        <h2>{{ pick('记忆你的每一步探索', 'Remembers Every Page') }}</h2>
+        <p>{{ pick('系统化追踪你的上次阅读锚点和无网络环境下的历史状态留存。', 'Automatically bookmarks your last page and preserves offline reading history.') }}</p>
         <div class="gallery-grid">
-           <img loading="lazy" src="../assets/pdf/历史页面无数据.png" alt="极简缺省状态栏" class="rounded border-subtle" />
-           <img loading="lazy" src="../assets/pdf/本地存储有数据.png" alt="云端加持的历史面板" class="rounded border-subtle" />
+           <img loading="lazy" src="../assets/pdf/历史页面无数据.png" :alt="pick('极简缺省状态栏', 'Empty History State')" class="rounded border-subtle" />
+           <img loading="lazy" src="../assets/pdf/本地存储有数据.png" :alt="pick('云端加持的历史面板', 'Local Storage & History')" class="rounded border-subtle" />
         </div>
       </section>
 
@@ -77,6 +89,11 @@
     
   </div>
 </template>
+
+<script setup>
+import { useI18n } from '../i18n';
+const { isEn, pick } = useI18n();
+</script>
 
 <style scoped>
 /* ============== 通用排版体系 ============== */

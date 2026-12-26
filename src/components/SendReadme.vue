@@ -4,10 +4,12 @@
     <section class="hero-showcase blur-backdrop">
       <div class="hero-text">
         <div class="tag-new accent-cyan">HARMONYOS NEXT</div>
-        <h1 class="display-title gradient-text-teal">极速免流投送</h1>
+        <h1 class="display-title gradient-text-teal">{{ pick('极速免流投送', 'Ultra-Fast Zero-Data Transfer') }}</h1>
         <p class="hero-subtitle">
-          基于开源 LocalSend 传输协议的鸿蒙原生跨端点对点（P2P）文件与文本免流量互传利器。
-          摆脱云端中转与速度限制，局域网内一秒点亮投送星图。
+          {{ pick(
+            '基于开源 LocalSend 传输协议的鸿蒙原生跨端点对点（P2P）文件与文本免流量互传利器。摆脱云端中转与速度限制，局域网内一秒点亮投送星图。',
+            'Native HarmonyOS NEXT peer-to-peer LAN file and text transfer tool built on the open-source LocalSend protocol. Zero cloud relays, zero mobile data, full Wi-Fi speed.'
+          ) }}
         </p>
         <div class="download-options">
           <a href="https://appgallery.huawei.com/app/detail?id=com.never88gone.airdrop" target="_blank" class="store-badge">
@@ -19,14 +21,14 @@
             </span>
             <div class="store-text">
               <span class="store-price">HarmonyOS</span>
-              <span class="store-title">AppGallery 下载</span>
+              <span class="store-title">{{ pick('AppGallery 下载', 'AppGallery') }}</span>
             </div>
           </a>
         </div>
       </div>
       <div class="hero-center-graphic">
         <div class="device-frame drop-shadow">
-          <img loading="lazy" src="../assets/send/home.png" alt="糖葫芦投送鸿蒙版主页面" class="inner-img" />
+          <img loading="lazy" src="../assets/send/home.png" :alt="pick('糖葫芦投送鸿蒙版主页面', 'THLSend HarmonyOS Home')" class="inner-img" />
         </div>
       </div>
     </section>
@@ -38,14 +40,16 @@
       <div class="masonry-item large-card glass-panel">
         <div class="card-text">
           <div class="tag accent-teal">Speed & Discovery</div>
-          <h3>多类别发送与设备自发现</h3>
+          <h3>{{ pick('多类别发送与设备自发现', 'Multi-Type Send & Auto Discovery') }}</h3>
           <p>
-            支持文件、媒体（照片/视频）以及剪贴板文本的智能分类打包发送。
-            后台基于先进的网络探测技术，自动发现局域网内的其它 LocalSend 客户端，轻轻一击，隔空投送。
+            {{ pick(
+              '支持文件、媒体（照片/视频）以及剪贴板文本的智能分类打包发送。后台基于先进的网络探测技术，自动发现局域网内的其它 LocalSend 客户端，轻轻一击，隔空投送。',
+              'Send files, photos, videos, folders, and clipboard text effortlessly. Automatically discovers nearby LocalSend devices across Windows, macOS, Linux, iOS, and Android.'
+            ) }}
           </p>
         </div>
         <div class="media-stack">
-          <img loading="lazy" src="../assets/send/send.png" alt="发送文件及设备发现" class="drop-shadow rounded hover-lift" />
+          <img loading="lazy" src="../assets/send/send.png" :alt="pick('发送文件及设备发现', 'Send & Device Discovery')" class="drop-shadow rounded hover-lift" />
         </div>
       </div>
 
@@ -53,14 +57,16 @@
       <div class="masonry-item standard-card glass-panel">
         <div class="card-text">
           <div class="tag accent-blue">Privacy & Security</div>
-          <h3>纯局域网运行 无云端中转</h3>
+          <h3>{{ pick('纯局域网运行 无云端中转', 'Pure LAN · Zero Cloud Relay') }}</h3>
           <p>
-            这是一款【纯单机免服务器】的 P2P 传输工具。您的所有文件、文本和传输记录，
-            均仅在您本网内的物理设备之间进行直连点对点传递，绝不上载任何云端，给您绝对的隐私护航。
+            {{ pick(
+              '这是一款【纯单机免服务器】的 P2P 传输工具。您的所有文件、文本和传输记录，均仅在您本网内的物理设备之间进行直连点对点传递，绝不上载任何云端，给您绝对的隐私护航。',
+              'A purely standalone, serverless P2P tool. Files, text snippets, and transfer logs stay exclusively between devices on your local Wi-Fi—never uploaded to any server.'
+            ) }}
           </p>
         </div>
         <div class="floating-mockup">
-          <img loading="lazy" src="../assets/send/privacy.png" alt="关于隐私与安全的说明弹窗" class="rounded drop-shadow hover-lift" />
+          <img loading="lazy" src="../assets/send/privacy.png" :alt="pick('关于隐私与安全的说明弹窗', 'Privacy & Security Info')" class="rounded drop-shadow hover-lift" />
         </div>
       </div>
 
@@ -68,15 +74,17 @@
       <div class="masonry-item long-card glass-panel flex-row">
         <div class="card-text flex-1">
           <div class="tag accent-green">Configuration</div>
-          <h3>自定义网络端口与历史管理</h3>
+          <h3>{{ pick('自定义网络端口与历史管理', 'Custom Ports, PIN & Transfer History') }}</h3>
           <p>
-            支持自主定义网络传输端口与个性化别名（如“糖葫芦投送”），内置 PIN 码双向验证机制以阻绝恶意防骚扰接收。
-            同时拥有独立的传输历史舱，随时检索并重发历史文件。
+            {{ pick(
+              '支持自主定义网络传输端口与个性化别名（如“糖葫芦投送”），内置 PIN 码双向验证机制以阻绝恶意防骚扰接收。同时拥有独立的传输历史舱，随时检索并重发历史文件。',
+              'Customize device alias and port, enable PIN verification to block unwanted drops, and revisit past transfers anytime from the built-in history log.'
+            ) }}
           </p>
         </div>
         <div class="media-row flex-1">
-          <img loading="lazy" src="../assets/send/settings.png" alt="别名与端口设置" class="rounded drop-shadow hover-lift" />
-          <img loading="lazy" src="../assets/send/history.png" alt="传输历史面板" class="rounded drop-shadow hover-lift" />
+          <img loading="lazy" src="../assets/send/settings.png" :alt="pick('别名与端口设置', 'Alias & Port Settings')" class="rounded drop-shadow hover-lift" />
+          <img loading="lazy" src="../assets/send/history.png" :alt="pick('传输历史面板', 'Transfer History')" class="rounded drop-shadow hover-lift" />
         </div>
       </div>
 
@@ -86,6 +94,9 @@
 
 <script setup>
 import { onMounted } from 'vue'
+import { useI18n } from '../i18n'
+
+const { pick } = useI18n()
 
 onMounted(() => {
   const observer = new IntersectionObserver((entries) => {

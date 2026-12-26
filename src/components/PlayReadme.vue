@@ -4,10 +4,12 @@
     <section class="hero-showcase blur-backdrop">
       <div class="hero-text">
         <div class="tag-new">NEW RELEASE</div>
-        <h1 class="display-title gradient-text-blue">极致 AirPlay 镜像</h1>
+        <h1 class="display-title gradient-text-blue">{{ pick('极致 AirPlay 镜像', 'Ultimate AirPlay Mirroring') }}</h1>
         <p class="hero-subtitle">
-          专为 Apple 生态打造的高性能投屏接收方案。支持高清镜像、无损音频传输以及超低延迟响应。
-          让您的 iPhone、iPad 或 Mac 瞬间接力大屏。
+          {{ pick(
+            '专为 Apple 生态打造的高性能投屏接收方案。支持高清镜像、无损音频传输以及超低延迟响应。让您的 iPhone、iPad 或 Mac 瞬间接力大屏。',
+            'High-performance AirPlay and DLNA receiver built for the Apple ecosystem and cross-platform screens—featuring 60fps mirroring, lossless audio, and ultra-low latency.'
+          ) }}
         </p>
         <div class="download-options">
           <a href="https://apps.apple.com/us/app/%E7%B3%96%E8%91%AB%E8%8A%A6%E4%BA%AB%E5%B1%8F/id6764002086" target="_blank" class="store-badge">
@@ -29,7 +31,7 @@
             </span>
             <div class="store-text">
               <span class="store-price">HarmonyOS</span>
-              <span class="store-title">AppGallery 下载</span>
+              <span class="store-title">{{ pick('AppGallery 下载', 'AppGallery') }}</span>
             </div>
           </a>
           <a href="https://play.google.com/store/apps/details?id=com.never88gone.airpaly.THLAirPlayApp" target="_blank" class="store-badge">
@@ -40,17 +42,17 @@
             </span>
             <div class="store-text">
               <span class="store-price">Android</span>
-              <span class="store-title">Google Play 下载</span>
+              <span class="store-title">{{ pick('Google Play 下载', 'Google Play') }}</span>
             </div>
           </a>
           <router-link :to="{ path: '/testflight', query: { app_id: 'thl-play' } }" class="tf-badge">
-            <span class="icon">🚀</span> 申请加入 TestFlight 内测
+            <span class="icon">🚀</span> {{ pick('申请加入 TestFlight 内测', 'Apply for TestFlight') }}
           </router-link>
         </div>
       </div>
       <div class="hero-center-graphic">
         <div class="device-frame drop-shadow">
-          <img loading="lazy" src="../assets/play/home_tvos.png" alt="Apple TV 首页展示" class="inner-img" />
+          <img loading="lazy" src="../assets/play/home_tvos.png" :alt="pick('Apple TV 首页展示', 'Apple TV Receiver Home')" class="inner-img" />
         </div>
       </div>
     </section>
@@ -61,42 +63,48 @@
       <div class="masonry-item large-card glass-panel">
         <div class="card-text">
           <div class="tag accent-blue">Performance</div>
-          <h3>硬件级加速渲染</h3>
+          <h3>{{ pick('硬件级加速渲染', 'Hardware-Accelerated Rendering') }}</h3>
           <p>
-            深度集成 Apple 原生 AVFoundation 框架，利用硬件解码能力实现 60fps 的极致流畅镜像。
-            配合私有优化协议栈，确保每一帧画面都精准还原。
+            {{ pick(
+              '深度集成 Apple 原生 AVFoundation 框架，利用硬件解码能力实现 60fps 的极致流畅镜像。配合私有优化协议栈，确保每一帧画面都精准还原。',
+              'Deeply integrates AVFoundation and AVSampleBufferDisplayLayer hardware decoding for crisp, fluid 60fps screen mirroring.'
+            ) }}
           </p>
         </div>
         <div class="media-stack">
-          <img loading="lazy" src="../assets/play/stream_tvos.png" alt="投屏状态" class="drop-shadow rounded hover-lift" />
+          <img loading="lazy" src="../assets/play/stream_tvos.png" :alt="pick('投屏状态', 'tvOS Mirroring Stream')" class="drop-shadow rounded hover-lift" />
         </div>
       </div>
 
       <div class="masonry-item standard-card glass-panel">
         <div class="card-text">
           <div class="tag accent-green">Network</div>
-          <h3>NWListenerBridge 架构</h3>
+          <h3>{{ pick('NWListenerBridge 架构', 'Modern NWListenerBridge Stack') }}</h3>
           <p>
-            采用苹果最新的 Network.framework 构建现代传输层，相比传统 Socket 提升了 50% 的搜索稳定性。
-            即便在复杂的局域网环境下，也能秒速发现设备。
+            {{ pick(
+              '采用苹果最新的 Network.framework 构建现代传输层，相比传统 Socket 提升了 50% 的搜索稳定性。即便在复杂的局域网环境下，也能秒速发现设备。',
+              'Built on Apple’s Network.framework to deliver 50% higher discovery reliability and instant connection even on busy Wi-Fi networks.'
+            ) }}
           </p>
         </div>
         <div class="floating-mockup">
-          <img loading="lazy" src="../assets/play/home_ios.png" alt="iOS 首页" class="rounded drop-shadow" />
+          <img loading="lazy" src="../assets/play/home_ios.png" :alt="pick('iOS 首页', 'iOS Receiver Home')" class="rounded drop-shadow" />
         </div>
       </div>
 
       <div class="masonry-item long-card glass-panel flex-row">
         <div class="card-text flex-1">
           <div class="tag accent-orange">Audio</div>
-          <h3>16 级高性能音频缓冲</h3>
+          <h3>{{ pick('16 级高性能音频缓冲', '16-Stage Lossless Audio Buffer') }}</h3>
           <p>
-            基于 AudioQueue Services 的渲染引擎，内置多级缓冲机制。
-            彻底消除传统 AirPlay 接收端的爆音与杂音问题，提供真正意义上的 Hi-Fi 级无损音质。
+            {{ pick(
+              '基于 AudioQueue Services 的渲染引擎，内置多级缓冲机制。彻底消除传统 AirPlay 接收端的爆音与杂音问题，提供真正意义上的 Hi-Fi 级无损音质。',
+              'AudioQueue Services audio rendering with a 16-stage buffer pool eliminates pops and crackles for clean Hi-Fi wireless audio.'
+            ) }}
           </p>
         </div>
         <div class="media-row flex-1">
-          <img loading="lazy" src="../assets/play/stream_ios.png" alt="iOS 投屏状态" class="rounded drop-shadow" />
+          <img loading="lazy" src="../assets/play/stream_ios.png" :alt="pick('iOS 投屏状态', 'iOS Active Stream')" class="rounded drop-shadow" />
         </div>
       </div>
 
@@ -105,7 +113,8 @@
 </template>
 
 <script setup>
-// 组件逻辑
+import { useI18n } from '../i18n';
+const { pick } = useI18n();
 </script>
 
 <style scoped>

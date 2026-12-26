@@ -5,12 +5,14 @@
       <div class="hero-text fade-in-up">
         <div class="badge-pill mb-3">
           <span class="badge-dot"></span>
-          <span>Apple Watch · 智能穿戴修仙创新之作</span>
+          <span>{{ pick('Apple Watch · 智能穿戴修仙创新之作', 'Apple Watch · Xianxia Fitness RPG') }}</span>
         </div>
-        <h2 class="display-title">现实修仙 <span class="gradient-gold">腕转天地</span></h2>
+        <h2 class="display-title">{{ pick('现实修仙', 'Cultivate IRL') }} <span class="gradient-gold">{{ pick('腕转天地', 'On Your Wrist') }}</span></h2>
         <p class="hero-subtitle">
-          告别单调枯燥的运动圆环与冷冰数字。我们将 Apple Watch 深度融合至浩瀚缥缈的修真世界，
-          将你的每一步漫步跋涉与每一次挥汗突破，尽数化作经脉中奔腾的五行真气。起阵、聚灵、渡劫，只在腕转之间。
+          {{ pick(
+            '告别单调枯燥的运动圆环与冷冰数字。我们将 Apple Watch 深度融合至浩瀚缥缈的修真世界，将你的每一步漫步跋涉与每一次挥汗突破，尽数化作经脉中奔腾的五行真气。起阵、聚灵、渡劫，只在腕转之间。',
+            'Leave monotonous activity rings behind. THLCultivate turns every step and workout on Apple Watch into Five-Element Qi energy—refine pills, trigger fortune chests, and break through cultivation realms right from your wrist.'
+          ) }}
         </p>
         <div class="download-options">
           <a href="https://apps.apple.com/us/app/%E7%B3%96%E8%91%AB%E8%8A%A6%E4%BF%AE%E4%BB%99/id6761321291" target="_blank" class="store-badge">
@@ -36,8 +38,8 @@
         <div class="stage-tag stage-tag-left floating-slow">
           <span class="tag-icon">⚡️</span>
           <div class="tag-text">
-            <strong>天道干支时辰</strong>
-            <small>卯时二刻 · 岁月道韵</small>
+            <strong>{{ pick('天道干支时辰', 'Twelve Earthly Hours') }}</strong>
+            <small>{{ pick('卯时二刻 · 岁月道韵', 'Mao Hour · Taoist Rhythm') }}</small>
           </div>
         </div>
 
@@ -50,7 +52,7 @@
               <img
                 loading="eager"
                 src="../assets/watch/media__1776148448843.png"
-                alt="糖葫芦修仙洞府大盘"
+                :alt="pick('糖葫芦修仙洞府大盘', 'THLCultivate Watch Dashboard')"
                 class="watch-screen-img"
               />
             </div>
@@ -62,8 +64,8 @@
         <div class="stage-tag stage-tag-right floating-slow-reverse">
           <span class="tag-icon">🔥</span>
           <div class="tag-text">
-            <strong>五行真气充盈</strong>
-            <small>步履为阶 · 渡劫化境</small>
+            <strong>{{ pick('五行真气充盈', 'Five-Element Qi Flow') }}</strong>
+            <small>{{ pick('步履为阶 · 渡劫化境', 'Every Step Builds Power') }}</small>
           </div>
         </div>
       </div>
@@ -72,18 +74,21 @@
     <!-- Bento 核心特性网格：4 大修仙维度，尺寸克制，精致入微 -->
     <section class="section-container">
       <div class="section-heading text-center fade-in-up">
-        <h3 class="display-subtitle">天道随行 · <span class="gradient-gold">四大玄妙法门</span></h3>
-        <p class="section-desc">深度契合 Apple 穿戴美学，严苛约束尺寸与比例，腕间方寸自生广袤乾坤。</p>
+        <h3 class="display-subtitle">{{ pick('天道随行 ·', 'Cultivation') }} <span class="gradient-gold">{{ pick('四大玄妙法门', 'Four Core Pillars') }}</span></h3>
+        <p class="section-desc">{{ pick('深度契合 Apple 穿戴美学，严苛约束尺寸与比例，腕间方寸自生广袤乾坤。', 'Designed natively for Apple Watch—an entire cultivation universe rendered cleanly on your wrist.') }}</p>
       </div>
 
       <div class="bento-grid">
         <!-- 模块 1：洞府大盘与天道时辰 -->
         <div class="bento-card fade-in-up">
           <div class="card-header">
-            <span class="card-badge badge-gold">⌚️ 腕上灵脉</span>
-            <h4 class="card-title">洞府大盘 · 天道时辰</h4>
+            <span class="card-badge badge-gold">{{ pick('⌚️ 腕上灵脉', '⌚️ Wrist Qi Hub') }}</span>
+            <h4 class="card-title">{{ pick('洞府大盘 · 天道时辰', 'Cave Dashboard & Lunar Hours') }}</h4>
             <p class="card-desc">
-              将真实流转的现代时间映射为古代干支时辰（如“卯时二刻·离”）。随时监控五行气旋消长，抬腕即感知周天道韵。
+              {{ pick(
+                '将真实流转的现代时间映射为古代干支时辰（如“卯时二刻·离”）。随时监控五行气旋消长，抬腕即感知周天道韵。',
+                'Maps real-time hours to classical Chinese Earthly Branches and Bagua trigrams while tracking your live Five-Element Qi circulation.'
+              ) }}
             </p>
           </div>
           <div class="card-showcase">
@@ -95,7 +100,7 @@
                   <img
                     loading="lazy"
                     src="../assets/watch/media__1776148448843.png"
-                    alt="洞府大盘"
+                    :alt="pick('洞府大盘', 'Cultivation Dashboard')"
                     class="watch-screen-img"
                   />
                 </div>
@@ -108,10 +113,13 @@
         <!-- 模块 2：天降机缘盲盒 -->
         <div class="bento-card fade-in-up">
           <div class="card-header">
-            <span class="card-badge badge-purple">🎁 仙道奇遇</span>
-            <h4 class="card-title">天降机缘 · 仙道宝箱</h4>
+            <span class="card-badge badge-purple">{{ pick('🎁 仙道奇遇', '🎁 Daily Encounters') }}</span>
+            <h4 class="card-title">{{ pick('天降机缘 · 仙道宝箱', 'Fortune Chests & Encounters') }}</h4>
             <p class="card-desc">
-              凡向道自律者，墨老亦会随手降下造化奇遇！达成每日运动与作息里程即可开启机缘盲盒，收获额外丰厚修为。
+              {{ pick(
+                '凡向道自律者，墨老亦会随手降下造化奇遇！达成每日运动与作息里程即可开启机缘盲盒，收获额外丰厚修为。',
+                'Discipline brings serendipity! Hit daily movement and rest milestones to unlock fortune chests packed with bonus cultivation XP.'
+              ) }}
             </p>
           </div>
           <div class="card-showcase">
@@ -123,7 +131,7 @@
                   <img
                     loading="lazy"
                     src="../assets/watch/media__1776148448531.png"
-                    alt="天降机缘"
+                    :alt="pick('天降机缘', 'Fortune Chest')"
                     class="watch-screen-img"
                   />
                 </div>
@@ -136,10 +144,13 @@
         <!-- 模块 3：健康五行法则 -->
         <div class="bento-card fade-in-up">
           <div class="card-header">
-            <span class="card-badge badge-green">⚡️ HealthKit 转化</span>
-            <h4 class="card-title">五行法则 · 融汇一身</h4>
+            <span class="card-badge badge-green">{{ pick('⚡️ HealthKit 转化', '⚡️ HealthKit Sync') }}</span>
+            <h4 class="card-title">{{ pick('五行法则 · 融汇一身', 'Five-Element Health Rules') }}</h4>
             <p class="card-desc">
-              步数化木、卡路里化金、深度睡眠凝水。金木水火土五行资质随心相生，现实健康自律与东方玄幻深度融合。
+              {{ pick(
+                '步数化木、卡路里化金、深度睡眠凝水。金木水火土五行资质随心相生，现实健康自律与东方玄幻深度融合。',
+                'Steps feed Wood, calories forge Metal, and deep sleep condenses Water—harmonizing real-world HealthKit habits with elemental growth.'
+              ) }}
             </p>
           </div>
           <div class="card-showcase">
@@ -151,7 +162,7 @@
                   <img
                     loading="lazy"
                     src="../assets/watch/media__1776148448552.png"
-                    alt="五行法则"
+                    :alt="pick('五行法则', 'Five-Element Rules')"
                     class="watch-screen-img"
                   />
                 </div>
@@ -164,10 +175,13 @@
         <!-- 模块 4：法器宝阁灵魄自由 -->
         <div class="bento-card fade-in-up">
           <div class="card-header">
-            <span class="card-badge badge-cyan">🗡️ 灵魄自由</span>
-            <h4 class="card-title">法器宝阁 · 心法随心</h4>
+            <span class="card-badge badge-cyan">{{ pick('🗡️ 灵魄自由', '🗡️ Model Armory') }}</span>
+            <h4 class="card-title">{{ pick('法器宝阁 · 心法随心', 'GGUF Artifact Armory') }}</h4>
             <p class="card-desc">
-              安装包轻巧纯净，不强制内置笨重大模型。宝阁按需接引高效量化小模型，支持从本地沙盒自由导入 .gguf 专属心法。
+              {{ pick(
+                '安装包轻巧纯净，不强制内置笨重大模型。宝阁按需接引高效量化小模型，支持从本地沙盒自由导入 .gguf 专属心法。',
+                'Ultra-light app footprint with no bloated bundled weights—download compact quantized models on demand or import your own .gguf files.'
+              ) }}
             </p>
           </div>
           <div class="card-showcase">
@@ -179,7 +193,7 @@
                   <img
                     loading="lazy"
                     src="../assets/watch/media__1776148448521.png"
-                    alt="法器宝阁"
+                    :alt="pick('法器宝阁', 'GGUF Model Armory')"
                     class="watch-screen-img"
                   />
                 </div>
@@ -196,13 +210,16 @@
       <div class="companion-text">
         <div class="badge-pill mb-3">
           <span class="badge-dot badge-dot-cyan"></span>
-          <span>纯本地离线端侧 AI · 绝对隐私零泄露</span>
+          <span>{{ pick('纯本地离线端侧 AI · 绝对隐私零泄露', '100% Offline On-Device AI · Zero Data Leaks') }}</span>
         </div>
         <h3 class="companion-heading gradient-gold">
-          随身戒指老爷爷 · <span class="gradient-cyan">识海伴修</span>
+          {{ pick('随身戒指老爷爷 ·', 'Ring Spirit Elder Mo ·') }} <span class="gradient-cyan">{{ pick('识海伴修', 'Mind Companion') }}</span>
         </h3>
         <p class="companion-desc">
-          修炼之路何其孤寂？我们为你内置了名为“墨老”的戒指残魂。他性格孤傲毒舌、护短犀利，能真实感知你的运动历程与每日突破，在神念传音中带来直击道心的犀利点拨。
+          {{ pick(
+            '修炼之路何其孤寂？我们为你内置了名为“墨老”的戒指残魂。他性格孤傲毒舌、护短犀利，能真实感知你的运动历程与每日突破，在神念传音中带来直击道心的犀利点拨。',
+            'Never walk the cultivation path alone. Meet "Elder Mo"—a sharp-tongued yet fiercely protective ring spirit who tracks your real workouts and delivers witty, insightful guidance.'
+          ) }}
         </p>
 
         <!-- 离线隐私硬核承诺 -->
@@ -213,17 +230,17 @@
             </svg>
           </div>
           <div class="guarantee-content">
-            <strong>100% 离线单机运行 · 零云端上传</strong>
-            <p>基于先进移动端量化大模型推理内核，一切对话与 HealthKit 均在本地沙盒完成，绝无网络上报隐患。</p>
+            <strong>{{ pick('100% 离线单机运行 · 零云端上传', '100% Offline Execution · Zero Cloud Uploads') }}</strong>
+            <p>{{ pick('基于先进移动端量化大模型推理内核，一切对话与 HealthKit 均在本地沙盒完成，绝无网络上报隐患。', 'Powered by a local mobile quantized LLM engine—all chats and HealthKit conversions stay inside your sandbox.') }}</p>
           </div>
         </div>
 
         <!-- 药丸特色标签 -->
         <div class="tag-row">
-          <span class="feature-pill">⚡️ 毫秒级神念传音</span>
-          <span class="feature-pill">🛡️ 纯单机离线运行</span>
-          <span class="feature-pill">🧘 真实感知运动历程</span>
-          <span class="feature-pill">📱 适配 iPhone Duo 大屏</span>
+          <span class="feature-pill">{{ pick('⚡️ 毫秒级神念传音', '⚡️ Instant Local Replies') }}</span>
+          <span class="feature-pill">{{ pick('🛡️ 纯单机离线运行', '🛡️ 100% Offline AI') }}</span>
+          <span class="feature-pill">{{ pick('🧘 真实感知运动历程', '🧘 Workout-Aware Guidance') }}</span>
+          <span class="feature-pill">{{ pick('📱 适配 iPhone Duo 大屏', '📱 iPhone Duo Ready') }}</span>
         </div>
       </div>
 
@@ -237,7 +254,7 @@
             <img
               loading="lazy"
               src="../assets/watch/media__1776148463757.png"
-              alt="墨老戒灵对话"
+              :alt="pick('墨老戒灵对话', 'Elder Mo AI Chat')"
               class="iphone-screen-img"
             />
           </div>
@@ -250,6 +267,9 @@
 
 <script setup>
 import { onMounted } from 'vue'
+import { useI18n } from '../i18n'
+
+const { pick } = useI18n()
 
 onMounted(() => {
   const observers = new IntersectionObserver((entries) => {

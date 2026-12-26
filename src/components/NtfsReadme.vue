@@ -4,14 +4,16 @@
     <section class="hero-showcase blur-backdrop">
       <div class="hero-text center-aligned">
         <div class="tag-new">APPLE FSKIT · PURE RUST · APP SANDBOX</div>
-        <h1 class="display-title gradient-text-ntfs">免闭 SIP · 纯沙盒原生读写 NTFS</h1>
+        <h1 class="display-title gradient-text-ntfs">{{ pick('免闭 SIP · 纯沙盒原生读写 NTFS', 'No SIP Disable · Native Sandboxed NTFS') }}</h1>
         <p class="hero-subtitle">
-          THLNTFS 专为 macOS 15.4 及以上版本打造。依托 Apple 原生用户态文件系统框架（FSKit）与纯 Rust 读写引擎构建，
-          全面运行于 App Sandbox 沙箱内，无需关闭系统完整性保护（SIP）或安装传统内核扩展（KEXT），即插即用稳定读写 Windows NTFS 外置磁盘。
+          {{ pick(
+            'THLNTFS 专为 macOS 15.4 及以上版本打造。依托 Apple 原生用户态文件系统框架（FSKit）与纯 Rust 读写引擎构建，全面运行于 App Sandbox 沙箱内，无需关闭系统完整性保护（SIP）或安装传统内核扩展（KEXT），即插即用稳定读写 Windows NTFS 外置磁盘。',
+            'Built specifically for macOS 15.4+. Powered by Apple’s native user-space FSKit framework and a pure Rust read/write engine running 100% inside the App Sandbox—no SIP disabling or legacy KEXT drivers required.'
+          ) }}
         </p>
         <div class="download-options">
           <a href="https://testflight.apple.com/join/M4m7u1uJ" target="_blank" rel="noopener noreferrer" class="tf-badge">
-            <span class="icon"></span> 加入 TestFlight 公测体验
+            <span class="icon"></span> {{ pick('加入 TestFlight 公测体验', 'Join TestFlight Public Beta') }}
           </a>
           <a href="https://github.com/never88gone/thlntfs" target="_blank" rel="noopener noreferrer" class="store-badge bg-black">
             <span class="store-icon">⌥</span>
@@ -24,7 +26,7 @@
       </div>
       <div class="hero-center-graphic">
         <div class="device-frame drop-shadow">
-          <img loading="lazy" src="../assets/ntfs/01-main.png" alt="THLNTFS 主管理控制台真实界面" class="inner-img" />
+          <img loading="lazy" src="../assets/ntfs/01-main.png" :alt="pick('THLNTFS 主管理控制台真实界面', 'THLNTFS Main Console')" class="inner-img" />
         </div>
       </div>
     </section>
@@ -35,14 +37,16 @@
       <div class="masonry-item large-card glass-panel">
         <div class="card-text">
           <div class="tag accent-blue">FSKit + rust-fs-ntfs</div>
-          <h3>Apple 原生 FSKit 扩展与纯 Rust 用户态引擎</h3>
+          <h3>{{ pick('Apple 原生 FSKit 扩展与纯 Rust 用户态引擎', 'Native Apple FSKit & Pure Rust Engine') }}</h3>
           <p>
-            基于 macOS 原生 FSKit FSModule 用户态框架，彻底告别内核恐慌（Kernel Panic）与关闭 SIP 的安全隐患。
-            底层驱动由纯 Rust 编写（MFT 解析、B-Tree 目录索引、动态簇链扩展与脏位检测），支持大文件高并发稳定读写与即时落盘校验。
+            {{ pick(
+              '基于 macOS 原生 FSKit FSModule 用户态框架，彻底告别内核恐慌（Kernel Panic）与关闭 SIP 的安全隐患。底层驱动由纯 Rust 编写（MFT 解析、B-Tree 目录索引、动态簇链扩展与脏位检测），支持大文件高并发稳定读写与即时落盘校验。',
+              'Runs as a user-space FSKit FSModule extension, eliminating Kernel Panics and SIP risks. Its pure Rust core handles MFT parsing, B-Tree indexes, dynamic cluster allocation, and dirty-volume safety checks.'
+            ) }}
           </p>
         </div>
         <div class="media-stack">
-          <img loading="lazy" src="../assets/ntfs/03-engine.png" alt="FSKit 与纯 Rust 引擎策略" class="drop-shadow rounded hover-lift" />
+          <img loading="lazy" src="../assets/ntfs/03-engine.png" :alt="pick('FSKit 与纯 Rust 引擎策略', 'FSKit & Pure Rust Engine Strategy')" class="drop-shadow rounded hover-lift" />
         </div>
       </div>
 
@@ -50,13 +54,16 @@
       <div class="masonry-item standard-card glass-panel">
         <div class="card-text">
           <div class="tag accent-cyan">Menu Bar Assistant</div>
-          <h3>轻量级菜单栏常驻助手</h3>
+          <h3>{{ pick('轻量级菜单栏常驻助手', 'Lightweight Menu Bar Companion') }}</h3>
           <p>
-            随手掌控 FSKit 扩展启用状态与已挂载的 NTFS 移动硬盘、U 盘。无需打开主窗口，即可一键在访达中定位展示，或执行沙盒安全卸载推出。
+            {{ pick(
+              '随手掌控 FSKit 扩展启用状态与已挂载的 NTFS 移动硬盘、U 盘。无需打开主窗口，即可一键在访达中定位展示，或执行沙盒安全卸载推出。',
+              'Check FSKit extension status and mounted NTFS drives from your menu bar. Reveal in Finder or safely eject without opening the main window.'
+            ) }}
           </p>
         </div>
         <div class="media-box">
-          <img loading="lazy" src="../assets/ntfs/02-popover.png" alt="菜单栏助手界面" class="drop-shadow rounded" />
+          <img loading="lazy" src="../assets/ntfs/02-popover.png" :alt="pick('菜单栏助手界面', 'Menu Bar Popover')" class="drop-shadow rounded" />
         </div>
       </div>
 
@@ -64,13 +71,16 @@
       <div class="masonry-item standard-card glass-panel">
         <div class="card-text">
           <div class="tag accent-emerald">Real Hardware Telemetry</div>
-          <h3>真实物理分区拓扑与 IOKit 速率</h3>
+          <h3>{{ pick('真实物理分区拓扑与 IOKit 速率', 'Real Partition Map & IOKit Throughput') }}</h3>
           <p>
-            通过 IOKit 与 DiskArbitration 直接读取物理设备 MBR/GPT 分片布局、真实剩余空间及 IOBlockStorageDriver 硬件吞吐字节数，空闲与传输一目了然，绝无模拟虚假数据。
+            {{ pick(
+              '通过 IOKit 与 DiskArbitration 直接读取物理设备 MBR/GPT 分片布局、真实剩余空间及 IOBlockStorageDriver 硬件吞吐字节数，空闲与传输一目了然，绝无模拟虚假数据。',
+              'Reads authentic MBR/GPT layouts, capacity, and live IOBlockStorageDriver throughput directly via IOKit and DiskArbitration—zero mocked metrics.'
+            ) }}
           </p>
         </div>
         <div class="media-box">
-          <img loading="lazy" src="../assets/ntfs/04-general.png" alt="系统集成与通用设置" class="drop-shadow rounded" />
+          <img loading="lazy" src="../assets/ntfs/04-general.png" :alt="pick('系统集成与通用设置', 'System Integration & Settings')" class="drop-shadow rounded" />
         </div>
       </div>
 
@@ -79,14 +89,16 @@
         <div class="card-content-flex">
           <div class="card-text">
             <div class="tag accent-violet">App Sandbox Compliant</div>
-            <h3>沙盒合规的磁盘管理与透明开源</h3>
+            <h3>{{ pick('沙盒合规的磁盘管理与透明开源', 'Sandboxed Disk Tools & Open Transparency') }}</h3>
             <p>
-              严格遵循 Mac App Store 沙盒规范：卷标在线重命名与 Spotlight 索引控制（.metadata_never_index）均通过 macOS 标准 NSOpenPanel 目录授权后执行；
-              底层急救修复与格式化直接联动系统原生「磁盘工具」；所有底层开源组件（Apache-2.0 / MIT）在“诊断与关于”页完整公开。
+              {{ pick(
+                '严格遵循 Mac App Store 沙盒规范：卷标在线重命名与 Spotlight 索引控制（.metadata_never_index）均通过 macOS 标准 NSOpenPanel 目录授权后执行；底层急救修复与格式化直接联动系统原生「磁盘工具」；所有底层开源组件（Apache-2.0 / MIT）在“诊断与关于”页完整公开。',
+                'Strictly Mac App Store sandbox compliant: volume renaming and Spotlight controls (.metadata_never_index) use NSOpenPanel consent, while Disk Utility handles format and repair. Full Apache-2.0 / MIT attributions are listed in About.'
+              ) }}
             </p>
           </div>
           <div class="card-image-side">
-            <img loading="lazy" src="../assets/ntfs/05-about.png" alt="沙盒自检与开源致谢" class="drop-shadow rounded" />
+            <img loading="lazy" src="../assets/ntfs/05-about.png" :alt="pick('沙盒自检与开源致谢', 'Sandbox Diagnostics & Licenses')" class="drop-shadow rounded" />
           </div>
         </div>
       </div>
@@ -95,25 +107,25 @@
     <!-- Setup Guide & FAQ -->
     <section class="guide-section">
       <div class="section-header center-aligned">
-        <h2 class="display-text">快速启用与常见问题</h2>
-        <p class="section-desc">三步启用 macOS 系统级 FSKit 读写支持</p>
+        <h2 class="display-text">{{ pick('快速启用与常见问题', 'Quick Setup & FAQ') }}</h2>
+        <p class="section-desc">{{ pick('三步启用 macOS 系统级 FSKit 读写支持', 'Enable native macOS FSKit NTFS read/write in 3 steps') }}</p>
       </div>
 
       <div class="guide-grid">
         <div class="guide-card">
           <span class="step-num">01</span>
-          <h4>启用系统文件系统扩展</h4>
-          <p>首次打开 THLNTFS 后，前往「系统设置 → 通用 → 登录项与扩展 → 文件系统扩展」中开启 THLNTFS。</p>
+          <h4>{{ pick('启用系统文件系统扩展', 'Enable File System Extension') }}</h4>
+          <p>{{ pick('首次打开 THLNTFS 后，前往「系统设置 → 通用 → 登录项与扩展 → 文件系统扩展」中开启 THLNTFS。', 'After opening THLNTFS, go to System Settings → General → Login Items & Extensions → File System Extensions and enable THLNTFS.') }}</p>
         </div>
         <div class="guide-card">
           <span class="step-num">02</span>
-          <h4>接入并管理 NTFS 外置盘</h4>
-          <p>接入 NTFS 移动硬盘或 U 盘即可由系统原生接管为可读写状态（若此前已以只读挂载，请推出并重插一次）。</p>
+          <h4>{{ pick('接入并管理 NTFS 外置盘', 'Connect Your NTFS Drive') }}</h4>
+          <p>{{ pick('接入 NTFS 移动硬盘或 U 盘即可由系统原生接管为可读写状态（若此前已以只读挂载，请推出并重插一次）。', 'Plug in your NTFS SSD or flash drive to mount natively in read/write mode (eject and replug if previously mounted read-only).') }}</p>
         </div>
         <div class="guide-card">
           <span class="step-num">03</span>
-          <h4>为何磁盘工具有时显示 ExFAT？</h4>
-          <p>MBR 分区表下 NTFS 与 exFAT 共用 0x07（Windows_NTFS）分区类型，系统磁盘工具因未在受保护系统目录找到内置包而回退显示，盘体底层实际仍为标准 NTFS。</p>
+          <h4>{{ pick('为何磁盘工具有时显示 ExFAT？', 'Why Does Disk Utility Show ExFAT?') }}</h4>
+          <p>{{ pick('MBR 分区表下 NTFS 与 exFAT 共用 0x07（Windows_NTFS）分区类型，系统磁盘工具因未在受保护系统目录找到内置包而回退显示，盘体底层实际仍为标准 NTFS。', 'Under MBR, NTFS and exFAT share partition type 0x07 (Windows_NTFS), causing Disk Utility to fall back visually while the volume stays standard NTFS underneath.') }}</p>
         </div>
       </div>
     </section>
@@ -122,10 +134,12 @@
     <section class="privacy-banner glass-panel">
       <div class="banner-icon">🛡️</div>
       <div class="banner-text">
-        <h3>零联网统计 · 纯本地沙盒闭环</h3>
+        <h3>{{ pick('零联网统计 · 纯本地沙盒闭环', 'Zero Telemetry · Pure Local Sandbox') }}</h3>
         <p>
-          THLNTFS 无需注册登录，不含广告与任何第三方数据追踪 SDK；仅当您主动重命名卷标或修改 Spotlight 配置时，才通过系统标准文件夹面板请求对应磁盘目录授权。
-          详细条款请参阅《THLNTFS 隐私政策》。
+          {{ pick(
+            'THLNTFS 无需注册登录，不含广告与任何第三方数据追踪 SDK；仅当您主动重命名卷标或修改 Spotlight 配置时，才通过系统标准文件夹面板请求对应磁盘目录授权。详细条款请参阅《THLNTFS 隐私政策》。',
+            'THLNTFS requires no sign-in and includes zero ad or tracking SDKs. Folder access via NSOpenPanel is requested solely when you choose to rename a drive or toggle Spotlight indexing.'
+          ) }}
         </p>
       </div>
     </section>
@@ -133,6 +147,8 @@
 </template>
 
 <script setup>
+import { useI18n } from '../i18n';
+const { pick } = useI18n();
 </script>
 
 <style scoped>

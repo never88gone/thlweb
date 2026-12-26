@@ -3,9 +3,9 @@
     <!-- Hero 区域 -->
     <section class="tf-hero">
       <div class="tf-hero-content">
-        <div class="tf-badge">✈️ TestFlight 内测</div>
-        <h1 class="tf-title display-text">申请内测资格</h1>
-        <p class="tf-subtitle">提交您的购买凭证，我们将在 24 小时内审核并向您发送 TestFlight 邀请链接</p>
+        <div class="tf-badge">{{ pick('✈️ TestFlight 内测', '✈️ TestFlight Beta') }}</div>
+        <h1 class="tf-title display-text">{{ pick('申请内测资格', 'Apply for Beta Access') }}</h1>
+        <p class="tf-subtitle">{{ pick('提交您的购买凭证，我们将在 24 小时内审核并向您发送 TestFlight 邀请链接', 'Submit your purchase details and we will review your request and send a TestFlight invite within 24 hours.') }}</p>
       </div>
     </section>
 
@@ -20,10 +20,11 @@
               <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
           </div>
-          <h2>申请已提交！</h2>
-          <p>感谢您的申请，我们会尽快审核。<br>通过后将以邮件形式发送 TestFlight 邀请链接。</p>
-          <p class="success-note">申请编号：<strong>#{{ submittedId }}</strong></p>
-          <button class="btn-primary" @click="resetForm">再次申请</button>
+          <h2>{{ pick('申请已提交！', 'Application Submitted!') }}</h2>
+          <p v-if="!isEn">感谢您的申请，我们会尽快审核。<br>通过后将以邮件形式发送 TestFlight 邀请链接。</p>
+          <p v-else>Thank you for applying. We will review your request soon.<br>Once approved, your TestFlight invite link will arrive via email.</p>
+          <p class="success-note">{{ pick('申请编号：', 'Request ID: ') }}<strong>#{{ submittedId }}</strong></p>
+          <button class="btn-primary" @click="resetForm">{{ pick('再次申请', 'Submit Another') }}</button>
         </div>
 
         <!-- 申请表单 -->
@@ -32,18 +33,18 @@
 
             <!-- 当前申请的应用 -->
             <div class="form-group">
-              <label class="form-label">您正在申请 <span class="required">*</span></label>
+              <label class="form-label">{{ pick('您正在申请', 'Application') }} <span class="required">*</span></label>
               <div class="selected-app-display" v-if="selectedApp">
                 <div class="app-badge-elegant">
-                  <img loading="lazy" :src="getAppImage(selectedApp.id)" :alt="selectedApp.name" class="app-real-icon" />
-                  <span class="app-label">{{ selectedApp.name }}</span>
+                  <img loading="lazy" :src="getAppImage(selectedApp.id)" :alt="isEn ? selectedApp.nameEn : selectedApp.name" class="app-real-icon" />
+                  <span class="app-label">{{ isEn ? selectedApp.nameEn : selectedApp.name }}</span>
                 </div>
               </div>
               <div v-else>
                 <select v-model="form.app_id" class="form-input" :class="{ error: errors.app_id }">
-                  <option value="" disabled>请选择要申请的应用</option>
+                  <option value="" disabled>{{ pick('请选择要申请的应用', 'Select an app') }}</option>
                   <option v-for="app in APP_LIST" :key="app.id" :value="app.id">
-                    {{ app.name }}
+                    {{ isEn ? app.nameEn : app.name }}
                   </option>
                 </select>
                 <p v-if="errors.app_id" class="field-error">{{ errors.app_id }}</p>
@@ -51,16 +52,16 @@
 
               <div v-if="publicTfUrl" class="public-tf-hint">
                 <span class="hint-icon">💡</span>
-                <span>该应用当前开放公测，您也可以</span>
+                <span>{{ pick('该应用当前开放公测，您也可以', 'This app has an open beta—you can also') }}</span>
                 <a :href="publicTfUrl" target="_blank" rel="noopener noreferrer" class="public-tf-link">
-                  直接加入 TestFlight 公测 →
+                  {{ pick('直接加入 TestFlight 公测 →', 'Join TestFlight directly →') }}
                 </a>
               </div>
             </div>
 
             <!-- 邮箱 -->
             <div class="form-group">
-              <label class="form-label" for="email">联系邮箱 <span class="required">*</span></label>
+              <label class="form-label" for="email">{{ pick('联系邮箱', 'Contact Email') }} <span class="required">*</span></label>
               <input
                 id="email"
                 v-model="form.email"
@@ -71,46 +72,46 @@
                 autocomplete="email"
               />
               <p v-if="errors.email" class="field-error">{{ errors.email }}</p>
-              <p class="field-hint">TestFlight 邀请链接将发送至此邮箱</p>
+              <p class="field-hint">{{ pick('TestFlight 邀请链接将发送至此邮箱', 'Your TestFlight invite link will be sent here') }}</p>
             </div>
 
             <!-- 订单 ID -->
             <div class="form-group">
-              <label class="form-label" for="order_id">订单 ID <span class="required">*</span></label>
+              <label class="form-label" for="order_id">{{ pick('订单 ID', 'Order ID') }} <span class="required">*</span></label>
               <input
                 id="order_id"
                 v-model="form.order_id"
                 type="text"
                 class="form-input"
                 :class="{ error: errors.order_id }"
-                placeholder="请输入您的购买订单号"
+                :placeholder="pick('请输入您的购买订单号', 'Enter your purchase order ID')"
               />
               <p v-if="errors.order_id" class="field-error">{{ errors.order_id }}</p>
-              <p class="field-hint">可在 App Store 或支付平台的购买记录中找到</p>
+              <p class="field-hint">{{ pick('可在 App Store 或支付平台的购买记录中找到', 'Found in your App Store or payment receipt history') }}</p>
             </div>
 
             <!-- iCloud 账号（选填） -->
             <div class="form-group">
               <label class="form-label" for="icloud">
-                iCloud 账号
-                <span class="optional-badge">选填</span>
+                {{ pick('iCloud 账号', 'Apple / iCloud Account') }}
+                <span class="optional-badge">{{ pick('选填', 'Optional') }}</span>
               </label>
               <input
                 id="icloud"
                 v-model="form.icloud"
                 type="email"
                 class="form-input"
-                placeholder="your@icloud.com（可不填）"
+                :placeholder="pick('your@icloud.com（可不填）', 'your@icloud.com (optional)')"
                 autocomplete="off"
               />
-              <p class="field-hint">填写后可加快审核速度</p>
+              <p class="field-hint">{{ pick('填写后可加快审核速度', 'Helps us approve your invitation faster') }}</p>
             </div>
 
             <!-- 订单截图 -->
             <div class="form-group">
               <label class="form-label">
-                订单截图
-                <span class="optional-badge">选填</span>
+                {{ pick('订单截图', 'Receipt Screenshot') }}
+                <span class="optional-badge">{{ pick('选填', 'Optional') }}</span>
               </label>
 
               <!-- 上传区域 -->
@@ -132,21 +133,21 @@
 
                 <!-- 预览图 -->
                 <div v-if="previewUrl" class="preview-wrapper">
-                  <img loading="lazy" :src="previewUrl" alt="订单截图预览" class="preview-img" />
+                  <img loading="lazy" :src="previewUrl" :alt="pick('订单截图预览', 'Receipt preview')" class="preview-img" />
                   <button type="button" class="remove-img" @click.stop="removeImage">✕</button>
                 </div>
 
                 <!-- 上传中 -->
                 <div v-else-if="uploading" class="upload-state">
                   <div class="spinner"></div>
-                  <p>上传中 {{ uploadProgress }}%</p>
+                  <p>{{ pick('上传中', 'Uploading') }} {{ uploadProgress }}%</p>
                 </div>
 
                 <!-- 空状态 -->
                 <div v-else class="upload-state">
                   <div class="upload-icon">📷</div>
-                  <p class="upload-text">点击或拖拽图片到此处</p>
-                  <p class="upload-hint">支持 JPG、PNG、WebP，最大 5MB</p>
+                  <p class="upload-text">{{ pick('点击或拖拽图片到此处', 'Click or drag an image here') }}</p>
+                  <p class="upload-hint">{{ pick('支持 JPG、PNG、WebP，最大 5MB', 'Supports JPG, PNG, WebP (Max 5MB)') }}</p>
                 </div>
               </div>
               <p v-if="errors.screenshot" class="field-error">{{ errors.screenshot }}</p>
@@ -161,8 +162,8 @@
                 :disabled="loading || uploading"
               >
                 <span v-if="loading" class="spinner-sm"></span>
-                <span v-else-if="uploading">截图上传中...</span>
-                <span v-else>提交申请 →</span>
+                <span v-else-if="uploading">{{ pick('截图上传中...', 'Uploading screenshot...') }}</span>
+                <span v-else>{{ pick('提交申请 →', 'Submit Request →') }}</span>
               </button>
             </div>
 
@@ -178,8 +179,8 @@
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
             </div>
-            <h3>审核时效</h3>
-            <p>提交后 24 小时内完成审核，工作日更快</p>
+            <h3>{{ pick('审核时效', 'Fast Review') }}</h3>
+            <p>{{ pick('提交后 24 小时内完成审核，工作日更快', 'Reviewed within 24 hours, even faster on weekdays') }}</p>
           </div>
           <div class="info-card glass-card">
             <div class="info-icon">
@@ -188,8 +189,8 @@
                 <polyline points="22,6 12,13 2,6"></polyline>
               </svg>
             </div>
-            <h3>邮件通知</h3>
-            <p>审核通过后，邀请链接将发送至您的邮箱</p>
+            <h3>{{ pick('邮件通知', 'Email Delivery') }}</h3>
+            <p>{{ pick('审核通过后，邀请链接将发送至您的邮箱', 'Your TestFlight invite will be sent directly to your inbox') }}</p>
           </div>
           <div class="info-card glass-card">
             <div class="info-icon">
@@ -198,8 +199,8 @@
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
             </div>
-            <h3>数据安全</h3>
-            <p>您的信息仅用于资格验证，不会被泄露</p>
+            <h3>{{ pick('数据安全', 'Data Privacy') }}</h3>
+            <p>{{ pick('您的信息仅用于资格验证，不会被泄露', 'Used strictly for beta verification and never shared') }}</p>
           </div>
         </div>
       </div>
@@ -210,6 +211,9 @@
 <script setup>
 import { ref, reactive, computed } from 'vue';
 import { useRoute } from 'vue-router';
+import { useI18n } from '../i18n';
+
+const { isEn, pick } = useI18n();
 
 const props = defineProps({
   appId: { type: String, default: '' }
@@ -217,19 +221,19 @@ const props = defineProps({
 
 // App 清单（与全系列应用保持一致）
 const APP_LIST = [
-  { id: 'thl-dance',    name: '糖葫芦Dance',   icon: '💃' },
-  { id: 'thl-shot',     name: '糖葫芦截屏',   icon: '📸' },
-  { id: 'thl-ntfs',     name: 'THLNTFS',      icon: '💾' },
-  { id: 'thl-markdown', name: '糖葫芦墨记',   icon: '📝' },
-  { id: 'thl-browser',  name: '糖葫芦浏览器', icon: '🌐' },
-  { id: 'thl-screen',   name: '糖葫芦投屏',   icon: '📡' },
-  { id: 'thl-play',     name: '糖葫芦享屏',   icon: '🎬' },
-  { id: 'thl-tv',       name: '糖葫芦TV',     icon: '📺' },
-  { id: 'thl-pdf',      name: '糖葫芦PDF',    icon: '📄' },
-  { id: 'thl-watch',    name: '糖葫芦修仙',   icon: '⌚' },
-  { id: 'thl-send',     name: '糖葫芦投送',   icon: '🚀' },
-  { id: 'thl-remote',   name: '糖葫芦遥控器', icon: '🎮' },
-  { id: 'thl-dytv',     name: '糖葫芦视界',   icon: '🎭' },
+  { id: 'thl-dance',    name: '糖葫芦Dance',   nameEn: 'THLDance',      icon: '💃' },
+  { id: 'thl-shot',     name: '糖葫芦截屏',   nameEn: 'THLShot',       icon: '📸' },
+  { id: 'thl-ntfs',     name: 'THLNTFS',      nameEn: 'THLNTFS',       icon: '💾' },
+  { id: 'thl-markdown', name: '糖葫芦墨记',   nameEn: 'THLMoji',       icon: '📝' },
+  { id: 'thl-browser',  name: '糖葫芦浏览器', nameEn: 'THLBrowser',    icon: '🌐' },
+  { id: 'thl-screen',   name: '糖葫芦投屏',   nameEn: 'THLScreen',     icon: '📡' },
+  { id: 'thl-play',     name: '糖葫芦享屏',   nameEn: 'THLPlay',       icon: '🎬' },
+  { id: 'thl-tv',       name: '糖葫芦TV',     nameEn: 'THLTV',         icon: '📺' },
+  { id: 'thl-pdf',      name: '糖葫芦PDF',    nameEn: 'THLPDF',        icon: '📄' },
+  { id: 'thl-watch',    name: '糖葫芦修仙',   nameEn: 'THLCultivate',  icon: '⌚' },
+  { id: 'thl-send',     name: '糖葫芦投送',   nameEn: 'THLSend',       icon: '🚀' },
+  { id: 'thl-remote',   name: '糖葫芦遥控器', nameEn: 'THLRemote',     icon: '🎮' },
+  { id: 'thl-dytv',     name: '糖葫芦视界',   nameEn: 'THLDYTV',       icon: '🎭' },
 ];
 
 function getAppImage(id) {
@@ -284,11 +288,11 @@ const isDragOver = ref(false);
 
 function validate() {
   Object.keys(errors).forEach(k => delete errors[k]);
-  if (!form.app_id) errors.app_id = '请选择要申请的应用';
+  if (!form.app_id) errors.app_id = pick('请选择要申请的应用', 'Please select an application');
   if (!form.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-    errors.email = '请输入有效的邮箱地址';
+    errors.email = pick('请输入有效的邮箱地址', 'Please enter a valid email address');
   if (!form.order_id || form.order_id.trim().length < 3)
-    errors.order_id = '请输入有效的订单 ID';
+    errors.order_id = pick('请输入有效的订单 ID', 'Please enter a valid order ID');
   return Object.keys(errors).length === 0;
 }
 
@@ -305,7 +309,7 @@ function handleDrop(e) {
 
 async function uploadFile(file) {
   if (file.size > 5 * 1024 * 1024) {
-    errors.screenshot = '图片大小不能超过 5MB';
+    errors.screenshot = pick('图片大小不能超过 5MB', 'Image size must not exceed 5MB');
     return;
   }
   delete errors.screenshot;
@@ -321,11 +325,11 @@ async function uploadFile(file) {
     if (data.url) {
       form.screenshot_url = data.url;
     } else {
-      errors.screenshot = data.error || '上传失败';
+      errors.screenshot = data.error || pick('上传失败', 'Upload failed');
       previewUrl.value = '';
     }
   } catch {
-    errors.screenshot = '上传失败，请检查网络后重试';
+    errors.screenshot = pick('上传失败，请检查网络后重试', 'Upload failed, please check your connection');
     previewUrl.value = '';
   } finally {
     uploading.value = false;
@@ -361,10 +365,10 @@ async function submitForm() {
       submitted.value = true;
       submittedId.value = data.id;
     } else {
-      submitError.value = data.error || '提交失败，请稍后再试';
+      submitError.value = data.error || pick('提交失败，请稍后再试', 'Submission failed, please try again');
     }
   } catch {
-    submitError.value = '网络错误，请检查连接后重试';
+    submitError.value = pick('网络错误，请检查连接后重试', 'Network error, please try again');
   } finally {
     loading.value = false;
   }
@@ -401,7 +405,7 @@ function resetForm() {
   border: 1px solid rgba(249, 115, 22, 0.3);
   border-radius: 100px;
   font-size: 0.9rem;
-  color: var(--accent-blue);
+  color: var(--accent-blue, #f97316);
   font-weight: 500;
   margin-bottom: 1.5rem;
   letter-spacing: 0.04em;
@@ -410,7 +414,7 @@ function resetForm() {
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   font-weight: 800;
   margin-bottom: 1.2rem;
-  background: var(--accent-gradient);
+  background: var(--accent-gradient, linear-gradient(135deg, #ff4e50 0%, #f9d423 100%));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

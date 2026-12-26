@@ -3,17 +3,20 @@
     <!-- Hero Section -->
     <section class="hero-showcase">
       <div class="hero-text">
-        <h1 class="display-title">重塑客厅浏览体验</h1>
+        <h1 class="display-title">{{ pick('重塑客厅浏览体验', 'Reimagine Web Browsing on TV') }}</h1>
         <p class="hero-subtitle">
-          为大屏幕量身定制。以强大的媒体解析兼容性，全维度支持优酷、短视频、腾讯视频等复杂架构的站点网络。这不只是一款浏览器，这是您通向宽广数字世界的私家门户。
+          {{ pick(
+            '为大屏幕量身定制。以强大的媒体解析兼容性，全维度支持优酷、短视频、腾讯视频等复杂架构的站点网络。这不只是一款浏览器，这是您通向宽广数字世界的私家门户。',
+            'Purpose-built for 4K big screens with broad HTML5 media support, a 4D remote cursor engine, local JS script injection, and a disguised ambient flip clock.'
+          ) }}
         </p>
         <a href="https://testflight.apple.com/join/WpRhUUyp" target="_blank" rel="noopener noreferrer" class="cta-button primary-cta">
-          加入 TestFlight 内测
+          {{ pick('加入 TestFlight 内测', 'Join TestFlight Beta') }}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
       </div>
       <div class="hero-image-wrapper floating-anim">
-        <img loading="lazy" src="../assets/browser/Logo.png" alt="糖葫芦浏览器标志" class="hero-app-icon" />
+        <img loading="lazy" src="../assets/browser/Logo.png" :alt="pick('糖葫芦浏览器标志', 'THLBrowser Icon')" class="hero-app-icon" />
       </div>
     </section>
 
@@ -22,14 +25,14 @@
       <!-- Feature 1 -->
       <section class="feature-row">
         <div class="feature-content">
-          <div class="tag">极简底座</div>
-          <h2>伪装待机下的无尽宇宙</h2>
-          <p>无需忍受凌乱。应用程序平日呈现极简待机时钟设计，有效释放与回收硬件资源的同时保障居家隐秘性；只需在按键上轻轻连击，专属您的主页工具箱立刻弹出，快速直连输入好的网页地址或收藏站。</p>
+          <div class="tag">{{ pick('极简底座', 'Minimalist Core') }}</div>
+          <h2>{{ pick('伪装待机下的无尽宇宙', 'A Disguised Flip Clock Gateway') }}</h2>
+          <p>{{ pick('无需忍受凌乱。应用程序平日呈现极简待机时钟设计，有效释放与回收硬件资源的同时保障居家隐秘性；只需在按键上轻轻连击，专属您的主页工具箱立刻弹出，快速直连输入好的网页地址或收藏站。', 'Opens as a sleek standby flip clock to protect living-room privacy and save tvOS memory. Double-tap Play/Pause anytime to summon your portal and bookmarks.') }}</p>
         </div>
         <div class="feature-visual">
           <div class="stack-images">
-            <img loading="lazy" src="../assets/browser/home.png" alt="时钟首页" class="img-base drop-shadow" />
-            <img loading="lazy" src="../assets/browser/setting.png" alt="系统设置" class="img-layered float-high" />
+            <img loading="lazy" src="../assets/browser/home.png" :alt="pick('时钟首页', 'Home Portal')" class="img-base drop-shadow" />
+            <img loading="lazy" src="../assets/browser/setting.png" :alt="pick('系统设置', 'Settings')" class="img-layered float-high" />
           </div>
         </div>
       </section>
@@ -37,69 +40,84 @@
       <!-- Feature 2 -->
       <section class="feature-row reversed">
         <div class="feature-content">
-          <div class="tag accent-orange">引擎架构</div>
-          <h2>全维拟态控制矩阵</h2>
+          <div class="tag accent-orange">{{ pick('引擎架构', 'Interaction Engine') }}</div>
+          <h2>{{ pick('全维拟态控制矩阵', '4-Mode Remote Interaction Matrix') }}</h2>
           <p>
-            想要操作极度复杂针对手机端或 PC 的网站？我们在底层植入了四维操作仿真器。双击触控板立刻切换模式。
+            {{ pick(
+              '想要操作极度复杂针对手机端或 PC 的网站？我们在底层植入了四维操作仿真器。双击触控板立刻切换模式。',
+              'Double-tap the remote touch area to switch seamlessly across four input modes built for complex desktop and mobile web apps:'
+            ) }}
           </p>
           <ul class="feature-list">
-            <li><strong>精准光标探测</strong>：原生鼠标物理级模拟，悬停点击无一不精。</li>
-            <li><strong>丝滑滚动模型</strong>：直接接管页面 Scroll 机制，平滑应对万字长文。</li>
-            <li><strong>指尖触控反馈</strong>：强制注入 touch 原生事件，专克只认触屏防爬取的验证体系。</li>
-            <li><strong>原生拖拽系统</strong>：极速解决滑块验证码及拼图校验。</li>
+            <li v-if="!isEn"><strong>精准光标探测</strong>：原生鼠标物理级模拟，悬停点击无一不精。</li>
+            <li v-else><strong>Cursor Click Mode</strong>: Physics-tuned virtual cursor with clickable DOM snapping.</li>
+            <li v-if="!isEn"><strong>丝滑滚动模型</strong>：直接接管页面 Scroll 机制，平滑应对万字长文。</li>
+            <li v-else><strong>Smooth Scroll Mode</strong>: Direct viewport scrolling for long articles and feeds.</li>
+            <li v-if="!isEn"><strong>指尖触控反馈</strong>：强制注入 touch 原生事件，专克只认触屏防爬取的验证体系。</li>
+            <li v-else><strong>Touch & Hover Mode</strong>: Dispatches mousedown/mousemove/mouseup to reveal hidden menus.</li>
+            <li v-if="!isEn"><strong>原生拖拽系统</strong>：极速解决滑块验证码及拼图校验。</li>
+            <li v-else><strong>Drag Mode</strong>: Grab and drag slide-to-verify CAPTCHAs effortlessly.</li>
           </ul>
         </div>
         <div class="feature-visual custom-bg gap-fix">
-          <img loading="lazy" src="../assets/browser/验证码拖动效果.gif" alt="轻松解决复杂滑块验证码演示" class="full-width-media rounded" />
+          <img loading="lazy" src="../assets/browser/验证码拖动效果.gif" :alt="pick('轻松解决复杂滑块验证码演示', 'Drag CAPTCHA Demo')" class="full-width-media rounded" />
         </div>
       </section>
 
       <!-- Feature 3 -->
       <section class="feature-row">
         <div class="feature-content">
-          <div class="tag accent-green">媒体管家</div>
-          <h2>全局视频拦截与重放</h2>
-          <p>当页面深处的视频开始奏响，我们将立即捕获播放源。长按随时呼唤大屏沉浸播放模式。强大的原生进度控制器接管一切，不仅支持精细拖拽，更内置左/右倾屏快进功能，让跳过枯燥桥段如呼吸般自然。</p>
+          <div class="tag accent-green">{{ pick('媒体管家', 'Media Manager') }}</div>
+          <h2>{{ pick('全局视频拦截与重放', 'Global Video Interception & Playback') }}</h2>
+          <p>{{ pick('当页面深处的视频开始奏响，我们将立即捕获播放源。长按随时呼唤大屏沉浸播放模式。强大的原生进度控制器接管一切，不仅支持精细拖拽，更内置左/右倾屏快进功能，让跳过枯燥桥段如呼吸般自然。', 'Automatically intercepts HTML5 fullscreen requests and hands playback over to AVPlayer, FSPlayer, KSPlayer, or VLC—with top OSD seeking and seamless resume.') }}</p>
         </div>
         <div class="feature-visual dual-grid">
-           <img loading="lazy" src="../assets/browser/browser.png" alt="短视频网页完美解析" class="drop-shadow rounded hover-zoom" />
-           <img loading="lazy" src="../assets/browser/videoplayprocess.png" alt="底层劫持的视频进度播放器" class="drop-shadow rounded hover-zoom" />
+           <img loading="lazy" src="../assets/browser/browser.png" :alt="pick('短视频网页完美解析', 'Web Video Browsing')" class="drop-shadow rounded hover-zoom" />
+           <img loading="lazy" src="../assets/browser/videoplayprocess.png" :alt="pick('底层劫持的视频进度播放器', 'Top OSD Video Scrubber')" class="drop-shadow rounded hover-zoom" />
         </div>
       </section>
 
       <!-- Feature 4 -->
       <section class="feature-row reversed">
         <div class="feature-content">
-          <div class="tag accent-purple">极客自动化</div>
-          <h2>私有脚本生态：重构每一行代码</h2>
-          <p>自带全能「开发者脚本库」。导入您的专有逻辑 JS，系统为您自动接管以下时机触发：</p>
+          <div class="tag accent-purple">{{ pick('极客自动化', 'Power Automation') }}</div>
+          <h2>{{ pick('私有脚本生态：重构每一行代码', 'Local JS Script Ecosystem') }}</h2>
+          <p>{{ pick('自带全能「开发者脚本库」。导入您的专有逻辑 JS，系统为您自动接管以下时机触发：', 'Upload custom .js scripts over Wi-Fi and bind them to three page lifecycles:') }}</p>
           <ul class="feature-list">
-            <li><strong>切入与脱离全屏时机</strong>：全自动开启宽屏画幅补偿或者去除水印保护机制。</li>
-            <li><strong>DOM树载入完毕</strong>：全自动点亮登录态或智能寻路跳过广宣。</li>
-            <li><strong>快捷动作宏面板</strong>：一键调出功能板，手动触发任意复杂的复合连招脚本。</li>
+            <li v-if="!isEn"><strong>切入与脱离全屏时机</strong>：全自动开启宽屏画幅补偿或者去除水印保护机制。</li>
+            <li v-else><strong>Enter / Exit Fullscreen</strong>: Automatically trigger widescreen layouts or UI cleanup.</li>
+            <li v-if="!isEn"><strong>DOM树载入完毕</strong>：全自动点亮登录态或智能寻路跳过广宣。</li>
+            <li v-else><strong>On Page Load</strong>: Run auto-login helpers or layout optimizations on load.</li>
+            <li v-if="!isEn"><strong>快捷动作宏面板</strong>：一键调出功能板，手动触发任意复杂的复合连招脚本。</li>
+            <li v-else><strong>Action Macro Panel</strong>: Pin custom JS buttons right inside the quick overlay menu.</li>
           </ul>
         </div>
         <div class="feature-visual">
-          <img loading="lazy" src="../assets/browser/自动脚本_final.gif" alt="自动化登录脚本示范" class="full-width-media rounded push-down" />
+          <img loading="lazy" src="../assets/browser/自动脚本_final.gif" :alt="pick('自动化登录脚本示范', 'Automated Script Demo')" class="full-width-media rounded push-down" />
         </div>
       </section>
       
       <!-- Feature 5 Extra Visuals -->
       <section class="feature-row">
         <div class="feature-content">
-          <h2>可视化装备扩展与管理库</h2>
-          <p>我们提供完善的操作界面，供您掌控成百上千张不同的代码卷轴（Scripts）。您可以为每一个特殊域名下达绝不相同的魔法指令。</p>
+          <h2>{{ pick('可视化装备扩展与管理库', 'Visual Script & Domain Manager') }}</h2>
+          <p>{{ pick('我们提供完善的操作界面，供您掌控成百上千张不同的代码卷轴（Scripts）。您可以为每一个特殊域名下达绝不相同的魔法指令。', 'Manage all your uploaded scripts visually and configure per-domain User-Agent, resolution, and automation rules.') }}</p>
         </div>
         <div class="feature-visual custom-grid-tight">
-          <img loading="lazy" src="../assets/browser/scriptmanager.png" alt="脚本管理工具" class="drop-shadow rounded" />
-          <img loading="lazy" src="../assets/browser/douyinsetting.png" alt="站点细分定制触发" class="drop-shadow rounded" />
-          <img loading="lazy" src="../assets/browser/custombtn.gif" alt="动作宏控制示范" class="drop-shadow rounded span-2-col" />
+          <img loading="lazy" src="../assets/browser/scriptmanager.png" :alt="pick('脚本管理工具', 'Script Manager')" class="drop-shadow rounded" />
+          <img loading="lazy" src="../assets/browser/douyinsetting.png" :alt="pick('站点细分定制触发', 'Per-Domain Rules')" class="drop-shadow rounded" />
+          <img loading="lazy" src="../assets/browser/custombtn.gif" :alt="pick('动作宏控制示范', 'Custom Action Macros')" class="drop-shadow rounded span-2-col" />
         </div>
       </section>
     </div>
     
   </div>
 </template>
+
+<script setup>
+import { useI18n } from '../i18n';
+const { isEn, pick } = useI18n();
+</script>
 
 <style scoped>
 /* ============== 通用排版体系 ============== */

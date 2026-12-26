@@ -5,7 +5,7 @@
     <div class="privacy-container">
       <router-link :to="`/app/${appid}`" class="back-link reveal active">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        返回应用详情
+        {{ pick('返回应用详情', 'Back to App Details') }}
       </router-link>
 
       <article v-if="appPrivacy" class="privacy-content glass-card reveal active">
@@ -15,17 +15,20 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </div>
-          <h1 class="display-text gradient-text">{{ appPrivacy.name }} 隐私政策</h1>
+          <h1 class="display-text gradient-text">{{ isEn ? `${appPrivacy.name} Privacy Policy` : `${appPrivacy.name} 隐私政策` }}</h1>
           <p class="privacy-kicker">PRIVACY POLICY</p>
-          <p class="update-time">更新日期：{{ appPrivacy.updatedAt || '2026年5月21日' }}</p>
-          <div v-if="appPrivacy.badges" class="privacy-badges" aria-label="隐私政策摘要">
+          <p class="update-time">{{ pick('更新日期：', 'Last Updated: ') }}{{ appPrivacy.updatedAt || pick('2026年5月21日', 'May 21, 2026') }}</p>
+          <div v-if="appPrivacy.badges" class="privacy-badges" :aria-label="pick('隐私政策摘要', 'Privacy Summary')">
             <span v-for="badge in appPrivacy.badges" :key="badge">{{ badge }}</span>
           </div>
         </div>
 
         <div class="privacy-body">
           <p class="lead-text">
-            {{ appPrivacy.intro || `“糖葫芦”系列产品（以下简称“我们”）深知个人信息对您的重要性，并致力于保护您的个人隐私。本隐私政策旨在向您说明在您使用 ${appPrivacy.name} 的过程中，我们如何处理您的数据、申请的系统权限以及我们对您隐私的承诺。请您在使用本应用前仔细阅读本政策。` }}
+            {{ appPrivacy.intro || pick(
+              `“糖葫芦”系列产品（以下简称“我们”）深知个人信息对您的重要性，并致力于保护您的个人隐私。本隐私政策旨在向您说明在您使用 ${appPrivacy.name} 的过程中，我们如何处理您的数据、申请的系统权限以及我们对您隐私的承诺。请您在使用本应用前仔细阅读本政策。`,
+              `THL Studio ("we") respects your privacy and is committed to safeguarding your personal data. This Privacy Policy explains how ${appPrivacy.name} handles data, system permissions, and our privacy commitments.`
+            ) }}
           </p>
 
           <section v-for="(section, index) in appPrivacy.sections" :key="index" class="privacy-section">
@@ -37,15 +40,15 @@
               <p v-for="(para, pIdx) in section.paragraphs" :key="pIdx" class="paragraph">{{ para }}</p>
               <ul v-if="section.list && section.list.length > 0" class="section-list">
                 <li v-for="(item, iIdx) in section.list" :key="iIdx">
-                  <strong>{{ item.label }}</strong>：{{ item.detail }}
+                  <strong>{{ item.label }}</strong>{{ pick('：', ': ') }}{{ item.detail }}
                 </li>
               </ul>
             </div>
           </section>
 
           <div class="privacy-footer-contact">
-            <h3>联系我们</h3>
-            <p>如果您对本隐私政策或个人信息保护有任何疑问、意见或建议，请通过以下官方邮箱与我们联系：</p>
+            <h3>{{ pick('联系我们', 'Contact Us') }}</h3>
+            <p>{{ pick('如果您对本隐私政策或个人信息保护有任何疑问、意见或建议，请通过以下官方邮箱与我们联系：', 'If you have any questions or feedback regarding this Privacy Policy, please reach us at:') }}</p>
             <p class="contact-email">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               <a :href="`mailto:${appPrivacy.contactEmail || 'hsb@myit2017.cn'}`">{{ appPrivacy.contactEmail || 'hsb@myit2017.cn' }}</a>
@@ -55,16 +58,20 @@
       </article>
 
       <div v-else class="error-panel glass-card reveal active">
-        <h3>未找到对应的应用</h3>
-        <p>请求的隐私政策应用标识 ({{ appid }}) 不存在或已下线。</p>
-        <router-link to="/" class="btn-primary mt-4">返回主页</router-link>
+        <h3>{{ pick('未找到对应的应用', 'Application Not Found') }}</h3>
+        <p>{{ pick(`请求的隐私政策应用标识 (${appid}) 不存在或已下线。`, `Privacy policy for (${appid}) was not found.`) }}</p>
+        <router-link to="/" class="btn-primary mt-4">{{ pick('返回主页', 'Back to Home') }}</router-link>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted } from 'vue'
+import { computed, watch, onMounted, onUnmounted } from 'vue'
+import { useI18n } from '../i18n'
+import { PRIVACY_DATA_EN } from '../i18n/privacyEn'
+
+const { isEn, pick } = useI18n()
 
 const props = defineProps({
   appid: {
@@ -518,14 +525,31 @@ const PRIVACY_DATA = {
 }
 
 const appPrivacy = computed(() => {
+  if (isEn.value && PRIVACY_DATA_EN[props.appid]) {
+    return PRIVACY_DATA_EN[props.appid]
+  }
   return PRIVACY_DATA[props.appid] || null
 })
 
 let previousTitle = ''
 
+const updatePrivacyTitle = () => {
+  if (appPrivacy.value) {
+    document.title = isEn.value
+      ? `${appPrivacy.value.name} Privacy Policy | THL Studio`
+      : `${appPrivacy.value.name} 隐私政策 | 糖葫芦`
+  } else {
+    document.title = pick('隐私政策 | 糖葫芦', 'Privacy Policy | THL Studio')
+  }
+}
+
+watch(isEn, () => {
+  updatePrivacyTitle()
+})
+
 onMounted(() => {
   previousTitle = document.title
-  document.title = appPrivacy.value ? `${appPrivacy.value.name} 隐私政策 | 糖葫芦` : '隐私政策 | 糖葫芦'
+  updatePrivacyTitle()
   window.scrollTo(0, 0)
 })
 

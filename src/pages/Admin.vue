@@ -18,7 +18,7 @@
       <aside class="admin-sidebar glass-card">
         <div class="sidebar-brand">
           <span class="brand-icon">🍡</span>
-          <span class="brand-text display-text">后台管理</span>
+          <span class="brand-text display-text">{{ pick('后台管理', 'Admin Panel') }}</span>
         </div>
         <nav class="sidebar-nav">
           <span class="nav-group-label">TestFlight</span>
@@ -27,7 +27,7 @@
             :class="{ active: filter.app_id === '' }"
             @click="setAppFilter('')"
           >
-            <span class="nav-icon">📋</span> 全部申请
+            <span class="nav-icon">📋</span> {{ pick('全部申请', 'All Requests') }}
             <span v-if="total" class="nav-badge">{{ total }}</span>
           </button>
           <button
@@ -38,7 +38,7 @@
             @click="setAppFilter(app.id)"
           >
             <span class="nav-icon"><img loading="lazy" :src="getAppImage(app.id)" class="real-icon-sm" /></span>
-            {{ app.name }}
+            {{ isEn ? app.nameEn : app.name }}
           </button>
         </nav>
       </aside>
@@ -48,19 +48,19 @@
         <!-- 顶部栏 -->
         <header class="admin-header">
           <div>
-            <h1 class="admin-title">TestFlight 申请记录</h1>
+            <h1 class="admin-title">{{ pick('TestFlight 申请记录', 'TestFlight Applications') }}</h1>
             <p class="admin-sub">
-              {{ filter.app_id ? APP_LIST.find(a => a.id === filter.app_id)?.name + ' · ' : '' }}
-              共 {{ total }} 条记录
+              {{ filter.app_id ? (isEn ? APP_LIST.find(a => a.id === filter.app_id)?.nameEn : APP_LIST.find(a => a.id === filter.app_id)?.name) + ' · ' : '' }}
+              {{ pick(`共 ${total} 条记录`, `${total} records total`) }}
             </p>
           </div>
           <!-- 状态与时间筛选 -->
           <div class="filters-wrap">
             <select v-model="filter.days" class="time-select">
-              <option value="0">全部时间</option>
-              <option value="1">最近 24 小时</option>
-              <option value="3">最近 3 天</option>
-              <option value="7">最近 7 天</option>
+              <option value="0">{{ pick('全部时间', 'All Time') }}</option>
+              <option value="1">{{ pick('最近 24 小时', 'Last 24 Hours') }}</option>
+              <option value="3">{{ pick('最近 3 天', 'Last 3 Days') }}</option>
+              <option value="7">{{ pick('最近 7 天', 'Last 7 Days') }}</option>
             </select>
             <div class="status-tabs">
               <button
@@ -70,7 +70,7 @@
                 :class="{ active: filter.status === tab.value }"
                 @click="setStatusFilter(tab.value)"
               >
-                {{ tab.label }}
+                {{ isEn ? tab.labelEn : tab.label }}
               </button>
             </div>
           </div>
@@ -78,17 +78,17 @@
 
         <!-- 批量操作栏 -->
         <div v-if="selectedIds.length > 0" class="bulk-actions glass-card">
-          <span class="bulk-text">已选择 <strong>{{ selectedIds.length }}</strong> 项</span>
+          <span class="bulk-text">{{ pick(`已选择 ${selectedIds.length} 项`, `${selectedIds.length} selected`) }}</span>
           <div class="bulk-btns">
-            <button class="action-btn" @click="copySelectedEmails">📋 复制邮箱</button>
+            <button class="action-btn" @click="copySelectedEmails">{{ pick('📋 复制邮箱', '📋 Copy Emails') }}</button>
             <button class="action-btn approve" :disabled="bulkUpdating" @click="bulkUpdateStatus('approved', false)">
-              ✓ 批量通过
+              {{ pick('✓ 批量通过', '✓ Approve Selected') }}
             </button>
             <button class="action-btn reject" :disabled="bulkUpdating" @click="bulkUpdateStatus('rejected', false)">
-              ✕ 批量拒绝
+              {{ pick('✕ 批量拒绝', '✕ Reject Selected') }}
             </button>
             <button class="action-btn apple" :disabled="bulkUpdating" @click="bulkUpdateStatus('approved', true)">
-              {{ bulkUpdating ? '⏳ 处理中...' : '🚀 导入 TestFlight' }}
+              {{ bulkUpdating ? pick('⏳ 处理中...', '⏳ Processing...') : pick('🚀 导入 TestFlight', '🚀 Invite via TestFlight') }}
             </button>
           </div>
         </div>
@@ -96,23 +96,23 @@
         <!-- 权限拦截 -->
         <div v-if="authError" class="empty-state glass-card auth-error">
           <div class="empty-icon">⛔</div>
-          <h2 style="margin-bottom: 0.5rem; color: #f87171;">访问受限</h2>
-          <p>只有管理员 (never88gone@gmail.com) 才能访问此页面。</p>
+          <h2 style="margin-bottom: 0.5rem; color: #f87171;">{{ pick('访问受限', 'Access Restricted') }}</h2>
+          <p>{{ pick('只有管理员 (never88gone@gmail.com) 才能访问此页面。', 'Only authorized administrators can access this console.') }}</p>
           <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem;">
-            请确保已通过 Cloudflare Access 验证身份，或者联系管理员。
+            {{ pick('请确保已通过 Cloudflare Access 验证身份，或者联系管理员。', 'Ensure you have signed in via Cloudflare Access or contact the administrator.') }}
           </p>
         </div>
 
         <!-- 加载中 -->
         <div v-else-if="loading" class="loading-state">
           <div class="spinner-lg"></div>
-          <p>加载中...</p>
+          <p>{{ pick('加载中...', 'Loading...') }}</p>
         </div>
 
         <!-- 空状态 -->
         <div v-else-if="records.length === 0" class="empty-state glass-card">
           <div class="empty-icon">📭</div>
-          <p>暂无申请记录</p>
+          <p>{{ pick('暂无申请记录', 'No application records found') }}</p>
         </div>
 
         <!-- 数据表格 -->
@@ -120,7 +120,7 @@
           <!-- 批量处理遮罩层 -->
           <div v-if="bulkUpdating" class="bulk-overlay glass-card">
             <div class="spinner-lg"></div>
-            <p>正在执行自动化操作，请勿关闭页面...</p>
+            <p>{{ pick('正在执行自动化操作，请勿关闭页面...', 'Executing automated actions, please keep this tab open...') }}</p>
           </div>
 
           <table class="admin-table">
@@ -130,15 +130,15 @@
                   <input type="checkbox" :checked="isAllSelected" @change="toggleSelectAll" />
                 </th>
                 <th>ID</th>
-                <th>应用</th>
-                <th>邮箱</th>
-                <th>订单 ID</th>
+                <th>{{ pick('应用', 'App') }}</th>
+                <th>{{ pick('邮箱', 'Email') }}</th>
+                <th>{{ pick('订单 ID', 'Order ID') }}</th>
                 <th>iCloud</th>
-                <th>截图</th>
-                <th>提交时间</th>
-                <th>状态</th>
-                <th>通过时间</th>
-                <th>操作</th>
+                <th>{{ pick('截图', 'Receipt') }}</th>
+                <th>{{ pick('提交时间', 'Submitted') }}</th>
+                <th>{{ pick('状态', 'Status') }}</th>
+                <th>{{ pick('通过时间', 'Reviewed') }}</th>
+                <th>{{ pick('操作', 'Actions') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -170,8 +170,8 @@
                     :href="row.screenshot_url"
                     target="_blank"
                     class="screenshot-link"
-                    title="查看截图"
-                  >🖼️ 查看</a>
+                    :title="pick('查看截图', 'View Receipt')"
+                  >{{ pick('🖼️ 查看', '🖼️ View') }}</a>
                   <span v-else class="text-muted-cell">—</span>
                 </td>
                 <td>
@@ -179,7 +179,7 @@
                 </td>
                 <td>
                   <span class="status-badge" :class="'badge-' + row.status">
-                    {{ STATUS_LABELS[row.status] || row.status }}
+                    {{ (isEn ? STATUS_LABELS_EN[row.status] : STATUS_LABELS[row.status]) || row.status }}
                   </span>
                 </td>
                 <td>
@@ -193,22 +193,22 @@
                       class="action-btn approve"
                       :disabled="updating === row.id"
                       @click="updateStatus(row, 'approved')"
-                      title="通过"
-                    >✓ 通过</button>
+                      :title="pick('通过', 'Approve')"
+                    >{{ pick('✓ 通过', '✓ Approve') }}</button>
                     <button
                       v-if="row.status !== 'rejected'"
                       class="action-btn reject"
                       :disabled="updating === row.id"
                       @click="updateStatus(row, 'rejected')"
-                      title="拒绝"
-                    >✕ 拒绝</button>
+                      :title="pick('拒绝', 'Reject')"
+                    >{{ pick('✕ 拒绝', '✕ Reject') }}</button>
                     <button
                       v-if="row.status !== 'pending'"
                       class="action-btn reset"
                       :disabled="updating === row.id"
                       @click="updateStatus(row, 'pending')"
-                      title="重置为待审核"
-                    >↺ 重置</button>
+                      :title="pick('重置为待审核', 'Reset to Pending')"
+                    >{{ pick('↺ 重置', '↺ Reset') }}</button>
                   </div>
                 </td>
               </tr>
@@ -222,13 +222,13 @@
             class="page-btn"
             :disabled="filter.page <= 1"
             @click="goPage(filter.page - 1)"
-          >← 上一页</button>
-          <span class="page-info">第 {{ filter.page }} / {{ totalPages }} 页</span>
+          >{{ pick('← 上一页', '← Prev') }}</button>
+          <span class="page-info">{{ pick(`第 ${filter.page} / ${totalPages} 页`, `Page ${filter.page} of ${totalPages}`) }}</span>
           <button
             class="page-btn"
             :disabled="filter.page >= totalPages"
             @click="goPage(filter.page + 1)"
-          >下一页 →</button>
+          >{{ pick('下一页 →', 'Next →') }}</button>
         </div>
       </main>
     </div>
@@ -237,29 +237,38 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, onUnmounted, watch } from 'vue';
+import { useI18n } from '../i18n';
+
+const { isEn, pick } = useI18n();
 
 const APP_LIST = [
-  { id: 'thl-browser', name: '糖葫芦浏览器', icon: '🌐' },
-  { id: 'thl-screen',  name: '糖葫芦投屏',   icon: '📡' },
-  { id: 'thl-play',   name: '糖葫芦享屏',   icon: '🎬' },
-  { id: 'thl-tv',     name: '糖葫芦TV',     icon: '📺' },
-  { id: 'thl-pdf',    name: '糖葫芦PDF',    icon: '📄' },
-  { id: 'thl-watch',  name: '糖葫芦修仙',   icon: '⌚' },
-  { id: 'thl-send',   name: '糖葫芦投送',   icon: '🚀' },
-  { id: 'thl-dytv',   name: '糖葫芦视界',   icon: '🎭' },
+  { id: 'thl-browser', name: '糖葫芦浏览器', nameEn: 'THLBrowser',   icon: '🌐' },
+  { id: 'thl-screen',  name: '糖葫芦投屏',   nameEn: 'THLScreen',    icon: '📡' },
+  { id: 'thl-play',   name: '糖葫芦享屏',   nameEn: 'THLPlay',      icon: '🎬' },
+  { id: 'thl-tv',     name: '糖葫芦TV',     nameEn: 'THLTV',        icon: '📺' },
+  { id: 'thl-pdf',    name: '糖葫芦PDF',    nameEn: 'THLPDF',       icon: '📄' },
+  { id: 'thl-watch',  name: '糖葫芦修仙',   nameEn: 'THLCultivate', icon: '⌚' },
+  { id: 'thl-send',   name: '糖葫芦投送',   nameEn: 'THLSend',      icon: '🚀' },
+  { id: 'thl-dytv',   name: '糖葫芦视界',   nameEn: 'THLDYTV',      icon: '🎭' },
 ];
 
 const STATUS_TABS = [
-  { value: '',         label: '全部' },
-  { value: 'pending',  label: '待审核' },
-  { value: 'approved', label: '已通过' },
-  { value: 'rejected', label: '已拒绝' },
+  { value: '',         label: '全部',   labelEn: 'All' },
+  { value: 'pending',  label: '待审核', labelEn: 'Pending' },
+  { value: 'approved', label: '已通过', labelEn: 'Approved' },
+  { value: 'rejected', label: '已拒绝', labelEn: 'Rejected' },
 ];
 
 const STATUS_LABELS = {
   pending: '待审核',
   approved: '已通过',
   rejected: '已拒绝',
+};
+
+const STATUS_LABELS_EN = {
+  pending: 'Pending',
+  approved: 'Approved',
+  rejected: 'Rejected',
 };
 
 const records = ref([]);

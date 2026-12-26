@@ -3,27 +3,29 @@
     <!-- Hero Section -->
     <section class="hero-showcase blur-backdrop">
       <div class="hero-text">
-        <h1 class="display-title gradient-text-purple">彻底打破次元壁</h1>
+        <h1 class="display-title gradient-text-purple">{{ pick('彻底打破次元壁', 'Cast Beyond Screen Limits') }}</h1>
         <p class="hero-subtitle">
-          全无损跨界串流。无论您身在局域网的何处，只需一道射线般的指令，
-          掌中的精彩影音立刻在 Apple TV 上化作巨幕奇迹。毫无顿挫，告别延迟。
+          {{ pick(
+            '全无损跨界串流。无论您身在局域网的何处，只需一道射线般的指令，掌中的精彩影音立刻在 Apple TV 上化作巨幕奇迹。毫无顿挫，告别延迟。',
+            'Lossless cross-device media casting over your local Wi-Fi. Stream videos from any phone or browser directly onto your Apple TV in seconds.'
+          ) }}
         </p>
         <div class="download-options">
           <a href="https://apps.apple.com/us/app/糖葫芦投屏/id6756602456" target="_blank" class="store-badge bg-black">
             <span class="store-icon"></span>
             <div class="store-text">
-              <span class="store-title">App Store 购买</span>
-              <span class="store-price">$0.99 下载 / 年费 $0.99</span>
+              <span class="store-title">{{ pick('App Store 购买', 'Get on App Store') }}</span>
+              <span class="store-price">{{ pick('$0.99 下载 / 年费 $0.99', '$0.99 / yr') }}</span>
             </div>
           </a>
           <router-link :to="{ path: '/testflight', query: { app_id: 'thl-screen' } }" class="tf-badge">
-            申请加入 TestFlight 内测
+            {{ pick('申请加入 TestFlight 内测', 'Apply for TestFlight') }}
           </router-link>
         </div>
       </div>
       <div class="hero-center-graphic">
         <div class="device-frame drop-shadow">
-          <img loading="lazy" src="../assets/screen/优酷投屏截图.png" alt="投屏识别展示" class="inner-img" />
+          <img loading="lazy" src="../assets/screen/优酷投屏截图.png" :alt="pick('投屏识别展示', 'DLNA Cast Playback')" class="inner-img" />
         </div>
       </div>
     </section>
@@ -34,37 +36,40 @@
       <div class="masonry-item large-card glass-panel">
         <div class="card-text">
           <div class="tag accent-indigo">Zero Distraction</div>
-          <h3>如空气般的隐秘待机</h3>
-          <p>默认时钟屏保掩藏全部入口，无需与繁杂的应用陈列打交道。当有数据涌入，界面在毫秒之内苏醒化身为视听播放器主脑。点击向下按键即可呼出包含完整配置、投屏信息的底侧控制栏。</p>
+          <h3>{{ pick('如空气般的隐秘待机', 'Minimalist Standby Clock') }}</h3>
+          <p>{{ pick('默认时钟屏保掩藏全部入口，无需与繁杂的应用陈列打交道。当有数据涌入，界面在毫秒之内苏醒化身为视听播放器主脑。点击向下按键即可呼出包含完整配置、投屏信息的底侧控制栏。', 'A clean standby clock keeps your TV calm until a cast arrives—waking in milliseconds into a full-screen player. Press Down anytime to reveal the control bar.') }}</p>
         </div>
         <div class="media-stack">
-          <img loading="lazy" src="../assets/screen/首页.png" alt="首页极简时钟" class="drop-shadow rounded hover-lift" />
-          <img loading="lazy" src="../assets/screen/底部.png" alt="底部上滑呼出菜单" class="drop-shadow rounded hover-lift offset-img" />
+          <img loading="lazy" src="../assets/screen/首页.png" :alt="pick('首页极简时钟', 'Minimalist Standby Clock')" class="drop-shadow rounded hover-lift" />
+          <img loading="lazy" src="../assets/screen/底部.png" :alt="pick('底部上滑呼出菜单', 'Bottom Control Bar')" class="drop-shadow rounded hover-lift offset-img" />
         </div>
       </div>
 
       <div class="masonry-item standard-card glass-panel">
         <div class="card-text">
-          <div class="tag accent-pink">DLNA 广播生态</div>
-          <h3>系统级投流支持</h3>
+          <div class="tag accent-pink">{{ pick('DLNA 广播生态', 'DLNA Broadcast') }}</div>
+          <h3>{{ pick('系统级投流支持', 'Native DLNA Streaming') }}</h3>
           <p>
-            通过内置强大接收引擎，您可以顺滑对接所有原生 DLNA 分发接口。从国内顶级平台进行点击，TV 瞬间点亮，接力影音矩阵。
+            {{ pick(
+              '通过内置强大接收引擎，您可以顺滑对接所有原生 DLNA 分发接口。从国内顶级平台进行点击，TV 瞬间点亮，接力影音矩阵。',
+              'Built-in DLNA receiver connects smoothly with mainstream mobile video apps for instant big-screen playback.'
+            ) }}
           </p>
         </div>
         <div class="floating-mockup">
-          <img loading="lazy" src="../assets/screen/设置.png" alt="强大的底层控制力" class="rounded drop-shadow" />
+          <img loading="lazy" src="../assets/screen/设置.png" :alt="pick('强大的底层控制力', 'Settings & Engine Controls')" class="rounded drop-shadow" />
         </div>
       </div>
 
       <div class="masonry-item long-card glass-panel flex-row">
         <div class="card-text flex-1">
-          <div class="tag accent-teal">HTTP 隔空架构</div>
-          <h3>一扫即传 无中生有</h3>
-          <p>没有安装匹配 App？无惧任何障碍！利用设备侧面指令呼出 HTTP 二维码。处于同 Wi-Fi 结构下的手机只要扫一扫，立刻搭建安全跨域传输桥。输入任意带有流媒体的网页 URL 或手机里的视频，瞬间直接呈现在客厅中心。</p>
+          <div class="tag accent-teal">{{ pick('HTTP 隔空架构', 'App-Free HTTP Cast') }}</div>
+          <h3>{{ pick('一扫即传 无中生有', 'Scan QR, Cast Instantly') }}</h3>
+          <p>{{ pick('没有安装匹配 App？无惧任何障碍！利用设备侧面指令呼出 HTTP 二维码。处于同 Wi-Fi 结构下的手机只要扫一扫，立刻搭建安全跨域传输桥。输入任意带有流媒体的网页 URL 或手机里的视频，瞬间直接呈现在客厅中心。', 'No sender app installed? Summon the local HTTP QR code, scan from any phone on the same Wi-Fi, and push web video URLs or local clips straight to your TV.') }}</p>
         </div>
         <div class="media-row flex-1">
-          <img loading="lazy" src="../assets/screen/二维码.png" alt="局域网点对点互联" class="rounded drop-shadow" />
-          <img loading="lazy" src="../assets/screen/手机发送视频.png" alt="投屏信息管理交互框" class="rounded drop-shadow" />
+          <img loading="lazy" src="../assets/screen/二维码.png" :alt="pick('局域网点对点互联', 'LAN QR Pairing')" class="rounded drop-shadow" />
+          <img loading="lazy" src="../assets/screen/手机发送视频.png" :alt="pick('投屏信息管理交互框', 'Mobile Web Push Console')" class="rounded drop-shadow" />
         </div>
       </div>
 
@@ -72,6 +77,11 @@
     
   </div>
 </template>
+
+<script setup>
+import { useI18n } from '../i18n';
+const { pick } = useI18n();
+</script>
 
 <style scoped>
 /* ============== 通用排版体系 ============== */

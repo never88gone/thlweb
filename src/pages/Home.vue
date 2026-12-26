@@ -12,33 +12,35 @@
     <header class="hero-section">
       <div class="badge reveal">
         <span class="badge-pulse-dot"></span>
-        <span>旗舰级 Apple 生态 & 跨端创新矩阵</span>
+        <span>{{ pick('旗舰级 Apple 生态 & 跨端创新矩阵', 'Flagship Apple Ecosystem & Cross-Platform Suite') }}</span>
       </div>
 
       <h1 class="display-title reveal" style="transition-delay: 0.1s">
-        探索客厅与桌面的 <br/> 
-        <span class="gradient-text">无限可能.</span>
+        {{ pick('探索客厅与桌面的', 'Explore Endless Possibilities for') }} <br/> 
+        <span class="gradient-text">{{ pick('无限可能.', 'Living Room & Desktop.') }}</span>
       </h1>
 
       <p class="hero-subtitle reveal" style="transition-delay: 0.2s">
-        欢迎探索糖葫芦精心雕琢的旗舰级系列应用。涵盖 Apple TV 大屏体感、macOS 极速生产力、
-        无损跨界投屏、现代流媒体聚合与跨端极简阅读排版。
+        {{ pick(
+          '欢迎探索糖葫芦精心雕琢的旗舰级系列应用。涵盖 Apple TV 大屏体感、macOS 极速生产力、无损跨界投屏、现代流媒体聚合与跨端极简阅读排版。',
+          'Discover THL Studio’s flagship applications—spanning Apple TV motion fitness, native macOS productivity, lossless wireless casting, modern streaming players, and minimalist reading & writing.'
+        ) }}
       </p>
 
       <div class="hero-actions reveal" style="transition-delay: 0.3s">
         <a href="#products" class="btn-primary">
-          <span>开始探索产品</span>
+          <span>{{ pick('开始探索产品', 'Explore Products') }}</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
         </a>
         <router-link to="/testflight" class="btn-secondary">
-          <span>申请内测资格</span>
+          <span>{{ pick('申请内测资格', 'Apply for TestFlight') }}</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </router-link>
       </div>
 
       <!-- Ecosystem Device Badges -->
       <div class="ecosystem-strip reveal" style="transition-delay: 0.4s">
-        <span class="strip-label">深度适配原生系统栈：</span>
+        <span class="strip-label">{{ pick('深度适配原生系统栈：', 'Built natively for:') }}</span>
         <div class="device-chips">
           <span class="device-chip">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-2 .6-2.65 1.35-.58.67-1.08 1.74-.95 2.77 1 .08 2.06-.52 2.68-1.27z"/></svg>
@@ -59,24 +61,24 @@
         <div class="stat-icon-wrapper">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM9 20h6"/></svg>
         </div>
-        <span class="stat-value">全场景互联</span>
-        <span class="stat-label">TV大屏 • 穿戴设备 • 移动端 • 桌面</span>
+        <span class="stat-value">{{ pick('全场景互联', 'Multi-Device Synergy') }}</span>
+        <span class="stat-label">{{ pick('TV大屏 • 穿戴设备 • 移动端 • 桌面', 'Apple TV • Wearables • Mobile • Desktop') }}</span>
       </div>
       <div class="stat-divider"></div>
       <div class="stat-item">
         <div class="stat-icon-wrapper">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         </div>
-        <span class="stat-value">超低延迟</span>
-        <span class="stat-label">原生极速镜像 • 60fps硬解码 • 离线判定</span>
+        <span class="stat-value">{{ pick('超低延迟', 'Ultra-Low Latency') }}</span>
+        <span class="stat-label">{{ pick('原生极速镜像 • 60fps硬解码 • 离线判定', 'Native Mirroring • 60fps HW Decode • On-Device') }}</span>
       </div>
       <div class="stat-divider"></div>
       <div class="stat-item">
         <div class="stat-icon-wrapper">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <span class="stat-value">极简专注</span>
-        <span class="stat-label">零追踪广告 • 数据留在本地 • 奢华美学</span>
+        <span class="stat-value">{{ pick('极简专注', 'Pure & Focused') }}</span>
+        <span class="stat-label">{{ pick('零追踪广告 • 数据留在本地 • 奢华美学', 'Zero Tracking • Local-First • Crafted Aesthetics') }}</span>
       </div>
     </section>
 
@@ -84,8 +86,8 @@
     <section id="products" class="products-grid">
       <div class="section-header reveal">
         <div class="section-eyebrow">PORTFOLIO</div>
-        <h2 class="display-text">核心产品矩阵</h2>
-        <p>每一款应用都经过精心打磨，在性能、交互与美学间追寻极致平衡。</p>
+        <h2 class="display-text">{{ pick('核心产品矩阵', 'Product Portfolio') }}</h2>
+        <p>{{ pick('每一款应用都经过精心打磨，在性能、交互与美学间追寻极致平衡。', 'Every app is thoughtfully engineered for the ideal balance of speed, interaction, and visual craft.') }}</p>
 
         <!-- Category Filter Tabs -->
         <div class="category-tabs">
@@ -96,7 +98,7 @@
             :class="{ active: currentCategory === tab.key }"
             @click="setCategory(tab.key)"
           >
-            <span>{{ tab.label }}</span>
+            <span>{{ isEn ? tab.labelEn : tab.label }}</span>
             <span class="tab-count">{{ getTabCount(tab.key) }}</span>
           </button>
         </div>
@@ -113,9 +115,9 @@
         >
           <div class="card-image" :class="prod.bg">
             <div v-if="prod.id === 'thl-dance'" class="dance-card-orbit" aria-hidden="true"></div>
-            <img loading="lazy" :src="prod.img" :alt="prod.name" class="hero-image" />
+            <img loading="lazy" :src="prod.img" :alt="isEn ? prod.nameEn : prod.name" class="hero-image" />
             <span v-if="prod.id === 'thl-dance'" class="dance-card-label">APPLE TV · IPHONE · WATCH</span>
-            <span v-if="prod.badge" class="product-badge-flag">{{ prod.badge }}</span>
+            <span v-if="prod.badge" class="product-badge-flag">{{ isEn ? prod.badgeEn : prod.badge }}</span>
           </div>
 
           <div class="card-content">
@@ -126,20 +128,20 @@
               </span>
             </div>
 
-            <h3 class="display-text">{{ prod.name }}</h3>
+            <h3 class="display-text">{{ isEn ? prod.nameEn : prod.name }}</h3>
             
-            <p>{{ prod.desc }}</p>
+            <p>{{ isEn ? prod.descEn : prod.desc }}</p>
 
             <!-- Feature Tags -->
             <div class="tags-container" v-if="prod.tags && prod.tags.length">
-              <span v-for="tag in prod.tags" :key="tag" class="feature-tag">
+              <span v-for="tag in (isEn ? prod.tagsEn : prod.tags)" :key="tag" class="feature-tag">
                 # {{ tag }}
               </span>
             </div>
 
             <div class="card-footer-action">
               <span class="view-details">
-                探索详情
+                {{ pick('探索详情', 'Explore Details') }}
                 <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </span>
             </div>
@@ -152,8 +154,8 @@
     <section class="features-section">
       <div class="section-header reveal">
         <div class="section-eyebrow">ADVANTAGES</div>
-        <h2 class="display-text">为什么选择糖葫芦应用</h2>
-        <p>以匠心精神打造，每一个像素与每一行逻辑都追求极简与可靠。</p>
+        <h2 class="display-text">{{ pick('为什么选择糖葫芦应用', 'Why Choose THL Studio') }}</h2>
+        <p>{{ pick('以匠心精神打造，每一个像素与每一行逻辑都追求极简与可靠。', 'Built with indie craftsmanship—every pixel and line of code pursues clarity and reliability.') }}</p>
       </div>
 
       <div class="features-grid">
@@ -163,8 +165,8 @@
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
             </svg>
           </div>
-          <h3>极致原生性能</h3>
-          <p>针对 Apple Silicon、tvOS 及低功耗设备深度优化，利用硬件解码加速与原生渲染栈，确保稳定 60/120fps 丝滑体验。</p>
+          <h3>{{ pick('极致原生性能', 'Blazing Native Performance') }}</h3>
+          <p>{{ pick('针对 Apple Silicon、tvOS 及低功耗设备深度优化，利用硬件解码加速与原生渲染栈，确保稳定 60/120fps 丝滑体验。', 'Deeply optimized for Apple Silicon, tvOS, and low-power devices with hardware decoding and native rendering for rock-solid 60/120fps smoothness.') }}</p>
         </div>
 
         <div class="feature-card glass-card reveal">
@@ -174,8 +176,8 @@
               <polyline points="9 12 11 14 15 10"></polyline>
             </svg>
           </div>
-          <h3>严苛端侧隐私</h3>
-          <p>零数据埋点、绝无第三方广告追踪。体感识别、OCR 离线解析与局域网传输全部于本地安全沙盒闭环运行。</p>
+          <h3>{{ pick('严苛端侧隐私', 'Strict On-Device Privacy') }}</h3>
+          <p>{{ pick('零数据埋点、绝无第三方广告追踪。体感识别、OCR 离线解析与局域网传输全部于本地安全沙盒闭环运行。', 'Zero telemetry and zero third-party ad trackers. Motion recognition, offline OCR, and LAN transfers all stay securely inside your local sandbox.') }}</p>
         </div>
 
         <div class="feature-card glass-card reveal">
@@ -184,8 +186,8 @@
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
             </svg>
           </div>
-          <h3>人机工艺美学</h3>
-          <p>恪守 Apple Human Interface Guidelines 规范，融合东方雅致与现代 Glassmorphism 质感，带来如艺术品般的使用感受。</p>
+          <h3>{{ pick('人机工艺美学', 'Human-Centered Aesthetics') }}</h3>
+          <p>{{ pick('恪守 Apple Human Interface Guidelines 规范，融合东方雅致与现代 Glassmorphism 质感，带来如艺术品般的使用感受。', 'Following Apple Human Interface Guidelines while blending refined Eastern aesthetics with modern Glassmorphism.') }}</p>
         </div>
 
         <div class="feature-card glass-card reveal">
@@ -198,8 +200,8 @@
               <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
             </svg>
           </div>
-          <h3>全场景多端互通</h3>
-          <p>大屏、手机、手表与电脑局域网自组网无感互联，AirPlay 接收、P2P 零流量投送与传感器联动一触即发。</p>
+          <h3>{{ pick('全场景多端互通', 'Seamless Cross-Device Flow') }}</h3>
+          <p>{{ pick('大屏、手机、手表与电脑局域网自组网无感互联，AirPlay 接收、P2P 零流量投送与传感器联动一触即发。', 'Effortless local mesh discovery across TV, phone, watch, and desktop—AirPlay receiving, zero-data P2P transfers, and instant sensor sync.') }}</p>
         </div>
       </div>
     </section>
@@ -209,13 +211,16 @@
       <div class="mission-card glass-card">
         <div class="mission-content">
           <div class="mission-badge">INDEPENDENT CRAFT</div>
-          <h2 class="display-text">为专注与热爱而造</h2>
+          <h2 class="display-text">{{ pick('为专注与热爱而造', 'Built for Focus and Craft') }}</h2>
           <p>
-            在喧嚣杂乱的互联网时代，糖葫芦工作室始终坚守独立开发者的质感与克制。我们拒绝繁复的强制注册与恼人的弹窗广告，只愿打造能在您的客厅大屏、办公桌面与腕间屏幕上安静流畅运行的纯粹工具。
+            {{ pick(
+              '在喧嚣杂乱的互联网时代，糖葫芦工作室始终坚守独立开发者的质感与克制。我们拒绝繁复的强制注册与恼人的弹窗广告，只愿打造能在您的客厅大屏、办公桌面与腕间屏幕上安静流畅运行的纯粹工具。',
+              'In an increasingly noisy software world, THL Studio stays true to indie restraint and quality. We say no to mandatory sign-ups and intrusive pop-up ads—crafting pure, quiet tools that run effortlessly on your living-room TV, desktop, and wrist.'
+            ) }}
           </p>
           <div class="mission-actions">
-            <router-link to="/testflight" class="btn-primary">加入早期体验计划</router-link>
-            <a href="https://t.me/tanghulutvos" target="_blank" rel="noopener noreferrer" class="btn-secondary">交流社群</a>
+            <router-link to="/testflight" class="btn-primary">{{ pick('加入早期体验计划', 'Join Early Beta') }}</router-link>
+            <a href="https://t.me/tanghulutvos" target="_blank" rel="noopener noreferrer" class="btn-secondary">{{ pick('交流社群', 'Community') }}</a>
           </div>
         </div>
       </div>
@@ -226,143 +231,188 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
+import { useI18n } from '../i18n';
 
+const { isEn, pick } = useI18n();
 const isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun';
 
 const baseProducts = [
   {
     id: 'thl-dance',
     name: '糖葫芦Dance',
+    nameEn: 'THLDance',
     desc: '把客厅变成主舞台与燃脂拳击擂台。客厅体感舞蹈与全新节奏有氧拳击双模开练，Apple TV 大屏呈现、iPhone 极速点播、Apple Watch 本地端侧毫秒级识别转身与四大拳法。',
+    descEn: 'Turn your living room into a dance floor and cardio boxing ring. Dual modes on Apple TV, instant control on iPhone, and millisecond on-device motion & 4-punch recognition on Apple Watch.',
     img: new URL('../assets/dance/app-icon.jpg', import.meta.url).href,
     bg: 'bg-gradient-dance',
     platforms: ['Apple TV', 'iPhone', 'Apple Watch'],
     categories: ['tvos', 'watch'],
     tags: ['客厅体感跟跳', '节奏有氧拳击', 'CoreMotion 本地判定', '多端即时联动'],
-    badge: '双模燃脂'
+    tagsEn: ['Living-Room Dance', 'Rhythm Boxing', 'Local CoreMotion', 'Multi-Device Sync'],
+    badge: '双模燃脂',
+    badgeEn: 'Dual Mode'
   },
   {
     id: 'thl-shot',
     name: '糖葫芦截屏',
+    nameEn: 'THLShot',
     desc: '专为 macOS 打造的原生极速截图标注与长图拼接利器，支持智能吸附、置顶贴图与离线 OCR。',
+    descEn: 'Native macOS screenshot, annotation, and scrolling capture tool with smart window snapping, pinned floating windows, and offline Apple Vision OCR.',
     img: new URL('../assets/shot/logo.png', import.meta.url).href,
     bg: 'bg-gradient-shot',
     platforms: ['macOS'],
     categories: ['macos'],
     tags: ['像素级吸附', '桌面置顶贴图', '端侧离线 OCR', '平滑长拼图'],
-    badge: 'Mac 精品'
+    tagsEn: ['Pixel Snapping', 'Pin to Desktop', 'Offline OCR', 'Scroll Capture'],
+    badge: 'Mac 精品',
+    badgeEn: 'Mac Pick'
   },
   {
     id: 'thl-ntfs',
     name: 'THLNTFS',
+    nameEn: 'THLNTFS',
     desc: '基于 Apple FSKit 与纯 Rust 引擎的 macOS 原生 NTFS 外置磁盘读写工具，100% App Sandbox 合规，免关闭 SIP。',
+    descEn: 'Native macOS NTFS read/write driver powered by Apple FSKit and pure Rust. 100% App Sandbox compliant—no SIP disabling or kernel extensions needed.',
     img: new URL('../assets/ntfs/logo.png', import.meta.url).href,
     bg: 'bg-gradient-ntfs',
     platforms: ['macOS'],
     categories: ['macos'],
     tags: ['Apple FSKit', '纯 Rust 引擎', '纯沙盒免 SIP', 'IOKit 吞吐监控'],
-    badge: 'Mac 新品'
+    tagsEn: ['Apple FSKit', 'Pure Rust Engine', 'Sandboxed / No SIP', 'IOKit Telemetry'],
+    badge: 'Mac 新品',
+    badgeEn: 'Mac New'
   },
   {
     id: 'thl-markdown',
     name: '糖葫芦墨记',
+    nameEn: 'THLMoji (Tanghulu Notes)',
     desc: '落笔生墨，文以载道。融合东方文人雅致与现代异构渲染技术的高性能 Markdown 写作与排版套件。',
+    descEn: 'High-performance Markdown writing and publishing suite blending Eastern literary aesthetics with knowledge cards, interactive mind boards, and dual-track exports.',
     img: new URL('../assets/markdown/logo.png', import.meta.url).href,
     bg: 'bg-gradient-markdown',
     platforms: ['macOS', 'iPadOS'],
     categories: ['macos'],
     tags: ['独创墨记雅卡', '思维脉络看板', '双轨出版级导出'],
-    badge: '文人雅致'
+    tagsEn: ['Knowledge Cards', 'Mind Board', 'Print-Grade Export'],
+    badge: '文人雅致',
+    badgeEn: 'Editorial'
   },
   {
     id: 'thl-play',
     name: '糖葫芦享屏',
+    nameEn: 'THLPlay',
     desc: '旗舰级 AirPlay 接收方案。支持高清镜像与无损音频，适配全系 Apple 生态。',
+    descEn: 'High-performance AirPlay & DLNA receiver built for the Apple ecosystem and cross-platform displays, featuring 60fps mirroring and lossless audio.',
     img: new URL('../assets/play/logo.png', import.meta.url).href,
     bg: 'bg-gradient-indigo',
     platforms: ['Apple TV', 'macOS', 'iOS'],
     categories: ['tvos', 'macos', 'connect'],
-    tags: ['原生 AirPlay 接收', '60fps 硬件加速', '16级音频缓冲']
+    tags: ['原生 AirPlay 接收', '60fps 硬件加速', '16级音频缓冲'],
+    tagsEn: ['AirPlay Receiver', '60fps HW Accel', '16-Stage Audio Buffer']
   },
   {
     id: 'thl-browser',
     name: '糖葫芦浏览器',
+    nameEn: 'THLBrowser',
     desc: '快如闪电的高效浏览体验，保护隐私安全的现代网络入口。针对大屏与遥控深度适配。',
+    descEn: 'Fast, privacy-first web browser built for Apple TV with 4D remote cursor controls, video fullscreen interception, and local JS script injection.',
     img: new URL('../assets/thlbrowser.png', import.meta.url).href,
     bg: 'bg-gradient-blue',
     platforms: ['Apple TV'],
     categories: ['tvos'],
-    tags: ['全能播放控制器', '多维遥控交互', '本地脚本注入']
+    tags: ['全能播放控制器', '多维遥控交互', '本地脚本注入'],
+    tagsEn: ['Media Controller', '4D Remote Engine', 'Local JS Injection']
   },
   {
     id: 'thl-screen',
     name: '糖葫芦投屏',
+    nameEn: 'THLScreen',
     desc: '无缝的无线屏幕投射工具。让您的移动设备可即时共享媒体到大屏。',
+    descEn: 'Effortless wireless media casting to Apple TV with minimalist clock standby, native DLNA streaming, and browser-based QR HTTP casting.',
     img: new URL('../assets/thlairplay.png', import.meta.url).href,
     bg: 'bg-gradient-purple',
     platforms: ['Apple TV'],
     categories: ['tvos', 'connect'],
-    tags: ['原生 DLNA 推流', '免 App 网页直投', '极简时钟待机']
+    tags: ['原生 DLNA 推流', '免 App 网页直投', '极简时钟待机'],
+    tagsEn: ['Native DLNA', 'App-Free HTTP Cast', 'Clock Standby']
   },
   {
     id: 'thl-tv',
     name: '糖葫芦TV',
+    nameEn: 'THLTV',
     desc: '高端奢华的 IPTV 流媒体播放器，支持完备的频道管理。',
+    descEn: 'Sleek Apple TV IPTV player featuring collapsible channel drawers, smart playlist health checks, full EPG guide decoding, and borderless cinema playback.',
     img: new URL('../assets/thltv.jpg', import.meta.url).href,
     bg: 'bg-gradient-orange',
     platforms: ['Apple TV'],
     categories: ['tvos'],
-    tags: ['IPTV 奢华大屏', 'EPG 节目单解码', '无边框沉浸影音舱']
+    tags: ['IPTV 奢华大屏', 'EPG 节目单解码', '无边框沉浸影音舱'],
+    tagsEn: ['IPTV Big Screen', 'EPG Decoding', 'Borderless Cinema']
   },
   {
     id: 'thl-pdf',
     name: '糖葫芦PDF',
+    nameEn: 'THLPDF',
     desc: '功能强大且直观的文档解决利器。支持本地及 SMB 跨网协议，满足严苛的大屏阅读场景。',
+    descEn: 'Powerful big-screen PDF reader for Apple TV & iOS with native SMB server mounting, instant phone-to-TV wireless push, and smart reading history.',
     img: new URL('../assets/thlpdf.jpg', import.meta.url).href,
     bg: 'bg-gradient-green',
     platforms: ['Apple TV', 'iOS'],
     categories: ['tvos'],
-    tags: ['局域网 SMB 挂载', '隔空无线直推', '智能阅读足迹']
+    tags: ['局域网 SMB 挂载', '隔空无线直推', '智能阅读足迹'],
+    tagsEn: ['LAN SMB Mount', 'Wireless Push', 'Reading Sync']
   },
   {
     id: 'thl-watch',
     name: '糖葫芦修仙',
+    nameEn: 'THLCultivate',
     desc: '将日常运动转化为真气修行，数字洞府随身运转。内置纯本地离线端侧 AI 戒灵墨老与天降机缘。',
+    descEn: 'Gamified Xianxia fitness RPG for Apple Watch & iPhone. Convert daily steps and calories into Qi energy with an 100% offline local AI companion.',
     img: new URL('../assets/watch/xiuxian_logo.jpg', import.meta.url).href,
     bg: 'bg-gradient-cyan',
     platforms: ['Apple Watch', 'iPhone', 'iPhone Duo'],
     categories: ['watch'],
-    tags: ['HealthKit 灵气转化', '纯本地离线 AI', '天降机缘盲盒', '洞府大盘']
+    tags: ['HealthKit 灵气转化', '纯本地离线 AI', '天降机缘盲盒', '洞府大盘'],
+    tagsEn: ['HealthKit to Qi', '100% Offline AI', 'Fortune Chests', 'Watch Dashboard']
   },
   {
     id: 'thl-send',
     name: '糖葫芦投送',
+    nameEn: 'THLSend',
     desc: '基于 LocalSend 鸿蒙 Next 局域网点对点互传工具，零流量，安全极速。',
+    descEn: 'Native HarmonyOS NEXT LAN peer-to-peer file and text transfer app compatible with the open-source LocalSend protocol—fast, private, zero mobile data.',
     img: new URL('../assets/thlsend.png', import.meta.url).href,
     bg: 'bg-gradient-teal',
-    platforms: ['HarmonyOS NEXT', '跨平台'],
+    platforms: ['HarmonyOS NEXT', 'Cross-Platform'],
     categories: ['connect'],
-    tags: ['ArkUI 原生动效', 'P2P 局域网直连', '全平台客户端互通']
+    tags: ['ArkUI 原生动效', 'P2P 局域网直连', '全平台客户端互通'],
+    tagsEn: ['Native ArkUI', 'P2P LAN Transfer', 'Cross-Platform Sync']
   },
   {
     id: 'thl-dytv',
     name: '糖葫芦视界',
+    nameEn: 'THLDYTV',
     desc: '专为 Apple TV 打造的第三方流媒体客户端，提供沉浸式大屏刷视频体验。',
+    descEn: 'Immersive short-video streaming client built for Apple TV & Android TV with zero-wait pre-buffering, ambient blurred framing, and multi-device sync.',
     img: new URL('../assets/dytv/logo.png', import.meta.url).href,
     bg: 'bg-gradient-pink',
     platforms: ['Apple TV'],
     categories: ['tvos'],
-    tags: ['Apple TV 焦点引擎', '零等待无感预缓冲', '多端算法同步']
+    tags: ['Apple TV 焦点引擎', '零等待无感预缓冲', '多端算法同步'],
+    tagsEn: ['tvOS Focus Engine', 'Zero-Wait Preload', 'Account Sync']
   },
   {
     id: 'thl-remote',
     name: '糖葫芦遥控器',
+    nameEn: 'THLRemote',
     desc: '基于端侧大模型与实时计算机视觉构建的多屏互动引擎与万能遥控。',
+    descEn: 'Dual-mode smart remote and edge-AI hub for Apple TV, macOS, and Apple Watch featuring a 120Hz 5.5x trackpad and on-device MLX OCR translation.',
     img: new URL('../assets/remote/logo.png', import.meta.url).href,
     bg: 'bg-gradient-orange',
     platforms: ['Apple TV', 'iOS'],
     categories: ['tvos', 'connect'],
-    tags: ['MLX-Swift 端侧推理', '毫秒级视频 OCR', '120Hz 丝滑触控']
+    tags: ['MLX-Swift 端侧推理', '毫秒级视频 OCR', '120Hz 丝滑触控'],
+    tagsEn: ['MLX-Swift Edge AI', 'Millisecond OCR', '120Hz Trackpad']
   }
 ];
 
@@ -372,11 +422,11 @@ const products = isAliyun ? baseProducts.filter(p => p.id !== 'thl-dytv') : base
 const currentCategory = ref('all');
 
 const filterTabs = [
-  { key: 'all', label: '全部生态' },
-  { key: 'tvos', label: 'Apple TV 大屏' },
-  { key: 'macos', label: 'Mac 生产力' },
-  { key: 'watch', label: '穿戴与健康' },
-  { key: 'connect', label: '跨端互联' }
+  { key: 'all', label: '全部生态', labelEn: 'All Apps' },
+  { key: 'tvos', label: 'Apple TV 大屏', labelEn: 'Apple TV' },
+  { key: 'macos', label: 'Mac 生产力', labelEn: 'Mac Productivity' },
+  { key: 'watch', label: '穿戴与健康', labelEn: 'Watch & Health' },
+  { key: 'connect', label: '跨端互联', labelEn: 'Cross-Device' }
 ];
 
 const getTabCount = (key) => {

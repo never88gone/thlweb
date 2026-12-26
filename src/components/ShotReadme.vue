@@ -3,11 +3,13 @@
     <!-- Hero Showcase -->
     <section class="hero-showcase blur-backdrop">
       <div class="hero-text center-aligned">
-        <div class="tag-new">MACOS NATIVE · 像素级精准 · 极速离线</div>
-        <h1 class="display-title gradient-text-shot">精准捕获 · 智能贴图 · 离线感知</h1>
+        <div class="tag-new">{{ pick('MACOS NATIVE · 像素级精准 · 极速离线', 'MACOS NATIVE · PIXEL PRECISION · OFFLINE OCR') }}</div>
+        <h1 class="display-title gradient-text-shot">{{ pick('精准捕获 · 智能贴图 · 离线感知', 'Snap. Pin. Recognize Offline.') }}</h1>
         <p class="hero-subtitle">
-          糖葫芦截屏 (Thlshot) 专为 macOS 量身定制。融合原生系统图形栈的高保真捕获引擎，
-          提供微信式极简交互、像素级放大镜、图钉置顶二次切图、平滑长拼图与端侧离线 OCR，让灵感与表达一触即发。
+          {{ pick(
+            '糖葫芦截屏 (Thlshot) 专为 macOS 量身定制。融合原生系统图形栈的高保真捕获引擎，提供微信式极简交互、像素级放大镜、图钉置顶二次切图、平滑长拼图与端侧离线 OCR，让灵感与表达一触即发。',
+            'THLShot is crafted natively for macOS. Combining a high-DPI capture engine with a 4x pixel loupe, pinned floating windows with nested re-crop, smooth scrolling capture, and on-device offline OCR.'
+          ) }}
         </p>
         <div class="download-options">
           <a href="https://apps.apple.com/app/tanghulu-shot/id6740000000" target="_blank" class="store-badge bg-black">
@@ -18,13 +20,13 @@
             </div>
           </a>
           <router-link :to="{ path: '/testflight', query: { app_id: 'thl-shot' } }" class="tf-badge">
-            <span class="icon">🚀</span> 申请加入 TestFlight 内测
+            <span class="icon">🚀</span> {{ pick('申请加入 TestFlight 内测', 'Apply for TestFlight') }}
           </router-link>
         </div>
       </div>
       <div class="hero-center-graphic">
         <div class="device-frame drop-shadow">
-          <img loading="lazy" src="../assets/shot/01-smart-capture.png" alt="糖葫芦截屏智能截图与微调" class="inner-img" />
+          <img loading="lazy" src="../assets/shot/01-smart-capture.png" :alt="pick('糖葫芦截屏智能截图与微调', 'THLShot Smart Capture & Loupe')" class="inner-img" />
         </div>
       </div>
     </section>
@@ -36,13 +38,16 @@
       <div class="masonry-item large-card glass-panel">
         <div class="card-text">
           <div class="tag accent-sky">Smart Capture & Loupe</div>
-          <h3>智能截屏与像素级精准微调</h3>
+          <h3>{{ pick('智能截屏与像素级精准微调', 'Smart Capture & Pixel-Level Precision') }}</h3>
           <p>
-            快捷键秒启截图，光标智能感知应用窗口与控件边界，一键吸附目标区域。内置 4x 像素放大镜与十字准星，精准定位每一像素；实时拾色并支持 RGB 与 HEX 格式一键复制。8 方向手柄结合键盘方向键，实现 1px 极致微调。
+            {{ pick(
+              '快捷键秒启截图，光标智能感知应用窗口与控件边界，一键吸附目标区域。内置 4x 像素放大镜与十字准星，精准定位每一像素；实时拾色并支持 RGB 与 HEX 格式一键复制。8 方向手柄结合键盘方向键，实现 1px 极致微调。',
+              'Launch instantly via shortcut with automatic window and UI-element snapping. Features a 4x pixel loupe with crosshairs, live RGB/HEX color picking, 8 resize handles, and 1px arrow-key nudging.'
+            ) }}
           </p>
         </div>
         <div class="media-stack">
-          <img loading="lazy" src="../assets/shot/01-smart-capture.png" alt="智能截屏与像素级精准微调" class="drop-shadow rounded hover-lift" />
+          <img loading="lazy" src="../assets/shot/01-smart-capture.png" :alt="pick('智能截屏与像素级精准微调', 'Smart Capture & 4x Loupe')" class="drop-shadow rounded hover-lift" />
         </div>
       </div>
 
@@ -50,13 +55,16 @@
       <div class="masonry-item standard-card glass-panel">
         <div class="card-text">
           <div class="tag accent-emerald">Pin Window & Re-crop</div>
-          <h3>桌面贴图置顶与图钉二次切图</h3>
+          <h3>{{ pick('桌面贴图置顶与图钉二次切图', 'Desktop Pinning & Nested Re-Crop') }}</h3>
           <p>
-            一键将截图固定在桌面最顶层，支持双指缩放与透明度调节。开启独创“图钉锁定”后，贴图窗口在截屏时稳固常驻，支持带贴图再次截图标注。
+            {{ pick(
+              '一键将截图固定在桌面最顶层，支持双指缩放与透明度调节。开启独创“图钉锁定”后，贴图窗口在截屏时稳固常驻，支持带贴图再次截图标注。',
+              'Pin any screenshot floating above your workspace with zoom and opacity controls. Enable Pin Lock to keep pinned windows visible during a new capture for nested annotations.'
+            ) }}
           </p>
         </div>
         <div class="floating-mockup">
-          <img loading="lazy" src="../assets/shot/02-pin-window.png" alt="桌面贴图置顶与图钉二次切图" class="rounded drop-shadow" />
+          <img loading="lazy" src="../assets/shot/02-pin-window.png" :alt="pick('桌面贴图置顶与图钉二次切图', 'Pinned Floating Screenshot')" class="rounded drop-shadow" />
         </div>
       </div>
 
@@ -64,13 +72,16 @@
       <div class="masonry-item standard-card glass-panel">
         <div class="card-text">
           <div class="tag accent-cyan">Seamless Scroll Capture</div>
-          <h3>平滑滚动长拼图（长截图）</h3>
+          <h3>{{ pick('平滑滚动长拼图（长截图）', 'Seamless Scrolling Capture') }}</h3>
           <p>
-            针对网页、聊天记录、文档及长代码，滚轮驱动平滑捕获。动态操作指引辅助，智能去除重叠内容，毫秒级拼接无缝高清长图。
+            {{ pick(
+              '针对网页、聊天记录、文档及长代码，滚轮驱动平滑捕获。动态操作指引辅助，智能去除重叠内容，毫秒级拼接无缝高清长图。',
+              'Capture long webpages, chat threads, documents, and code smoothly with scroll-wheel guidance and automatic overlap stitching.'
+            ) }}
           </p>
         </div>
         <div class="floating-mockup">
-          <img loading="lazy" src="../assets/shot/03-scroll-capture.png" alt="平滑滚动长拼图" class="rounded drop-shadow" />
+          <img loading="lazy" src="../assets/shot/03-scroll-capture.png" :alt="pick('平滑滚动长拼图', 'Scrolling Capture')" class="rounded drop-shadow" />
         </div>
       </div>
 
@@ -78,26 +89,32 @@
       <div class="masonry-item long-card glass-panel flex-row">
         <div class="card-text flex-1">
           <div class="tag accent-amber">On-Device Apple Vision OCR</div>
-          <h3>本机中英文 OCR 与 macOS 系统翻译</h3>
+          <h3>{{ pick('本机中英文 OCR 与 macOS 系统翻译', 'On-Device OCR & macOS Translation') }}</h3>
           <p>
-            使用 Apple Vision 在本机识别简体中文、繁体中文和英文，并可一键复制识别文本。翻译调用 macOS Translation；缺少语言模型时由系统提示下载。截图、识别文本和翻译文本不会上传到糖葫芦服务器。
+            {{ pick(
+              '使用 Apple Vision 在本机识别简体中文、繁体中文和英文，并可一键复制识别文本。翻译调用 macOS Translation；缺少语言模型时由系统提示下载。截图、识别文本和翻译文本不会上传到糖葫芦服务器。',
+              'Recognizes Simplified Chinese, Traditional Chinese, and English locally using Apple Vision. Translation runs via macOS Translation (system-managed offline packs)—captures and text are never uploaded to THL servers.'
+            ) }}
           </p>
         </div>
         <div class="media-row flex-1">
-          <img loading="lazy" src="../assets/shot/04-offline-ocr.png" alt="本机中英文 OCR 与 macOS 系统翻译" class="rounded drop-shadow" />
+          <img loading="lazy" src="../assets/shot/04-offline-ocr.png" :alt="pick('本机中英文 OCR 与 macOS 系统翻译', 'On-Device OCR & Translation')" class="rounded drop-shadow" />
         </div>
       </div>
 
       <!-- Feature 5: 原生偏好设置与快捷键 -->
       <div class="masonry-item long-card glass-panel flex-row reversed">
         <div class="media-row flex-1">
-          <img loading="lazy" src="../assets/shot/05-preferences.png" alt="优雅的 macOS 原生集成与偏好设置" class="rounded drop-shadow" />
+          <img loading="lazy" src="../assets/shot/05-preferences.png" :alt="pick('优雅的 macOS 原生集成与偏好设置', 'macOS Native Preferences')" class="rounded drop-shadow" />
         </div>
         <div class="card-text flex-1">
           <div class="tag accent-indigo">Native Preferences & Shortcuts</div>
-          <h3>优雅的 macOS 原生集成与偏好设置</h3>
+          <h3>{{ pick('优雅的 macOS 原生集成与偏好设置', 'Native macOS Integration & Shortcuts') }}</h3>
           <p>
-            极简菜单栏静默常驻，支持开机自启与全局快捷键自定义（默认 ⌥ + ⌘ + A 截图）。完美适配 macOS 深色与浅色外观，支持高保真 PNG/JPEG 导出与无损剪贴板直写。
+            {{ pick(
+              '极简菜单栏静默常驻，支持开机自启与全局快捷键自定义（默认 ⌥ + ⌘ + A 截图）。完美适配 macOS 深色与浅色外观，支持高保真 PNG/JPEG 导出与无损剪贴板直写。',
+              'Quiet menu bar presence with launch-at-login, customizable global shortcuts (default ⌥ + ⌘ + A), Dark/Light mode support, and crisp PNG/JPEG or clipboard output.'
+            ) }}
           </p>
         </div>
       </div>
@@ -108,39 +125,39 @@
     <section class="shortcuts-section glass-panel">
       <div class="section-title-wrap center-aligned">
         <div class="tag accent-sky">Keybindings & Tricks</div>
-        <h2 class="section-heading">高效操作与全局快捷键</h2>
-        <p class="section-desc">如同本能般的流畅操作，让日常截图与标注效率倍增。</p>
+        <h2 class="section-heading">{{ pick('高效操作与全局快捷键', 'Shortcuts & Power Tricks') }}</h2>
+        <p class="section-desc">{{ pick('如同本能般的流畅操作，让日常截图与标注效率倍增。', 'Intuitive keyboard and mouse gestures that accelerate daily screenshots.') }}</p>
       </div>
       <div class="shortcuts-grid">
         <div class="shortcut-card">
           <div class="key-combo"><kbd>⌥</kbd> + <kbd>⌘</kbd> + <kbd>A</kbd></div>
-          <h4>唤起截屏</h4>
-          <p>默认全局快捷键，随时秒启高保真选区截屏</p>
+          <h4>{{ pick('唤起截屏', 'Start Capture') }}</h4>
+          <p>{{ pick('默认全局快捷键，随时秒启高保真选区截屏', 'Default global hotkey to trigger high-DPI region capture anytime') }}</p>
         </div>
         <div class="shortcut-card">
           <div class="key-combo"><kbd>Space</kbd></div>
-          <h4>平移选区</h4>
-          <p>拖拽选区过程中长按空格键，可整体平移选区位置</p>
+          <h4>{{ pick('平移选区', 'Move Selection') }}</h4>
+          <p>{{ pick('拖拽选区过程中长按空格键，可整体平移选区位置', 'Hold Space while dragging to reposition the entire selection box') }}</p>
         </div>
         <div class="shortcut-card">
           <div class="key-combo"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></div>
-          <h4>像素微调</h4>
-          <p>方向键移动 1px 选区，配合 Shift 键可步进 10px</p>
+          <h4>{{ pick('像素微调', 'Pixel Nudge') }}</h4>
+          <p>{{ pick('方向键移动 1px 选区，配合 Shift 键可步进 10px', 'Nudge selection by 1px with arrow keys, or 10px with Shift') }}</p>
         </div>
         <div class="shortcut-card">
           <div class="key-combo"><kbd>T</kbd></div>
-          <h4>钉在桌面</h4>
-          <p>选区完成后一键生成无边框贴图浮窗，悬浮置顶</p>
+          <h4>{{ pick('钉在桌面', 'Pin to Screen') }}</h4>
+          <p>{{ pick('选区完成后一键生成无边框贴图浮窗，悬浮置顶', 'Float the captured region as a borderless always-on-top pin window') }}</p>
         </div>
         <div class="shortcut-card">
-          <div class="key-combo"><kbd>滚轮</kbd></div>
-          <h4>贴图缩放</h4>
-          <p>鼠标滚轮在贴图上滑动，支持 50% 至 300% 自由缩放</p>
+          <div class="key-combo"><kbd>{{ pick('滚轮', 'Scroll') }}</kbd></div>
+          <h4>{{ pick('贴图缩放', 'Zoom Pin') }}</h4>
+          <p>{{ pick('鼠标滚轮在贴图上滑动，支持 50% 至 300% 自由缩放', 'Scroll over a pinned window to resize smoothly between 50% and 300%') }}</p>
         </div>
         <div class="shortcut-card">
-          <div class="key-combo"><kbd>双击文字</kbd></div>
-          <h4>编辑文字标注</h4>
-          <p>双击已完成的文字标注，可继续修改标注内容</p>
+          <div class="key-combo"><kbd>{{ pick('双击文字', 'Double-Click Text') }}</kbd></div>
+          <h4>{{ pick('编辑文字标注', 'Edit Text Note') }}</h4>
+          <p>{{ pick('双击已完成的文字标注，可继续修改标注内容', 'Double-click any finished text annotation to edit its content') }}</p>
         </div>
       </div>
     </section>
@@ -149,9 +166,12 @@
     <section class="privacy-banner glass-panel">
       <div class="banner-icon">🛡️</div>
       <div class="banner-text">
-        <h3>本机处理 · 隐私优先</h3>
+        <h3>{{ pick('本机处理 · 隐私优先', 'On-Device Processing · Privacy First') }}</h3>
         <p>
-          糖葫芦截屏无需账户，不含广告追踪 SDK。截图与 OCR 在您的 Mac 本地处理；系统翻译由 macOS 提供，缺少语言模型时系统会提示下载。截图、识别文本和翻译文本不会上传到糖葫芦服务器。
+          {{ pick(
+            '糖葫芦截屏无需账户，不含广告追踪 SDK。截图与 OCR 在您的 Mac 本地处理；系统翻译由 macOS 提供，缺少语言模型时系统会提示下载。截图、识别文本和翻译文本不会上传到糖葫芦服务器。',
+            'THLShot requires no account and includes zero ad trackers. Captures and OCR run locally on your Mac, and system translation uses macOS Translation—nothing is ever uploaded to THL servers.'
+          ) }}
         </p>
       </div>
     </section>
@@ -159,6 +179,8 @@
 </template>
 
 <script setup>
+import { useI18n } from '../i18n';
+const { pick } = useI18n();
 </script>
 
 <style scoped>

@@ -3,22 +3,24 @@
     <!-- Hero Section -->
     <section class="hero-showcase">
       <div class="hero-text">
-        <div class="subtitle-badge">顶级 IPTV 矩阵平台</div>
-        <h1 class="display-title gradient-text-orange">光影流转，一触即发</h1>
+        <div class="subtitle-badge">{{ pick('顶级 IPTV 矩阵平台', 'FLAGSHIP IPTV PLATFORM') }}</div>
+        <h1 class="display-title gradient-text-orange">{{ pick('光影流转，一触即发', 'Cinema Streaming, Reimagined') }}</h1>
         <p class="hero-subtitle">
-          抛弃枯燥的电视网络层。以优雅至极的频道抽屉取代杂乱的表单，
-          我们赋予您的流媒体订源前所未有的华丽生命力，从 EPG 导读到测速播放，所有一切都被包裹进艺术之中。
+          {{ pick(
+            '抛弃枯燥的电视网络层。以优雅至极的频道抽屉取代杂乱的表单，我们赋予您的流媒体订源前所未有的华丽生命力，从 EPG 导读到测速播放，所有一切都被包裹进艺术之中。',
+            'Leave cluttered spreadsheets behind. THLTV wraps your IPTV playlists in a sleek collapsible drawer UI with live stream health checks, full EPG guide decoding, and borderless playback.'
+          ) }}
         </p>
         <div class="download-options">
           <a href="https://apps.apple.com/us/app/糖葫芦tv/id6757523851" target="_blank" class="store-badge bg-black">
             <span class="store-icon"></span>
             <div class="store-text">
-              <span class="store-title">App Store 购买</span>
-              <span class="store-price">$3.99 一次性买断</span>
+              <span class="store-title">{{ pick('App Store 购买', 'Get on App Store') }}</span>
+              <span class="store-price">{{ pick('$3.99 一次性买断', '$3.99 One-Time Purchase') }}</span>
             </div>
           </a>
           <router-link :to="{ path: '/testflight', query: { app_id: 'thl-tv' } }" class="tf-badge">
-            申请加入 TestFlight 内测
+            {{ pick('申请加入 TestFlight 内测', 'Apply for TestFlight') }}
           </router-link>
         </div>
       </div>
@@ -26,7 +28,7 @@
 
     <!-- Edge-to-edge Showcase -->
     <section class="panorama-section custom-bg">
-      <img loading="lazy" src="../assets/tv/首页.png" alt="主页媒体网络" class="hero-panorama drop-shadow" />
+      <img loading="lazy" src="../assets/tv/首页.png" :alt="pick('主页媒体网络', 'Home Channel Hub')" class="hero-panorama drop-shadow" />
     </section>
 
     <!-- Features Bento Box -->
@@ -35,43 +37,49 @@
       <!-- Box 1 -->
       <div class="bento-box bg-dark row-span-2">
         <div class="text-top">
-          <div class="tag accent-yellow">灵活视界</div>
-          <h3>无拘频道抽屉</h3>
+          <div class="tag accent-yellow">{{ pick('灵活视界', 'Fluid Drawer') }}</div>
+          <h3>{{ pick('无拘频道抽屉', 'Collapsible Channel Drawer') }}</h3>
           <p>
-            我们舍弃了传统的屏障式菜单，打造出丝滑沉浸的侧边滑出控制台。让您在不中断播放的情况下从容添加流媒体订阅，掌控数以千计的频道聚落。
+            {{ pick(
+              '我们舍弃了传统的屏障式菜单，打造出丝滑沉浸的侧边滑出控制台。让您在不中断播放的情况下从容添加流媒体订阅，掌控数以千计的频道聚落。',
+              'Manage thousands of channels and add playlist subscriptions smoothly from an unobtrusive side drawer without interrupting playback.'
+            ) }}
           </p>
         </div>
         <div class="bento-media absolute-bottom">
-           <img loading="lazy" src="../assets/tv/首页展开.png" alt="流媒体主页多通道" class="drop-shadow rounded float-x" />
+           <img loading="lazy" src="../assets/tv/首页展开.png" :alt="pick('流媒体主页多通道', 'Expanded Channel Drawer')" class="drop-shadow rounded float-x" />
         </div>
       </div>
 
       <!-- Box 2 -->
       <div class="bento-box bg-dark">
         <div class="text-side">
-          <div class="tag accent-red">智能纠错</div>
-          <h3>网络自检与统计</h3>
+          <div class="tag accent-red">{{ pick('智能纠错', 'Stream Diagnostics') }}</div>
+          <h3>{{ pick('网络自检与统计', 'Health Checks & Stats') }}</h3>
           <p>
-            导入资源太多导致无效黑屏？系统不仅能在后台测速为您筛出高可用线路，还提供图表级的频道存活率统计大盘，让管理庞大流媒体数据变得直观。
+            {{ pick(
+              '导入资源太多导致无效黑屏？系统不仅能在后台测速为您筛出高可用线路，还提供图表级的频道存活率统计大盘，让管理庞大流媒体数据变得直观。',
+              'Test channel availability in parallel, filter dead links in one click, and inspect stream uptime visually in the stats dashboard.'
+            ) }}
           </p>
         </div>
         <div class="bento-media">
-          <img loading="lazy" src="../assets/tv/统计.png" alt="高级后台质量地图" class="drop-shadow rounded hover-scale" />
+          <img loading="lazy" src="../assets/tv/统计.png" :alt="pick('高级后台质量地图', 'Channel Health Statistics')" class="drop-shadow rounded hover-scale" />
         </div>
       </div>
 
       <!-- Box 3 -->
       <div class="bento-box bg-dark col-span-2 slide-layout">
         <div class="media-side">
-          <img loading="lazy" src="../assets/tv/浏览EPG.png" alt="原生解析电视预报" class="drop-shadow rounded" />
+          <img loading="lazy" src="../assets/tv/浏览EPG.png" :alt="pick('原生解析电视预报', 'EPG Timeline Guide')" class="drop-shadow rounded" />
         </div>
         <div class="text-side flex-center">
-          <div class="tag accent-blue">时间魔法: EPG</div>
-          <h3>洞察数字时间线</h3>
-          <p>强大的前瞻机制通过对频道订阅内嵌套资源的抓取，将枯燥的代码变成生动详实的网格化节目指南 (Electronic Program Guide)。昨日重现或是明日播报，一目了然。</p>
+          <div class="tag accent-blue">{{ pick('时间魔法: EPG', 'Smart EPG Guide') }}</div>
+          <h3>{{ pick('洞察数字时间线', 'Interactive Program Timeline') }}</h3>
+          <p>{{ pick('强大的前瞻机制通过对频道订阅内嵌套资源的抓取，将枯燥的代码变成生动详实的网格化节目指南 (Electronic Program Guide)。昨日重现或是明日播报，一目了然。', 'Decodes XMLTV and .xml.gz EPG guides into a visual timeline grid—see what is airing now and upcoming programs at a glance.') }}</p>
           <div class="detail-icons mt-3">
-             <img loading="lazy" src="../assets/tv/EPG详情.png" alt="精彩频道描述" class="mini-img rounded" />
-             <img loading="lazy" src="../assets/tv/EPG设置.png" alt="多重适配控制" class="mini-img rounded" />
+             <img loading="lazy" src="../assets/tv/EPG详情.png" :alt="pick('精彩频道描述', 'EPG Details')" class="mini-img rounded" />
+             <img loading="lazy" src="../assets/tv/EPG设置.png" :alt="pick('多重适配控制', 'EPG Settings')" class="mini-img rounded" />
           </div>
         </div>
       </div>
@@ -81,17 +89,22 @@
     <!-- Additional Feature row -->
     <div class="cinema-mode-section">
       <div class="cinema-text">
-        <h2>无边际原声放映室</h2>
-        <p>不遗漏任何一帧细节。专为超大屏幕优化的纯粹播报器，全遮幅沉浸控制。在收藏列表与常看频道之间跳转只需双击或在侧边调起快捷历史面板。</p>
+        <h2>{{ pick('无边际原声放映室', 'Borderless Cinema Room') }}</h2>
+        <p>{{ pick('不遗漏任何一帧细节。专为超大屏幕优化的纯粹播报器，全遮幅沉浸控制。在收藏列表与常看频道之间跳转只需双击或在侧边调起快捷历史面板。', 'Distraction-free big-screen player with instant side playlist switching and one-click favorites navigation.') }}</p>
       </div>
       <div class="cinema-carousel">
-        <img loading="lazy" src="../assets/tv/视频播放.png" alt="纯净播放屏幕" class="rounded drop-shadow" />
-        <img loading="lazy" src="../assets/tv/播放列表.png" alt="调出边侧列表" class="rounded drop-shadow" />
+        <img loading="lazy" src="../assets/tv/视频播放.png" :alt="pick('纯净播放屏幕', 'Borderless Playback')" class="rounded drop-shadow" />
+        <img loading="lazy" src="../assets/tv/播放列表.png" :alt="pick('调出边侧列表', 'Side Channel Overlay')" class="rounded drop-shadow" />
       </div>
     </div>
     
   </div>
 </template>
+
+<script setup>
+import { useI18n } from '../i18n';
+const { pick } = useI18n();
+</script>
 
 <style scoped>
 /* ============== 通用排版体系 ============== */

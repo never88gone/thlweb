@@ -4,14 +4,16 @@
     <section class="hero-showcase blur-backdrop">
       <div class="hero-text">
         <div class="tag-new">BETA RELEASE</div>
-        <h1 class="display-title gradient-text-pink">THLDYTV · 短视频 TV 版</h1>
+        <h1 class="display-title gradient-text-pink">{{ pick('THLDYTV · 短视频 TV 版', 'THLDYTV · Big-Screen Short Video') }}</h1>
         <p class="hero-subtitle">
-          重塑大屏内容生态，专为 Apple TV (tvOS) 与 Android TV 打造的沉浸式影音终端。
-          告别漫长的加载圈，重构底层拉流逻辑，指尖轻触，世界即达。
+          {{ pick(
+            '重塑大屏内容生态，专为 Apple TV (tvOS) 与 Android TV 打造的沉浸式影音终端。告别漫长的加载圈，重构底层拉流逻辑，指尖轻触，世界即达。',
+            'Reimagining big-screen short-form streaming for Apple TV (tvOS) and Android TV. Say goodbye to endless loading spinners with background pre-buffering and native focus navigation.'
+          ) }}
         </p>
         <div class="download-options">
           <router-link :to="{ path: '/testflight', query: { app_id: 'thl-dytv' } }" class="tf-badge">
-            <span class="icon">🚀</span> 申请加入 TestFlight 内测
+            <span class="icon">🚀</span> {{ pick('申请加入 TestFlight 内测', 'Apply for TestFlight') }}
           </router-link>
           <a href="https://play.google.com/store/apps/details?id=com.never88gone.thldytv" target="_blank" class="store-badge">
             <span class="store-icon color-green">
@@ -21,7 +23,7 @@
             </span>
             <div class="store-text">
               <span class="store-price">Android TV</span>
-              <span class="store-title">Google Play 下载</span>
+              <span class="store-title">{{ pick('Google Play 下载', 'Google Play') }}</span>
             </div>
           </a>
           <a href="https://play.google.com/apps/testing/com.never88gone.thldytv" target="_blank" class="store-badge">
@@ -32,12 +34,12 @@
             </span>
             <div class="store-text">
               <span class="store-price">Android TV</span>
-              <span class="store-title">Play 商店测试</span>
+              <span class="store-title">{{ pick('Play 商店测试', 'Play Testing') }}</span>
             </div>
           </a>
         </div>
         <p class="disclaimer">
-          📢 注意：本项目目前为闭源状态，主要用作技术展示与内测体验。
+          {{ pick('📢 注意：本项目目前为闭源状态，主要用作技术展示与内测体验。', '📢 Note: This project is currently closed-source and available as a beta technical preview.') }}
         </p>
       </div>
       <div class="hero-center-graphic">
@@ -53,41 +55,52 @@
       <div class="masonry-item large-card glass-panel">
         <div class="card-text">
           <div class="tag accent-pink">Experience</div>
-          <h3>重新定义 TV 交互</h3>
-          <p>
+          <h3>{{ pick('重新定义 TV 交互', 'Redefining TV Navigation') }}</h3>
+          <p v-if="!isEn">
             <strong>焦点引擎深度契合</strong>：纯血 tvOS 开发，遥控器操作指哪打哪。<br/>
             <strong>自适应画幅与毛玻璃艺术</strong>：独创动态“毛玻璃”背景系统，实时提取视频主色调并向两侧晕染，竖屏内容再无突兀黑边。
           </p>
+          <p v-else>
+            <strong>Native Focus Engine</strong>: Built natively for tvOS for effortless Siri Remote navigation.<br/>
+            <strong>Adaptive Glass Backdrop</strong>: Extracts dominant frame colors in real time to frame vertical videos without jarring black bars.
+          </p>
         </div>
         <div class="media-stack mt-4">
-          <img loading="lazy" src="../assets/dytv/video_play.jpg" alt="沉浸视听" class="drop-shadow rounded hover-lift" />
+          <img loading="lazy" src="../assets/dytv/video_play.jpg" :alt="pick('沉浸视听', 'Immersive Playback')" class="drop-shadow rounded hover-lift" />
         </div>
       </div>
 
       <div class="masonry-item standard-card glass-panel">
         <div class="card-text">
           <div class="tag accent-purple">Performance</div>
-          <h3>极速秒开与双核驱动</h3>
-          <p>
+          <h3>{{ pick('极速秒开与双核驱动', 'Zero-Wait & Dual-Core Engine') }}</h3>
+          <p v-if="!isEn">
             <strong>智能预缓冲矩阵</strong>：后台无感加载，等待时间压缩到0毫秒。<br/>
             <strong>双核播放器</strong>：内置双内核，遇阻后台热切换，画面永不中断。
           </p>
+          <p v-else>
+            <strong>Smart Pre-Buffering</strong>: Silent background preloading keeps transitions instantaneous.<br/>
+            <strong>Dual-Core Player</strong>: Automatically switches decoding engines seamlessly to prevent stalls.
+          </p>
         </div>
         <div class="floating-mockup mt-4">
-          <img loading="lazy" src="../assets/dytv/remote_controller.jpg" alt="操作控制器" class="rounded drop-shadow" />
+          <img loading="lazy" src="../assets/dytv/remote_controller.jpg" :alt="pick('操作控制器', 'Remote Controller')" class="rounded drop-shadow" />
         </div>
       </div>
 
       <div class="masonry-item standard-card glass-panel">
         <div class="card-text">
           <div class="tag accent-cyan">Storage</div>
-          <h3>聪明的空间管家</h3>
+          <h3>{{ pick('聪明的空间管家', 'Smart Storage Manager') }}</h3>
           <p>
-            电视存储寸土寸金。我们提供多档缓存上限策略。触及阈值后，自动唤醒后台静默清理机制，默默淘汰最旧视频碎片。
+            {{ pick(
+              '电视存储寸土寸金。我们提供多档缓存上限策略。触及阈值后，自动唤醒后台静默清理机制，默默淘汰最旧视频碎片。',
+              'TV storage is precious. Set configurable cache caps and let background cleanup silently evict older clips automatically.'
+            ) }}
           </p>
         </div>
         <div class="floating-mockup mt-4">
-          <img loading="lazy" src="../assets/dytv/settings_general.jpg" alt="通用设置" class="rounded drop-shadow" />
+          <img loading="lazy" src="../assets/dytv/settings_general.jpg" :alt="pick('通用设置', 'General Settings')" class="rounded drop-shadow" />
         </div>
       </div>
 
@@ -96,33 +109,33 @@
     <!-- Gallery Section -->
     <section class="gallery-section mt-5">
       <div class="section-header text-center">
-        <h2 class="display-text mb-3">全景图赏与功能矩阵</h2>
-        <p class="text-secondary mb-5">电视不该只是放大的手机。我们为大屏幕重新设计了每一个交互场景。</p>
+        <h2 class="display-text mb-3">{{ pick('全景图赏与功能矩阵', 'Visual Tour & Features') }}</h2>
+        <p class="text-secondary mb-5">{{ pick('电视不该只是放大的手机。我们为大屏幕重新设计了每一个交互场景。', 'A TV app shouldn’t just be a stretched phone screen—every interaction is rebuilt for the couch.') }}</p>
       </div>
 
       <div class="gallery-grid">
         <div class="gallery-item glass-panel">
-          <h3 class="mb-3">社交互动与探索</h3>
-          <p class="text-secondary mb-4">大屏重新排版的评论区，清晰的盖楼回复；高效搜索引擎追踪热点。</p>
+          <h3 class="mb-3">{{ pick('社交互动与探索', 'Comments & Search') }}</h3>
+          <p class="text-secondary mb-4">{{ pick('大屏重新排版的评论区，清晰的盖楼回复；高效搜索引擎追踪热点。', 'TV-optimized nested comment threads and fast big-screen search.') }}</p>
           <div class="img-row">
-            <img loading="lazy" src="../assets/dytv/comments_reply.jpg" alt="评论回复" class="rounded hover-lift drop-shadow" />
-            <img loading="lazy" src="../assets/dytv/search.jpg" alt="搜索" class="rounded hover-lift drop-shadow" />
+            <img loading="lazy" src="../assets/dytv/comments_reply.jpg" :alt="pick('评论回复', 'Comments & Replies')" class="rounded hover-lift drop-shadow" />
+            <img loading="lazy" src="../assets/dytv/search.jpg" :alt="pick('搜索', 'Search')" class="rounded hover-lift drop-shadow" />
           </div>
         </div>
 
         <div class="gallery-item glass-panel">
-          <h3 class="mb-3">你的内容宇宙</h3>
-          <p class="text-secondary mb-4">进入博主的专属主页深度考古，在“我的关注”跟进最新动态。</p>
+          <h3 class="mb-3">{{ pick('你的内容宇宙', 'Creators & Following') }}</h3>
+          <p class="text-secondary mb-4">{{ pick('进入博主的专属主页深度考古，在“我的关注”跟进最新动态。', 'Explore creator profiles and keep up with your Following feed on 4K TV.') }}</p>
           <div class="img-row">
-            <img loading="lazy" src="../assets/dytv/creator_profile.jpg" alt="博主页面" class="rounded hover-lift drop-shadow" />
-            <img loading="lazy" src="../assets/dytv/my_following.jpg" alt="我的关注" class="rounded hover-lift drop-shadow" />
+            <img loading="lazy" src="../assets/dytv/creator_profile.jpg" :alt="pick('博主页面', 'Creator Profile')" class="rounded hover-lift drop-shadow" />
+            <img loading="lazy" src="../assets/dytv/my_following.jpg" :alt="pick('我的关注', 'Following Feed')" class="rounded hover-lift drop-shadow" />
           </div>
         </div>
 
         <div class="gallery-item glass-panel full-width">
-          <h3 class="mb-3">跨时空的狂欢</h3>
-          <p class="text-secondary mb-4">不仅短视频，更有完美直播体验。自定义弹幕透明度与速度，让客厅秒变互动现场。</p>
-          <img loading="lazy" src="../assets/dytv/live_danmaku.jpg" alt="直播弹幕" class="w-100 rounded hover-lift drop-shadow" />
+          <h3 class="mb-3">{{ pick('跨时空的狂欢', 'Live Streams & Danmaku') }}</h3>
+          <p class="text-secondary mb-4">{{ pick('不仅短视频，更有完美直播体验。自定义弹幕透明度与速度，让客厅秒变互动现场。', 'Watch live streams with customizable danmaku opacity and speed right in your living room.') }}</p>
+          <img loading="lazy" src="../assets/dytv/live_danmaku.jpg" :alt="pick('直播弹幕', 'Live Danmaku')" class="w-100 rounded hover-lift drop-shadow" />
         </div>
       </div>
     </section>
@@ -131,6 +144,8 @@
 </template>
 
 <script setup>
+import { useI18n } from '../i18n';
+const { isEn, pick } = useI18n();
 </script>
 
 <style scoped>

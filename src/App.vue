@@ -30,24 +30,91 @@
             </svg>
           </div>
           <span class="gradient-text brand-title">
-            {{ isAliyun ? '武汉铭研信息技术' : '糖葫芦' }}
+            {{ isAliyun ? pick('武汉铭研信息技术', 'Wuhan Mingyan IT') : pick('糖葫芦', 'THL Studio') }}
           </span>
         </router-link>
 
         <div class="nav-links">
-          <router-link to="/" class="nav-item">产品矩阵</router-link>
+          <router-link to="/" class="nav-item">{{ pick('产品矩阵', 'Products') }}</router-link>
           <router-link to="/app/thl-dance" class="nav-item highlight-dance">
-            <span>糖葫芦Dance</span>
+            <span>{{ pick('糖葫芦Dance', 'THLDance') }}</span>
             <span class="hot-badge">NEW</span>
           </router-link>
           <router-link to="/app/thl-shot" class="nav-item highlight-shot">
-            <span>糖葫芦截屏</span>
+            <span>{{ pick('糖葫芦截屏', 'THLShot') }}</span>
             <span class="plat-badge">macOS</span>
           </router-link>
           <router-link to="/testflight" class="nav-link-tf btn-nav-cta">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-            <span>内测申请</span>
+            <span>{{ pick('内测申请', 'TestFlight') }}</span>
           </router-link>
+
+          <!-- 语言切换器：支持自动识别浏览器语言 + 手动选择中/英文 -->
+          <div class="lang-switcher" ref="langMenuRef">
+            <button
+              type="button"
+              class="lang-trigger"
+              @click.stop="langMenuOpen = !langMenuOpen"
+              :aria-expanded="langMenuOpen"
+              :aria-label="pick('切换语言', 'Switch Language')"
+              :title="pick('切换语言（当前：' + (localePreference === 'auto' ? '自动识别' : '简体中文') + '）', 'Language (' + (localePreference === 'auto' ? 'Auto' : 'English') + ')')"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span class="lang-label">{{ isEn ? 'EN' : '中文' }}</span>
+              <svg class="lang-chevron" :class="{ open: langMenuOpen }" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <transition name="lang-pop">
+              <div v-if="langMenuOpen" class="lang-dropdown" role="menu">
+                <button
+                  type="button"
+                  class="lang-option"
+                  :class="{ active: localePreference === 'auto' }"
+                  @click="chooseLocale('auto')"
+                  role="menuitemradio"
+                  :aria-checked="localePreference === 'auto'"
+                >
+                  <span class="opt-main">
+                    <span class="opt-name">{{ pick('自动（浏览器）', 'Auto (Browser)') }}</span>
+                    <span class="opt-sub">{{ browserLocale === 'en' ? 'English' : '简体中文' }}</span>
+                  </span>
+                  <span v-if="localePreference === 'auto'" class="opt-check">✓</span>
+                </button>
+                <button
+                  type="button"
+                  class="lang-option"
+                  :class="{ active: localePreference === 'zh' }"
+                  @click="chooseLocale('zh')"
+                  role="menuitemradio"
+                  :aria-checked="localePreference === 'zh'"
+                >
+                  <span class="opt-main">
+                    <span class="opt-name">简体中文</span>
+                  </span>
+                  <span v-if="localePreference === 'zh'" class="opt-check">✓</span>
+                </button>
+                <button
+                  type="button"
+                  class="lang-option"
+                  :class="{ active: localePreference === 'en' }"
+                  @click="chooseLocale('en')"
+                  role="menuitemradio"
+                  :aria-checked="localePreference === 'en'"
+                >
+                  <span class="opt-main">
+                    <span class="opt-name">English</span>
+                  </span>
+                  <span v-if="localePreference === 'en'" class="opt-check">✓</span>
+                </button>
+              </div>
+            </transition>
+          </div>
         </div>
       </div>
     </nav>
@@ -66,8 +133,8 @@
       v-show="showBackToTop"
       class="back-to-top-btn"
       @click="scrollToTop"
-      aria-label="返回顶部"
-      title="返回顶部"
+      :aria-label="pick('返回顶部', 'Back to top')"
+      :title="pick('返回顶部', 'Back to top')"
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="18 15 12 9 6 15"></polyline>
@@ -84,89 +151,93 @@
               <circle cx="16" cy="22" r="6" fill="#f97316" opacity="0.9" />
               <line x1="16" y1="2" x2="16" y2="30" stroke="#f9d423" stroke-width="2" stroke-linecap="round" />
             </svg>
-            <h2 class="display-text gradient-text">{{ isAliyun ? '武汉铭研信息技术有限公司' : '糖葫芦工作室' }}</h2>
+            <h2 class="display-text gradient-text">
+              {{ isAliyun ? pick('武汉铭研信息技术有限公司', 'Wuhan Mingyan Information Tech') : pick('糖葫芦工作室', 'THL Studio') }}
+            </h2>
           </div>
-          <p class="brand-slogan">精雕细琢，赋能全场景原生体验与客厅大屏生态。</p>
+          <p class="brand-slogan">
+            {{ pick('精雕细琢，赋能全场景原生体验与客厅大屏生态。', 'Crafted with precision to power native experiences across living-room TVs, desktops, and wearables.') }}
+          </p>
           <div class="footer-extra-tags">
-            <span class="footer-tag"> Apple TV 沉浸</span>
-            <span class="footer-tag"> macOS 原生</span>
-            <span class="footer-tag">⌚️ watchOS 体感</span>
-            <span class="footer-tag">⚡️ 零广告·纯净体验</span>
+            <span class="footer-tag">{{ pick(' Apple TV 沉浸', ' Apple TV Immersion') }}</span>
+            <span class="footer-tag">{{ pick(' macOS 原生', ' macOS Native') }}</span>
+            <span class="footer-tag">{{ pick('⌚️ watchOS 体感', '⌚️ watchOS Motion') }}</span>
+            <span class="footer-tag">{{ pick('⚡️ 零广告·纯净体验', '⚡️ Ad-Free & Pure') }}</span>
           </div>
         </div>
 
         <div class="footer-links">
           <!-- 产品列表 -->
           <div class="link-group">
-            <h4>产品矩阵</h4>
+            <h4>{{ pick('产品矩阵', 'Products') }}</h4>
             <div class="product-link-columns">
               <div class="col">
                 <router-link to="/app/thl-dance" class="link-featured">
-                  糖葫芦Dance <span class="sub-pill">Apple TV·Watch</span>
+                  {{ pick('糖葫芦Dance', 'THLDance') }} <span class="sub-pill">Apple TV·Watch</span>
                 </router-link>
                 <router-link to="/app/thl-shot" class="link-featured">
-                  糖葫芦截屏 <span class="sub-pill">macOS</span>
+                  {{ pick('糖葫芦截屏', 'THLShot') }} <span class="sub-pill">macOS</span>
                 </router-link>
                 <router-link to="/app/thl-ntfs" class="link-featured">
                   THLNTFS <span class="sub-pill">macOS</span>
                 </router-link>
-                <router-link to="/app/thl-markdown">糖葫芦墨记</router-link>
-                <router-link to="/app/thl-play">糖葫芦享屏</router-link>
-                <router-link to="/app/thl-browser">糖葫芦浏览器</router-link>
-                <router-link to="/app/thl-screen">糖葫芦投屏</router-link>
+                <router-link to="/app/thl-markdown">{{ pick('糖葫芦墨记', 'THLMoji') }}</router-link>
+                <router-link to="/app/thl-play">{{ pick('糖葫芦享屏', 'THLPlay') }}</router-link>
+                <router-link to="/app/thl-browser">{{ pick('糖葫芦浏览器', 'THLBrowser') }}</router-link>
+                <router-link to="/app/thl-screen">{{ pick('糖葫芦投屏', 'THLScreen') }}</router-link>
               </div>
               <div class="col">
-                <router-link to="/app/thl-tv">糖葫芦TV</router-link>
-                <router-link to="/app/thl-pdf">糖葫芦PDF</router-link>
-                <router-link to="/app/thl-watch">糖葫芦修仙</router-link>
-                <router-link to="/app/thl-send">糖葫芦投送</router-link>
-                <router-link to="/app/thl-remote">糖葫芦遥控器</router-link>
-                <router-link v-if="!isAliyun" to="/app/thl-dytv">糖葫芦视界</router-link>
+                <router-link to="/app/thl-tv">{{ pick('糖葫芦TV', 'THLTV') }}</router-link>
+                <router-link to="/app/thl-pdf">{{ pick('糖葫芦PDF', 'THLPDF') }}</router-link>
+                <router-link to="/app/thl-watch">{{ pick('糖葫芦修仙', 'THLCultivate') }}</router-link>
+                <router-link to="/app/thl-send">{{ pick('糖葫芦投送', 'THLSend') }}</router-link>
+                <router-link to="/app/thl-remote">{{ pick('糖葫芦遥控器', 'THLRemote') }}</router-link>
+                <router-link v-if="!isAliyun" to="/app/thl-dytv">{{ pick('糖葫芦视界', 'THLDYTV') }}</router-link>
               </div>
             </div>
           </div>
 
           <!-- 隐私政策 -->
           <div class="link-group">
-            <h4>隐私与合规</h4>
+            <h4>{{ pick('隐私与合规', 'Privacy & Legal') }}</h4>
             <div class="privacy-link-list">
-              <router-link to="/privacy/thl-dance">糖葫芦Dance 隐私政策</router-link>
-              <router-link to="/privacy/thl-shot">截屏隐私政策</router-link>
-              <router-link to="/privacy/thl-ntfs">THLNTFS 隐私政策</router-link>
-              <router-link to="/privacy/thl-markdown">墨记隐私政策</router-link>
-              <router-link to="/privacy/thl-browser">浏览器隐私政策</router-link>
-              <router-link to="/privacy/thl-screen">投屏隐私政策</router-link>
-              <router-link to="/privacy/thl-play">享屏隐私政策</router-link>
-              <router-link to="/privacy/thl-tv">TV隐私政策</router-link>
-              <router-link to="/privacy/thl-pdf">PDF隐私政策</router-link>
-              <router-link to="/privacy/thl-watch">修仙隐私政策</router-link>
-              <router-link to="/privacy/thl-send">投送隐私政策</router-link>
-              <router-link v-if="!isAliyun" to="/privacy/thl-dytv">视界隐私政策</router-link>
+              <router-link to="/privacy/thl-dance">{{ pick('糖葫芦Dance 隐私政策', 'THLDance Privacy') }}</router-link>
+              <router-link to="/privacy/thl-shot">{{ pick('截屏隐私政策', 'THLShot Privacy') }}</router-link>
+              <router-link to="/privacy/thl-ntfs">{{ pick('THLNTFS 隐私政策', 'THLNTFS Privacy') }}</router-link>
+              <router-link to="/privacy/thl-markdown">{{ pick('墨记隐私政策', 'THLMoji Privacy') }}</router-link>
+              <router-link to="/privacy/thl-browser">{{ pick('浏览器隐私政策', 'THLBrowser Privacy') }}</router-link>
+              <router-link to="/privacy/thl-screen">{{ pick('投屏隐私政策', 'THLScreen Privacy') }}</router-link>
+              <router-link to="/privacy/thl-play">{{ pick('享屏隐私政策', 'THLPlay Privacy') }}</router-link>
+              <router-link to="/privacy/thl-tv">{{ pick('TV隐私政策', 'THLTV Privacy') }}</router-link>
+              <router-link to="/privacy/thl-pdf">{{ pick('PDF隐私政策', 'THLPDF Privacy') }}</router-link>
+              <router-link to="/privacy/thl-watch">{{ pick('修仙隐私政策', 'THLCultivate Privacy') }}</router-link>
+              <router-link to="/privacy/thl-send">{{ pick('投送隐私政策', 'THLSend Privacy') }}</router-link>
+              <router-link v-if="!isAliyun" to="/privacy/thl-dytv">{{ pick('视界隐私政策', 'THLDYTV Privacy') }}</router-link>
             </div>
           </div>
 
           <!-- 联系方式 -->
           <div class="link-group" v-if="isCloudflare">
-            <h4>交流与支持</h4>
-            <a href="https://www.thltv.com/" target="_blank" rel="noopener noreferrer">官方网站：thltv.com</a>
-            <a href="mailto:support@thltv.com">客服邮箱：support@thltv.com</a>
-            <a href="https://t.me/tanghulutvos" target="_blank" rel="noopener noreferrer">Telegram 官方频道</a>
-            <router-link to="/testflight">TestFlight 内测申请</router-link>
+            <h4>{{ pick('交流与支持', 'Support & Community') }}</h4>
+            <a href="https://www.thltv.com/" target="_blank" rel="noopener noreferrer">{{ pick('官方网站：thltv.com', 'Website: thltv.com') }}</a>
+            <a href="mailto:support@thltv.com">{{ pick('客服邮箱：support@thltv.com', 'Support: support@thltv.com') }}</a>
+            <a href="https://t.me/tanghulutvos" target="_blank" rel="noopener noreferrer">{{ pick('Telegram 官方频道', 'Telegram Channel') }}</a>
+            <router-link to="/testflight">{{ pick('TestFlight 内测申请', 'Apply for TestFlight') }}</router-link>
           </div>
           <div class="link-group" v-else-if="isAliyun">
-            <h4>交流与支持</h4>
-            <a href="https://www.myit2017.cn" target="_blank">官网：myit2017.cn</a>
-            <router-link to="/testflight">TestFlight 内测申请</router-link>
-            <a href="mailto:hsb@myit2017.cn">客服邮箱</a>
+            <h4>{{ pick('交流与支持', 'Support & Community') }}</h4>
+            <a href="https://www.myit2017.cn" target="_blank">{{ pick('官网：myit2017.cn', 'Website: myit2017.cn') }}</a>
+            <router-link to="/testflight">{{ pick('TestFlight 内测申请', 'Apply for TestFlight') }}</router-link>
+            <a href="mailto:hsb@myit2017.cn">{{ pick('客服邮箱', 'Support Email') }}</a>
             <a href="https://github.com/never88gone" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://t.me/tanghulutvos" target="_blank" rel="noopener noreferrer">Telegram 官方频道</a>
+            <a href="https://t.me/tanghulutvos" target="_blank" rel="noopener noreferrer">{{ pick('Telegram 官方频道', 'Telegram Channel') }}</a>
           </div>
           <div class="link-group" v-else>
-            <h4>交流与支持</h4>
-            <router-link to="/testflight">TestFlight 内测申请</router-link>
-            <a href="mailto:hsb@myit2017.cn">联系邮箱</a>
+            <h4>{{ pick('交流与支持', 'Support & Community') }}</h4>
+            <router-link to="/testflight">{{ pick('TestFlight 内测申请', 'Apply for TestFlight') }}</router-link>
+            <a href="mailto:hsb@myit2017.cn">{{ pick('联系邮箱', 'Contact Email') }}</a>
             <a href="https://github.com/never88gone" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://t.me/tanghulutvos" target="_blank" rel="noopener noreferrer">Telegram 官方频道</a>
+            <a href="https://t.me/tanghulutvos" target="_blank" rel="noopener noreferrer">{{ pick('Telegram 官方频道', 'Telegram Channel') }}</a>
           </div>
         </div>
       </div>
@@ -174,7 +245,7 @@
       <div class="footer-bottom">
         <!-- 阿里云环境显示国内公司与备案 -->
         <template v-if="isAliyun">
-          <p>&copy; 2026 武汉铭研信息技术有限公司. 保留所有权利。</p>
+          <p>&copy; 2026 {{ pick('武汉铭研信息技术有限公司. 保留所有权利。', 'Wuhan Mingyan Information Technology Co., Ltd. All rights reserved.') }}</p>
           <p class="icp-info">
             <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鄂ICP备2026023727号</a>
           </p>
@@ -183,8 +254,8 @@
         <template v-else>
           <p>&copy; 2026 THL Studio & THLWeb. All rights reserved.</p>
           <div v-if="isCloudflare" class="tg-qrcode-wrapper">
-            <img loading="lazy" src="./assets/telegram_icon.png" alt="Telegram 频道" class="tg-qrcode-img" />
-            <p class="tg-hint">扫码加入 Telegram 频道交流</p>
+            <img loading="lazy" src="./assets/telegram_icon.png" :alt="pick('Telegram 频道', 'Telegram Channel')" class="tg-qrcode-img" />
+            <p class="tg-hint">{{ pick('扫码加入 Telegram 频道交流', 'Scan to join our Telegram channel') }}</p>
           </div>
         </template>
       </div>
@@ -193,12 +264,40 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, watch, onMounted, onUnmounted } from 'vue';
+import { useI18n } from './i18n';
+
+const { isEn, localePreference, browserLocale, setLocale, pick } = useI18n();
 
 const isScrolled = ref(false);
 const showBackToTop = ref(false);
+const langMenuOpen = ref(false);
+const langMenuRef = ref(null);
 const isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun';
 const isCloudflare = import.meta.env.VITE_APP_PLATFORM === 'cloudflare';
+
+const chooseLocale = (mode) => {
+  setLocale(mode);
+  langMenuOpen.value = false;
+};
+
+const updateDefaultTitle = () => {
+  document.title = isAliyun
+    ? pick('武汉铭研信息技术有限公司', 'Wuhan Mingyan Information Tech')
+    : pick('糖葫芦应用门户', 'THL App Portal');
+};
+
+const handleDocumentClick = (e) => {
+  if (langMenuRef.value && !langMenuRef.value.contains(e.target)) {
+    langMenuOpen.value = false;
+  }
+};
+
+const handleKeyDown = (e) => {
+  if (e.key === 'Escape') {
+    langMenuOpen.value = false;
+  }
+};
 
 const handleScroll = () => {
   const currentY = window.scrollY;
@@ -213,13 +312,21 @@ const scrollToTop = () => {
   });
 };
 
+watch(isEn, () => {
+  updateDefaultTitle();
+});
+
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true });
-  document.title = isAliyun ? '武汉铭研信息技术有限公司' : '糖葫芦应用门户';
+  document.addEventListener('click', handleDocumentClick);
+  document.addEventListener('keydown', handleKeyDown);
+  updateDefaultTitle();
 });
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
+  document.removeEventListener('click', handleDocumentClick);
+  document.removeEventListener('keydown', handleKeyDown);
 });
 </script>
 
@@ -348,6 +455,118 @@ onUnmounted(() => {
 .btn-nav-cta:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(255, 78, 80, 0.45);
+}
+
+/* 语言切换器 */
+.lang-switcher {
+  position: relative;
+}
+
+.lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 230, 200, 0.14);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition-base);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.lang-trigger:hover {
+  background: rgba(249, 115, 22, 0.14);
+  border-color: rgba(249, 115, 22, 0.4);
+}
+
+.lang-chevron {
+  transition: transform 0.2s ease;
+  opacity: 0.75;
+}
+
+.lang-chevron.open {
+  transform: rotate(180deg);
+}
+
+.lang-dropdown {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  min-width: 185px;
+  padding: 0.45rem;
+  border-radius: 14px;
+  background: rgba(22, 18, 16, 0.96);
+  border: 1px solid rgba(255, 230, 200, 0.14);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.lang-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.lang-option:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.lang-option.active {
+  background: rgba(249, 115, 22, 0.16);
+  color: #ffedd5;
+  font-weight: 600;
+}
+
+.opt-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.opt-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.opt-check {
+  color: #f97316;
+  font-weight: 700;
+}
+
+.lang-pop-enter-active,
+.lang-pop-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.lang-pop-enter-from,
+.lang-pop-leave-to {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
 }
 
 .main-content {
