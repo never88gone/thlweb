@@ -10,7 +10,7 @@
 | :--- | :--- | :--- |
 | **`r/appletv`** | Apple TV 核心玩家社区 | 宣布 **糖葫芦 Reel** 开放 tvOS 16+ 免费 TestFlight 公测：零账号开箱即用、Bonjour + QR 扫码加 SMB、零点击切 Tab、VideoToolbox / HDR / Dolby Vision / Atmos 直通 |
 | **`r/selfhosted`** / **`r/homelab`** | 自托管 / NAS 极客社区 | 探讨无需任何后端代理的纯本地直连播放器方案（`libsmb2` + WebDAV + Emby + Jellyfin + NFO），重点分享局域网临时 HTTP 表单扫码填 SMB 凭据的工程实现 |
-| **`r/AndroidTV`** | 安卓电视/盒子用户社区 | 分享开源仅 ~15MB 的 **Ghosten Player**（分离式 Phone/TV APK），覆盖 SMB/WebDAV/Emby/Jellyfin、MPV 老旧格式兼容、IPTV EPG 与 DLNA |
+| **`r/AndroidTV`** | 安卓电视/盒子用户社区 | 分享仅 ~15MB 的 **THL Reel**（分离式 Phone/TV APK），覆盖 SMB/WebDAV/Emby/Jellyfin、MPV 老旧格式兼容、IPTV EPG 与 DLNA |
 | **`r/Jellyfin`** / **`r/emby`** | 私有媒体服务器社区 | 作为轻量原生客户端选项，重点介绍直连同步与本地海报墙、外置 ASS/SRT 字幕、跳过片头片尾与直链诊断工具 |
 
 ---
@@ -27,7 +27,7 @@
 ### Body
 Hey `r/appletv`,
 
-We just opened public **TestFlight** builds for **糖葫芦 Reel (THL Web Player)** — a native SwiftUI personal media center & LAN video player for **tvOS 16.0+** (alongside our open-source Android/iOS companion project [Ghosten-Player](https://github.com/GhostenEditor/Ghosten-Player)).
+We just opened public **TestFlight** builds for **糖葫芦 Reel (THL Web Player)** — a native SwiftUI personal media center & LAN video player for **tvOS 16.0+** (with Android Phone / TV and iOS companion builds).
 
 No developer account, no subscription wall, and **no backend server** required — it runs 100% locally against your own NAS, media servers, or drives.
 
@@ -40,7 +40,7 @@ No developer account, no subscription wall, and **no backend server** required �
    - Top bar tabs (Series, Movies, Explore, Sources, Search, Settings), filter/sort bars, season pickers, and player drawers switch and refresh automatically as soon as your Siri Remote focus lands on them — cutting out unnecessary Select presses, while using `focusSection` so moving up returns cleanly without accidental tab switches.
 3. **Scraping & Extensible JS Scrapers**:
    - Supports TMDB, Douban, local NFO files, and even custom external `.js` scraper scripts via `JavaScriptCore`.
-4. **Hardware Decoding & Passthrough (`THLPlayer`)**:
+4. **Hardware Decoding & Passthrough**:
    - VideoToolbox hardware acceleration, HDR10 / Dolby Vision passthrough, AC-3 / E-AC-3 / Atmos audio passthrough, HTTP stream buffering cache, live Danmaku, external `ASS/SRT/VTT/XML` subtitles, plus a built-in `http://` / `smb://` URL tester in Settings.
 5. **Privacy Lock & Customization**:
    - Built-in Privacy Lock on the top bar for hidden local folders, Obsidian Dark / Moonlight Light themes, bilingual (`en` / `zh-Hans`) UI, and `0.85x / 1.0x / 1.15x` UI scaling.
@@ -59,7 +59,7 @@ Would love for `r/appletv` NAS & Emby/Jellyfin users to test the SMB2 seeking st
 ## 三、技术深潜与开源社区贴（主推 `r/selfhosted` & `r/AndroidTV`）
 
 ### Title
-Ghosten Player (THL Web Player) — A lightweight (~15MB), open-source, local-first player for Android TV/Phone (with MPV, SMB/WebDAV, Emby/Jellyfin & IPTV) + new native tvOS TestFlight
+THL Reel (THL Web Player) — A lightweight (~15MB), local-first player for Android TV/Phone (with MPV, SMB/WebDAV, Emby/Jellyfin & IPTV) + new native tvOS TestFlight
 
 ### 配图建议
 - `./images/03_qr_companion_setup.png`、`./images/06_playback_decoder_settings.png`
@@ -67,7 +67,7 @@ Ghosten Player (THL Web Player) — A lightweight (~15MB), open-source, local-fi
 ### Body
 Hey `r/selfhosted` & `r/AndroidTV`,
 
-Sharing **Ghosten Player / THL Web Player** — an open-source media player designed around one rule: **zero backend server required**. Everything stays on your device.
+Sharing **THL Reel / THL Web Player** — a local-first media player designed around one rule: **zero backend server required**. Everything stays on your device.
 
 **Core Capabilities:**
 - **Sources**: SMB v2/v3 (`libsmb2` on tvOS), WebDAV, Emby, Jellyfin, local/external USB storage (Android), plus Aliyun/Quark drives.
@@ -77,12 +77,11 @@ Sharing **Ghosten Player / THL Web Player** — an open-source media player desi
 - **TV Ergonomics**: Separate optimized APKs for Android Phone vs. Android TV (`arm64-v8a` & `armeabi-v7a`, ~15 MB), phone-assisted input for TV, and QR-code LAN form setup on Apple TV.
 
 **Links:**
-- **GitHub & Releases**: https://github.com/GhostenEditor/Ghosten-Player
-- **Web Demo (Desktop Chrome/Edge)**: https://ghosteneditor.github.io/Ghosten-Player
+- **Website & Details**: https://www.thltv.com/app/thl-webplayer
 - **Apple TV TestFlight**: https://testflight.apple.com/join/4hp3Nz9Z
 - **Community / Support**: `support@thltv.com` | https://t.me/tanghulutvos
 
-Feedback, bug reports, and PRs on GitHub Issues are always welcome!
+Feedback and bug reports are always welcome!
 
 ---
 

@@ -484,7 +484,7 @@ export const PRIVACY_DATA_EN = {
     contactEmail: 'support@thltv.com',
     badges: ['Local-First · No Backend Server', 'Zero Ad Trackers', 'Credentials & History Stay On-Device'],
     intro:
-      'THL Reel (THL Web Player / Ghosten Player) is a cross-platform private cinema player. It requires no company account, hosts or distributes zero media content, and includes no third-party ad tracking SDKs.',
+      'THL Reel (THL Web Player) is a cross-platform private cinema player. It requires no company account, hosts or distributes zero media content, and includes no third-party ad tracking SDKs.',
     sections: [
       {
         title: 'Local Credentials & Direct Connections',
@@ -504,37 +504,7 @@ export const PRIVACY_DATA_EN = {
       {
         title: 'Contact Us',
         paragraphs: [
-          'Questions about this policy can be emailed to support@thltv.com or submitted at github.com/GhostenEditor/Ghosten-Player.'
-        ]
-      }
-    ]
-  },
-  'thl-player': {
-    name: 'THLPlayer Media Engine',
-    updatedAt: 'December 30, 2026',
-    contactEmail: 'support@thltv.com',
-    badges: ['Embedded Client-Side SDK', 'No Built-In Telemetry', 'Zero Ads or Tracking'],
-    intro:
-      'THLPlayer is a client-side media playback SDK for iOS, tvOS, macOS, Android, and Flutter developers. It contains no account system, ad SDK, or telemetry reporting channel; demuxing, decoding, subtitle rendering, and buffering run locally inside the host application.',
-    sections: [
-      {
-        title: 'Data Processing Boundary',
-        paragraphs: [
-          'THLPlayer processes only the media URLs, local file paths, external subtitles, and secondary audio URLs supplied by the host app. It never transmits URLs, device identifiers, or viewing history to THL Studio or Wuhan Mingyan Information Technology Co., Ltd.',
-          'When playing network streams, requests connect directly from the host device to the target stream origin. Any analytics or login features added by a host app remain governed by that host app’s own privacy policy.'
-        ]
-      },
-      {
-        title: 'Hardware & Temporary Resources',
-        list: [
-          { label: 'Hardware Acceleration', detail: 'Invokes VideoToolbox, Metal, AudioQueue/AudioUnit, MediaCodec, or Direct3D 11 locally for decoding and rendering.' },
-          { label: 'Embedded Fonts & Thumbnails', detail: 'MKV embedded fonts and seek thumbnails are extracted only inside local memory or the host sandbox when requested.' }
-        ]
-      },
-      {
-        title: 'Contact Us',
-        paragraphs: [
-          'For SDK compliance, open-source notices, or commercial support inquiries, contact support@thltv.com.'
+          'Questions about this policy can be emailed to support@thltv.com.'
         ]
       }
     ]

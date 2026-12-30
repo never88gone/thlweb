@@ -9,8 +9,8 @@
         </h1>
         <p class="hero-subtitle">
           {{ pick(
-            '糖葫芦 Reel（开源项目 THL Web Player / Ghosten Player，v1.0.1）无需自建后端。直连 SMB、WebDAV、Emby、Jellyfin、阿里云盘、夸克网盘与本地目录，自动刮削生成海报墙，整合 IPTV 节目单、实时弹幕与全平台画中画。Apple 端搭载自研 THLPlayer 硬件加速内核。',
-            'THL Reel (THL Web Player / Ghosten Player, v1.0.1) runs directly on your device with no backend server required. Mount SMB, WebDAV, Emby, Jellyfin, cloud drives, and local folders with automatic poster walls, IPTV/EPG, live danmaku, and native PiP—powered on Apple platforms by THLPlayer.'
+            '糖葫芦 Reel（THL Web Player，v1.0.1）无需自建后端。直连 SMB、WebDAV、Emby、Jellyfin、阿里云盘、夸克网盘与本地目录，自动刮削生成海报墙，整合 IPTV 节目单、实时弹幕、VideoToolbox 硬件加速与全平台画中画。',
+            'THL Reel (THL Web Player, v1.0.1) runs directly on your device with no backend server required. Mount SMB, WebDAV, Emby, Jellyfin, cloud drives, and local folders with automatic poster walls, IPTV/EPG, live danmaku, hardware decoding, and native PiP.'
           ) }}
         </p>
 
@@ -18,25 +18,18 @@
           <a href="https://testflight.apple.com/join/4hp3Nz9Z" target="_blank" rel="noopener noreferrer" class="tf-badge">
             <span class="icon"></span> {{ pick('Apple TV TestFlight（糖葫芦Real）', 'Apple TV TestFlight (Real)') }}
           </a>
-          <a href="https://github.com/GhostenEditor/Ghosten-Player/releases/latest" target="_blank" rel="noopener noreferrer" class="store-badge bg-black">
-            <span class="store-icon">⌥</span>
-            <div class="store-text">
-              <span class="store-price">Android Phone / Pad / TV (≈15 MB)</span>
-              <span class="store-title">{{ pick('GitHub Releases 下载 APK', 'GitHub Releases APK') }}</span>
-            </div>
-          </a>
-          <a href="https://ghosteneditor.github.io/Ghosten-Player" target="_blank" rel="noopener noreferrer" class="store-badge bg-violet">
-            <span class="store-icon">▶</span>
-            <div class="store-text">
-              <span class="store-price">Chrome / Edge Desktop</span>
-              <span class="store-title">{{ pick('在线 Web Demo 预览', 'Web Demo Preview') }}</span>
-            </div>
-          </a>
           <a href="https://t.me/tanghulutvos" target="_blank" rel="noopener noreferrer" class="store-badge bg-telegram">
             <span class="store-icon">✈</span>
             <div class="store-text">
               <span class="store-price">@tanghulutvos</span>
               <span class="store-title">{{ pick('Telegram 交流群', 'Telegram Channel') }}</span>
+            </div>
+          </a>
+          <a href="mailto:support@thltv.com" class="store-badge bg-black">
+            <span class="store-icon">✉</span>
+            <div class="store-text">
+              <span class="store-price">support@thltv.com</span>
+              <span class="store-title">{{ pick('邮件支持与反馈', 'Email Support') }}</span>
             </div>
           </a>
         </div>
@@ -46,8 +39,6 @@
           <a href="https://testflight.apple.com/join/8MM9Qjh5" target="_blank" rel="noopener noreferrer">糖葫芦Mi</a>
           <span class="sep">·</span>
           <a href="https://testflight.apple.com/join/8Q5QZA5s" target="_blank" rel="noopener noreferrer">糖葫芦See</a>
-          <span class="sep">·</span>
-          <a href="https://github.com/GhostenEditor/Ghosten-Player/wiki" target="_blank" rel="noopener noreferrer">{{ pick('使用文档 Wiki', 'Documentation Wiki') }}</a>
         </div>
       </div>
 
@@ -83,20 +74,17 @@
         </div>
       </div>
 
-      <!-- Feature 2: THLPlayer Kernel & Hardware Decode -->
+      <!-- Feature 2: Hardware Decode & Passthrough -->
       <div class="masonry-item large-card glass-panel kernel-card">
         <div class="card-text">
-          <div class="tag accent-cyan">THLPlayer Core · VideoToolbox · HDR</div>
-          <h3>{{ pick('搭载自研 THLPlayer 播放内核，支持 HDR 与音频原码直通', 'Powered by THLPlayer Core with HDR & Audio Passthrough') }}</h3>
+          <div class="tag accent-cyan">VideoToolbox · HDR · Audio Passthrough</div>
+          <h3>{{ pick('硬件加速解码，支持 HDR 与音频原码直通', 'Hardware Decoding with HDR & Audio Passthrough') }}</h3>
           <p>
             {{ pick(
-              'Apple TV、iOS、iPadOS 与 macOS 端集成自研 THLPlayer 音视频内核：支持 VideoToolbox 硬件加速、HDR10 / Dolby Vision 原画直通、AC-3 / E-AC-3 / Atmos 音频原码直通、HTTP 边下边播缓存、自动连播下一集及直链 / SMB URL 试播诊断。Android 端同时集成 MPV 引擎以兼容老旧封装格式。',
-              'Apple builds run our in-house THLPlayer media engine with VideoToolbox hardware decoding, HDR10 / Dolby Vision passthrough, AC-3 / E-AC-3 / Atmos bitstream output, HTTP progressive caching, auto-next episode, and direct URL/SMB diagnostics. Android builds pair with MPV for legacy format compatibility.'
+              'Apple TV、iOS、iPadOS 与 macOS 端支持 VideoToolbox 硬件加速、HDR10 / Dolby Vision 原画直通、AC-3 / E-AC-3 / Atmos 音频原码直通、HTTP 边下边播缓存、自动连播下一集及直链 / SMB URL 试播诊断。Android 端同时集成 MPV 以兼容老旧封装格式。',
+              'Apple builds support VideoToolbox hardware decoding, HDR10 / Dolby Vision passthrough, AC-3 / E-AC-3 / Atmos bitstream output, HTTP progressive caching, auto-next episode, and direct URL/SMB diagnostics. Android builds pair with MPV for legacy format compatibility.'
             ) }}
           </p>
-          <router-link to="/app/thl-player" class="inline-kernel-link">
-            {{ pick('深入了解 THLPlayer 音视频播放内核 SDK →', 'Explore THLPlayer Media Engine SDK →') }}
-          </router-link>
         </div>
         <div class="media-single">
           <img loading="lazy" src="../assets/webplayer/playback_decoder_settings.jpg" :alt="pick('播放解码与直通设置界面', 'Playback & Decoder Settings')" class="drop-shadow rounded hover-lift" />
@@ -195,7 +183,7 @@
             <tr>
               <td><strong>Apple TV (tvOS 16+)</strong></td>
               <td>{{ pick('TestFlight 公测（Real / Mi / See）', 'TestFlight Public Beta (Real / Mi / See)') }}</td>
-              <td>{{ pick('SwiftUI 原生，搭载 THLPlayer 内核与手机扫码 SMB 配网', 'Native SwiftUI with THLPlayer core & QR SMB setup') }}</td>
+              <td>{{ pick('SwiftUI 原生，支持 HDR 直通与手机扫码 SMB 配网', 'Native SwiftUI with HDR passthrough & QR SMB setup') }}</td>
             </tr>
             <tr>
               <td><strong>iOS / iPadOS</strong></td>
@@ -215,28 +203,11 @@
             <tr>
               <td><strong>macOS / Windows</strong></td>
               <td>{{ pick('桌面端开发中', 'Desktop In Development') }}</td>
-              <td>{{ pick('已接入 thlplayer_flutter 与画中画基础链路', 'Integrated with thlplayer_flutter & PiP foundations') }}</td>
+              <td>{{ pick('已完成画中画与跨端播放界面基础适配', 'PiP and cross-platform playback foundations ready') }}</td>
             </tr>
           </tbody>
         </table>
       </div>
-    </section>
-
-    <!-- Architecture Link Banner -->
-    <section class="engine-bridge glass-panel">
-      <div class="bridge-icon">⚙️</div>
-      <div class="bridge-body">
-        <h3>{{ pick('由自研 THLPlayer 跨平台音视频内核驱动', 'Powered by the THLPlayer Cross-Platform Media Engine') }}</h3>
-        <p>
-          {{ pick(
-            '糖葫芦 Reel 与底层内核 THLPlayer 协同演进。若您是 iOS、tvOS、macOS、Android 或 Flutter 开发者，希望在自己的应用中集成 FFmpeg 9.0.2 + Metal / MediaCodec 硬件加速播放能力，欢迎查看 THLPlayer SDK 专页。',
-            'THL Reel evolves alongside our THLPlayer engine. If you build iOS, tvOS, macOS, Android, or Flutter apps and need FFmpeg 9.0.2 + Metal / MediaCodec playback, visit the THLPlayer SDK page.'
-          ) }}
-        </p>
-      </div>
-      <router-link to="/app/thl-player" class="btn-bridge">
-        {{ pick('查看 THLPlayer 内核 →', 'View THLPlayer SDK →') }}
-      </router-link>
     </section>
 
     <!-- Privacy & Disclaimer -->

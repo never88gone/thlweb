@@ -97,18 +97,6 @@ const routes = [
     path: '/thl-webplayer/privacy',
     redirect: '/privacy/thl-webplayer'
   },
-  {
-    path: '/thlplayer',
-    redirect: '/app/thl-player'
-  },
-  {
-    path: '/thlplayer/privacy',
-    redirect: '/privacy/thl-player'
-  },
-  {
-    path: '/thl-player/privacy',
-    redirect: '/privacy/thl-player'
-  },
   ...(import.meta.env.VITE_APP_PLATFORM === 'aliyun' ? [] : [
     {
       path: '/thlhaw',

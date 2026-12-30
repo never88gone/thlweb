@@ -59,7 +59,6 @@
 | 22 | `22-THLHosts` | THLHosts | macOS / iOS | 代理节点测速、策略组编排、HTTPS 抓包与规则调试工具 |
 | 23 | `23-THLWebPlayer` | 糖葫芦 Reel (THL Web Player) | Apple TV / iOS / Android Phone & TV | 无需自建后端的私人影视库播放器（扫码填 SMB、刮削海报墙、IPTV/EPG、弹幕、全平台 PiP） |
 | 24 | `24-糖葫芦市场-UploadMarket` | 糖葫芦市场 (UploadMarket) | macOS / Windows | 六大应用商店（Apple/Google/华为/小米/VIVO/OPPO）发布与元数据管理桌面端 |
-| 25 | `25-THLPlayer音视频内核` | THLPlayer 音视频播放内核 SDK | iOS / tvOS / macOS / Android / Flutter | 基于 FFmpeg 9.0.2 + Metal/VideoToolbox/MediaCodec 的跨平台播放内核与推广方案 |
 
 ---
 

@@ -214,29 +214,12 @@ export const baseProducts = [
     bg: 'bg-gradient-reel',
     platforms: ['Apple TV', 'iPhone / iPad', 'Android Phone / TV'],
     categories: ['tvos', 'connect'],
-    tags: ['扫码配网 SMB', 'THLPlayer 硬解内核', 'TMDB / JS 刮削', '全平台 PiP 画中画'],
-    tagsEn: ['QR SMB Setup', 'THLPlayer Engine', 'TMDB / JS Scrapers', 'Native PiP'],
+    tags: ['扫码配网 SMB', 'HDR 硬解与直通', 'TMDB / JS 刮削', '全平台 PiP 画中画'],
+    tagsEn: ['QR SMB Setup', 'HDR & Passthrough', 'TMDB / JS Scrapers', 'Native PiP'],
     badge: '新上架',
     badgeEn: 'New',
-    accessLabel: 'TestFlight / APK',
-    accessLabelEn: 'TestFlight / APK'
-  },
-  {
-    id: 'thl-player',
-    name: 'THLPlayer',
-    nameEn: 'THLPlayer Media Engine',
-    desc: '基于 FFmpeg 9.0.2 的跨平台工业级音视频播放内核 SDK。原生支持 Metal + VideoToolbox HDR/杜比视界零拷贝渲染、MediaCodec、独立副音轨同步、libass 字幕与 Flutter 插件。',
-    descEn: 'Cross-platform media playback engine SDK built on FFmpeg 9.0.2. Features zero-copy Metal + VideoToolbox HDR/Dolby Vision rendering, MediaCodec, dual-URL secondary audio sync, libass subtitles, and a Flutter plugin.',
-    img: new URL('../assets/webplayer/logo.png', import.meta.url).href,
-    bg: 'bg-gradient-core',
-    platforms: ['iOS / tvOS', 'macOS', 'Android', 'Flutter'],
-    categories: ['tvos', 'macos', 'connect'],
-    tags: ['FFmpeg 9.0.2', 'Metal / VideoToolbox', 'HDR10 / 杜比视界', 'Flutter 纹理插件'],
-    tagsEn: ['FFmpeg 9.0.2', 'Metal / VideoToolbox', 'HDR10 / Dolby Vision', 'Flutter Plugin'],
-    badge: '内核 SDK',
-    badgeEn: 'Engine SDK',
-    accessLabel: '集成文档与咨询',
-    accessLabelEn: 'SDK Docs & Inquiry'
+    accessLabel: 'TestFlight 体验',
+    accessLabelEn: 'TestFlight Beta'
   },
   {
     id: 'thl-remote',

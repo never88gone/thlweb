@@ -3,7 +3,7 @@
 > **运营中文导读**：
 > - **X (Twitter) 板块**：包含 1 组 7 条 **Launch Thread**（聚焦 tvOS TestFlight 公测三包链接、Android/iOS 全端支持、零后端纯本地架构、`libsmb2` + Bonjour + 手机扫码填 SMB、TMDB/豆瓣/JS 刮削海报墙、VideoToolbox/HDR/Atmos 直通 + 弹幕/IPTV、零确认焦点导航）+ 4 条单功能 **Feature Spotlight**。
 > - **Facebook 板块**：包含 1 篇 **Carousel 多图全景长贴** + 2 篇场景化广告（Apple TV NAS 扫码配网痛点、Android TV 15MB 开源全能播放器与 TestFlight 邀请）。
-> - ✅ **链接核实**：全部采用真实有效的 Apple TV TestFlight 公测链接（`4hp3Nz9Z`、`8MM9Qjh5`、`8Q5QZA5s`）、GitHub 开源仓库 `https://github.com/GhostenEditor/Ghosten-Player` 与官网 `https://www.thltv.com/`。
+> - ✅ **链接核实**：全部采用真实有效的 Apple TV TestFlight 公测链接（`4hp3Nz9Z`、`8MM9Qjh5`、`8Q5QZA5s`）与官网 `https://www.thltv.com/app/thl-webplayer`。
 
 ---
 
@@ -14,7 +14,7 @@
 
 Your personal cinema shouldn't require running a backend server or typing 20-character NAS passwords with a TV remote. 🎬📺
 
-Meet **THL Web Player / 糖葫芦 Reel** (`Ghosten Player`):
+Meet **THL Reel / 糖葫芦 Reel** (`THL Web Player`):
 - Local-first media center & poster wall
 - Native **Apple TV** (`tvOS 16+` TestFlight open now!)
 - **Android Phone / Android TV** (~15 MB APK) + **iOS**
@@ -58,7 +58,7 @@ Hit **"Scan with Phone to Add SMB"** on Apple TV — it spins up a tiny temporar
 ### Tweet 5/7（硬核解码直通、弹幕、字幕与诊断）
 > **配图**：`./images/06_playback_decoder_settings.png`
 
-4/ Built for home theater enthusiasts (`THLPlayer` / `MPV`):
+4/ Built for home theater enthusiasts:
 - **VideoToolbox** hardware acceleration
 - **HDR10 & Dolby Vision** passthrough
 - **AC-3 / E-AC-3 / Atmos** audio bitstream passthrough
@@ -88,9 +88,8 @@ Hit **"Scan with Phone to Add SMB"** on Apple TV — it spins up a tiny temporar
 - 糖葫芦Mi: https://testflight.apple.com/join/8MM9Qjh5
 - 糖葫芦See: https://testflight.apple.com/join/8Q5QZA5s
 
-🤖 **Android / Open Source / Web Demo**:
-https://github.com/GhostenEditor/Ghosten-Player
-🌐 https://www.thltv.com/ | 💬 https://t.me/tanghulutvos
+🌐 **Website & Updates**:
+https://www.thltv.com/app/thl-webplayer | 💬 https://t.me/tanghulutvos
 
 ---
 
@@ -136,8 +135,8 @@ Try our public TestFlight build: https://testflight.apple.com/join/8Q5QZA5s #Hom
 
 Looking for a lightweight (~15 MB), local-first media player for **Android Phone & Android TV**?
 
-**Ghosten Player (THL Web Player)** supports SMB, WebDAV, Emby, Jellyfin, cloud drives, TMDB/NFO scraping, MPV legacy codec fallback, DLNA casting & IPTV with EPG — 100% open source on GitHub:
-https://github.com/GhostenEditor/Ghosten-Player #AndroidTV #OpenSource
+**THL Reel (THL Web Player)** supports SMB, WebDAV, Emby, Jellyfin, cloud drives, TMDB/NFO scraping, MPV legacy codec fallback, DLNA casting & IPTV with EPG:
+https://www.thltv.com/app/thl-webplayer #AndroidTV #LocalFirst
 
 ---
 
@@ -154,7 +153,7 @@ https://github.com/GhostenEditor/Ghosten-Player #AndroidTV #OpenSource
 - **Primary Text**:
   Turn your NAS, Emby/Jellyfin server, WebDAV storage, or cloud drives into a sleek living room movie wall — without installing any heavy backend service!
 
-  **THL Web Player / 糖葫芦 Reel (Ghosten Player)** supports **Apple TV (tvOS 16+)**, **iOS**, **Android Phone**, and **Android TV**:
+  **THL Reel / 糖葫芦 Reel** supports **Apple TV (tvOS 16+)**, **iOS**, **Android Phone**, and **Android TV**:
   ✅ **LAN & Media Servers**: Native `libsmb2` (SMB v2/v3), WebDAV, Emby, Jellyfin, plus Aliyun & Quark Cloud Drives.
   ✅ **Effortless QR Setup**: Discover nearby servers via Bonjour and scan a QR code on your phone to push complex SMB passwords straight to your TV.
   ✅ **Smart Scraping & IPTV**: Auto-scrape posters via TMDB, Douban, NFO, or custom `.js` scrapers — plus full IPTV channel grouping & EPG support.
@@ -163,8 +162,8 @@ https://github.com/GhostenEditor/Ghosten-Player #AndroidTV #OpenSource
 
   Try Apple TV TestFlight now (free public beta):
   👉 https://testflight.apple.com/join/4hp3Nz9Z
-  Or grab the open-source Android APK on GitHub:
-  👉 https://github.com/GhostenEditor/Ghosten-Player
+  More details & updates:
+  👉 https://www.thltv.com/app/thl-webplayer
 - **CTA**: `Get Started` -> `https://testflight.apple.com/join/4hp3Nz9Z`
 
 ---
@@ -182,11 +181,11 @@ https://github.com/GhostenEditor/Ghosten-Player #AndroidTV #OpenSource
 
 ---
 
-### Campaign 3｜场景化广告：GitHub 开源 & Android TV / Web Demo
-- **Headline**: 15 MB Local-First Video Player for Android TV, Phone & Web Demo
+### Campaign 3｜场景化广告：Android TV & 跨端本地播放器
+- **Headline**: 15 MB Local-First Video Player for Android TV & Phone
 - **配图**：`./images/06_playback_decoder_settings.png`
 - **Primary Text**:
-  **Ghosten Player (THL Web Player)** packs SMB, WebDAV, Emby, Jellyfin, TMDB/NFO scraping, MPV codec compatibility, custom subtitle styling, DLNA casting, and IPTV EPG into a lightweight ~15 MB Android app — with zero backend server required.
+  **THL Reel (THL Web Player)** packs SMB, WebDAV, Emby, Jellyfin, TMDB/NFO scraping, MPV codec compatibility, custom subtitle styling, DLNA casting, and IPTV EPG into a lightweight ~15 MB Android app — with zero backend server required.
 
-  Check out the source code, Releases, or try the interactive Web Demo in Chrome/Edge!
-- **CTA**: `Learn More` -> `https://github.com/GhostenEditor/Ghosten-Player`
+  Explore full specs and TestFlight betas on our website!
+- **CTA**: `Learn More` -> `https://www.thltv.com/app/thl-webplayer`

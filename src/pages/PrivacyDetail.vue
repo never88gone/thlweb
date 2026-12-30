@@ -529,7 +529,7 @@ const PRIVACY_DATA = {
     updatedAt: '2026年12月30日',
     contactEmail: 'support@thltv.com',
     badges: ['纯本地运行·无需自建后端', '无广告追踪 SDK', '凭据与播放历史仅存本机'],
-    intro: '糖葫芦 Reel（THL Web Player / Ghosten Player）是一款面向私人媒体库与局域网影音播放的跨平台播放器。本应用不要求注册或登录公司账号，不托管或分发任何音视频内容资源，也不集成第三方广告追踪 SDK。',
+    intro: '糖葫芦 Reel（THL Web Player）是一款面向私人媒体库与局域网影音播放的跨平台播放器。本应用不要求注册或登录公司账号，不托管或分发任何音视频内容资源，也不集成第三方广告追踪 SDK。',
     sections: [
       {
         title: '本地凭据与数据源直连',
@@ -552,36 +552,7 @@ const PRIVACY_DATA = {
       {
         title: '联系我们',
         paragraphs: [
-          '如对本隐私政策或数据安全有任何疑问，请联系 support@thltv.com，或在 GitHub 仓库 github.com/GhostenEditor/Ghosten-Player 提交 Issue。'
-        ]
-      }
-    ]
-  },
-  'thl-player': {
-    name: 'THLPlayer 音视频播放内核',
-    updatedAt: '2026年12月30日',
-    contactEmail: 'support@thltv.com',
-    badges: ['嵌入式端侧播放内核 SDK', '无内置遥测上报', '零广告与用户追踪'],
-    intro: 'THLPlayer 是面向 iOS、tvOS、macOS、Android 与 Flutter 开发者的本地音视频解码与渲染 SDK。内核自身不包含账号体系、广告模块或行为数据上报通道，所有解封装、音视频解码、字幕渲染与缓存处理均在宿主应用所在设备本地完成。',
-    sections: [
-      {
-        title: '数据处理边界',
-        paragraphs: [
-          'THLPlayer 仅接收并处理宿主应用传入的媒体 URL、本地文件路径、外挂字幕与副音轨地址，不主动向糖葫芦工作室或武汉铭研信息技术有限公司的服务器发送任何媒体地址、设备标识符或观看记录。',
-          '当宿主应用播放网络流媒体（HTTP/HTTPS/HLS/DASH/RTSP/RTMP/UDP）时，网络请求直接由宿主设备发往对应媒体源地址；如宿主应用额外集成了统计或登录能力，其隐私义务以宿主应用自身的隐私政策为准。'
-        ]
-      },
-      {
-        title: '系统硬件与本地临时资源',
-        list: [
-          { label: '硬件编解码与渲染', detail: '在本地调用 VideoToolbox、Metal、AudioQueue / AudioUnit、MediaCodec 或 Direct3D 11 执行音视频解码与画面呈现。' },
-          { label: '内嵌字体与缩略图缓存', detail: '仅在宿主应用主动调用时于本地内存或沙盒临时目录提取 MKV 内嵌字体及生成缩略图，不外传任何文件。' }
-        ]
-      },
-      {
-        title: '联系我们',
-        paragraphs: [
-          '如对 THLPlayer SDK 的合规、开源依赖或商业支持有疑问，请联系 support@thltv.com。'
+          '如对本隐私政策或数据安全有任何疑问，请联系 support@thltv.com。'
         ]
       }
     ]

@@ -36,7 +36,7 @@ const PRODUCT_DOWNLOAD_URLS = {
   'thl-webplayer': 'https://testflight.apple.com/join/4hp3Nz9Z'
 }
 
-const PRIORITY_HIGH = new Set(['thl-haw', 'thl-dance', 'thl-ntfs', 'thl-shot', 'thl-webplayer', 'thl-player'])
+const PRIORITY_HIGH = new Set(['thl-haw', 'thl-dance', 'thl-ntfs', 'thl-shot', 'thl-webplayer'])
 
 async function loadProducts() {
   const source = await readFile(path.join(root, 'src/data/products.js'), 'utf8')
@@ -231,7 +231,7 @@ async function main() {
             alternateName: product.nameEn,
             description: product.desc,
             operatingSystem: platformsText,
-            applicationCategory: product.id === 'thl-player' ? 'DeveloperApplication' : 'MultimediaApplication',
+            applicationCategory: 'MultimediaApplication',
             url: `${SITE.origin}${appPath}`,
             downloadUrl,
             publisher: {
