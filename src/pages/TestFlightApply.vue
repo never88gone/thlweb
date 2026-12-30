@@ -5,7 +5,18 @@
       <div class="tf-hero-content">
         <div class="tf-badge">{{ pick('✈️ TestFlight 内测', '✈️ TestFlight Beta') }}</div>
         <h1 class="tf-title display-text">{{ pick('申请内测资格', 'Apply for Beta Access') }}</h1>
-        <p class="tf-subtitle">{{ pick('提交您的购买凭证，我们将在 24 小时内审核并向您发送 TestFlight 邀请链接', 'Submit your purchase details and we will review your request and send a TestFlight invite within 24 hours.') }}</p>
+        <p class="tf-subtitle">{{ pick('已购用户提交订单凭证后 24 小时内审核发送邀请；以下开放公测的应用无需填表，可直接加入：', 'Verified buyers receive TestFlight invites within 24 hours. Open public betas below require no form:') }}</p>
+        <div class="open-beta-shortcuts">
+          <a href="https://testflight.apple.com/join/EvqUqfgC" target="_blank" rel="noopener noreferrer" class="open-beta-chip">
+            {{ pick('糖葫芦Dance 公测 →', 'THLDance Open Beta →') }}
+          </a>
+          <a href="https://testflight.apple.com/join/M4m7u1uJ" target="_blank" rel="noopener noreferrer" class="open-beta-chip">
+            {{ pick('THLNTFS 公测 →', 'THLNTFS Open Beta →') }}
+          </a>
+          <a href="https://testflight.apple.com/join/WpRhUUyp" target="_blank" rel="noopener noreferrer" class="open-beta-chip">
+            {{ pick('糖葫芦浏览器 公测 →', 'THLBrowser Open Beta →') }}
+          </a>
+        </div>
       </div>
     </section>
 
@@ -267,7 +278,8 @@ const form = reactive({
 
 const PUBLIC_TF_URLS = {
   'thl-browser': 'https://testflight.apple.com/join/WpRhUUyp',
-  'thl-dance': 'https://testflight.apple.com/join/EvqUqfgC'
+  'thl-dance': 'https://testflight.apple.com/join/EvqUqfgC',
+  'thl-ntfs': 'https://testflight.apple.com/join/M4m7u1uJ'
 };
 
 const selectedApp = computed(() => APP_LIST.find(a => a.id === form.app_id));
@@ -424,6 +436,35 @@ function resetForm() {
   color: var(--text-secondary);
   font-size: 1.1rem;
   line-height: 1.8;
+  max-width: 640px;
+  margin: 0 auto 1.6rem;
+}
+
+.open-beta-shortcuts {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.open-beta-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.05rem;
+  border-radius: 100px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #86efac;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.open-beta-chip:hover {
+  background: rgba(34, 197, 94, 0.22);
+  color: white;
+  transform: translateY(-2px);
 }
 
 /* 布局容器 */

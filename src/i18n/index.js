@@ -50,15 +50,25 @@ const isEn = computed(() => locale.value === 'en')
 
 function syncDocumentMeta(lang) {
   if (typeof document === 'undefined') return
+  const isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun'
   document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN'
   const metaDesc = document.querySelector('meta[name="description"]')
   if (metaDesc) {
-    metaDesc.setAttribute(
-      'content',
-      lang === 'en'
-        ? 'THL App Portal — Crafting native Apple TV living-room experiences, macOS productivity tools, and seamless cross-device software.'
-        : '糖葫芦应用门户 - 致力于为客厅等大屏幕终端打造前所未有的视听与交互体验。'
-    )
+    if (isAliyun) {
+      metaDesc.setAttribute(
+        'content',
+        lang === 'en'
+          ? 'Wuhan Mingyan Information Technology Co., Ltd. — Native software engineering across Apple TV living-room motion apps, macOS system tools (FSKit/Rust), edge AI, and cross-platform connectivity.'
+          : '武汉铭研信息技术有限公司官方网站 — 专注于 Apple TV 与 Android TV 大屏交互、macOS 系统级生产力与存储工具、Apple Watch 端侧 AI 及 HarmonyOS NEXT 跨端互联软件研发。'
+      )
+    } else {
+      metaDesc.setAttribute(
+        'content',
+        lang === 'en'
+          ? 'THL Studio (Tanghulu) — Crafting native Apple TV & Android TV living-room experiences, macOS productivity & system tools, on-device watchOS AI, and seamless cross-device software.'
+          : '糖葫芦工作室（THL Studio）官方网站 — 专注于 Apple TV 客厅体感与大屏视听、macOS 极速生产力与系统内核工具、Apple Watch 端侧 AI 及全场景跨端互联应用矩阵。'
+      )
+    }
   }
 }
 

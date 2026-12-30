@@ -5,29 +5,7 @@
       <div class="nav-content">
         <router-link to="/" class="nav-brand display-text">
           <div class="brand-symbol" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-              <!-- 晶莹糖葫芦晶球与签竹抽象微标 -->
-              <circle cx="16" cy="11" r="7.5" fill="url(#brand-grad-1)" />
-              <circle cx="16" cy="11" r="7.5" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-              <ellipse cx="14" cy="9" rx="2.5" ry="1.5" fill="rgba(255,255,255,0.75)" />
-              
-              <circle cx="16" cy="22" r="6" fill="url(#brand-grad-2)" />
-              <circle cx="16" cy="22" r="6" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
-              <ellipse cx="14.5" cy="20.5" rx="2" ry="1.2" fill="rgba(255,255,255,0.7)" />
-              
-              <line x1="16" y1="2" x2="16" y2="30" stroke="#f97316" stroke-width="2" stroke-linecap="round" opacity="0.65" />
-              
-              <defs>
-                <linearGradient id="brand-grad-1" x1="10" y1="5" x2="22" y2="17" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#ff4e50" />
-                  <stop offset="1" stop-color="#f97316" />
-                </linearGradient>
-                <linearGradient id="brand-grad-2" x1="11" y1="17" x2="21" y2="27" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#f97316" />
-                  <stop offset="1" stop-color="#f9d423" />
-                </linearGradient>
-              </defs>
-            </svg>
+            <img :src="brandLogo" :alt="isAliyun ? '武汉铭研信息技术' : 'THL Studio'" class="brand-logo-img" />
           </div>
           <span class="gradient-text brand-title">
             {{ isAliyun ? pick('武汉铭研信息技术', 'Wuhan Mingyan IT') : pick('糖葫芦', 'THL Studio') }}
@@ -146,23 +124,28 @@
       <div class="footer-content">
         <div class="footer-brand">
           <div class="footer-brand-header">
-            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <circle cx="16" cy="11" r="7.5" fill="#ff4e50" opacity="0.9" />
-              <circle cx="16" cy="22" r="6" fill="#f97316" opacity="0.9" />
-              <line x1="16" y1="2" x2="16" y2="30" stroke="#f9d423" stroke-width="2" stroke-linecap="round" />
-            </svg>
+            <img :src="brandLogo" :alt="isAliyun ? '武汉铭研信息技术有限公司' : 'THL Studio'" class="footer-logo-img" />
             <h2 class="display-text gradient-text">
               {{ isAliyun ? pick('武汉铭研信息技术有限公司', 'Wuhan Mingyan Information Tech') : pick('糖葫芦工作室', 'THL Studio') }}
             </h2>
           </div>
           <p class="brand-slogan">
-            {{ pick('精雕细琢，赋能全场景原生体验与客厅大屏生态。', 'Crafted with precision to power native experiences across living-room TVs, desktops, and wearables.') }}
+            {{ isAliyun
+              ? pick(
+                  '深耕智能大屏交互、macOS 系统级工程（FSKit / Rust）与端侧 AI 传感技术，打造跨 Apple、Android TV 与鸿蒙生态的高品质原生软件产品。',
+                  'Engineering native software across living-room TVs, macOS system tools (FSKit / Rust), on-device AI wearables, and cross-platform connectivity.'
+                )
+              : pick(
+                  '精雕细琢的全场景原生应用矩阵，覆盖客厅大屏体感与影音、macOS 生产力与系统内核、Apple Watch 端侧 AI 及跨端互联。',
+                  'Crafted with precision across living-room motion & streaming, macOS system & productivity tools, watchOS edge AI, and cross-device software.'
+                )
+            }}
           </p>
           <div class="footer-extra-tags">
-            <span class="footer-tag">{{ pick(' Apple TV 沉浸', ' Apple TV Immersion') }}</span>
-            <span class="footer-tag">{{ pick(' macOS 原生', ' macOS Native') }}</span>
-            <span class="footer-tag">{{ pick('⌚️ watchOS 体感', '⌚️ watchOS Motion') }}</span>
-            <span class="footer-tag">{{ pick('⚡️ 零广告·纯净体验', '⚡️ Ad-Free & Pure') }}</span>
+            <span class="footer-tag">{{ pick(' Apple TV & Android TV', ' Apple TV & Android TV') }}</span>
+            <span class="footer-tag">{{ pick(' macOS FSKit / Rust', ' macOS FSKit / Rust') }}</span>
+            <span class="footer-tag">{{ pick('⌚️ watchOS 端侧 AI', '⌚️ watchOS Edge AI') }}</span>
+            <span class="footer-tag">{{ pick('⚡️ 纯净零广告体验', '⚡️ Ad-Free & Privacy-First') }}</span>
           </div>
         </div>
 
@@ -264,8 +247,10 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useI18n } from './i18n';
+import mingyanLogo from './assets/brand/mingyan-logo.svg';
+import thlLogo from './assets/brand/thl-logo.svg';
 
 const { isEn, localePreference, browserLocale, setLocale, pick } = useI18n();
 
@@ -275,6 +260,7 @@ const langMenuOpen = ref(false);
 const langMenuRef = ref(null);
 const isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun';
 const isCloudflare = import.meta.env.VITE_APP_PLATFORM === 'cloudflare';
+const brandLogo = computed(() => (isAliyun ? mingyanLogo : thlLogo));
 
 const chooseLocale = (mode) => {
   setLocale(mode);
@@ -380,8 +366,23 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.4));
+  filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.35));
   transition: transform 0.3s ease;
+}
+
+.brand-logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: block;
+}
+
+.footer-logo-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: block;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
 }
 
 .nav-brand:hover .brand-symbol {

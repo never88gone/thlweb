@@ -320,12 +320,21 @@ const appPlatformTag = computed(() => {
   return PLATFORM_MAP[id] || ''
 })
 
+const isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun'
+
 const loadApp = (appid) => {
   const meta = APP_META[appid]
   if (meta) {
     currentApp.value = { app_name: meta.name, app_name_en: meta.nameEn }
     error.value = ''
-    document.title = `${isEn.value ? meta.nameEn : meta.name} | ${pick('糖葫芦', 'THL Studio')}`
+    const brandName = isAliyun
+      ? pick('武汉铭研信息技术有限公司', 'Wuhan Mingyan IT')
+      : pick('糖葫芦', 'THL Studio')
+    document.title = `${isEn.value ? meta.nameEn : meta.name} | ${brandName}`
+    const metaDesc = document.querySelector('meta[name="description"]')
+    if (metaDesc) {
+      metaDesc.setAttribute('content', isEn.value ? meta.descEn : meta.desc)
+    }
   } else {
     error.value = pick(`请求的应用 (${appid}) 不在目录中。`, `Requested app (${appid}) was not found in our catalog.`)
     currentApp.value = null
@@ -366,14 +375,12 @@ watch(
   }
 )
 
-onMounted(() => {
+onMounted(async () => {
   window.scrollTo(0, 0)
-  setTimeout(async () => {
-    loadApp(route.params.appid)
-    loading.value = false
-    await nextTick()
-    initObserver()
-  }, 400)
+  loadApp(route.params.appid)
+  loading.value = false
+  await nextTick()
+  initObserver()
 })
 
 onUnmounted(() => {

@@ -98,4 +98,17 @@ const router = createRouter({
   }
 })
 
+router.afterEach((to) => {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return
+  const origin = window.location.origin
+  const canonicalHref = `${origin}${to.path === '/' ? '/' : to.path}`
+  let link = document.querySelector('link[rel="canonical"]')
+  if (!link) {
+    link = document.createElement('link')
+    link.setAttribute('rel', 'canonical')
+    document.head.appendChild(link)
+  }
+  link.setAttribute('href', canonicalHref)
+})
+
 export default router

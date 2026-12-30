@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="my-bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#221916" />
+      <stop offset="55%" stop-color="#171211" />
+      <stop offset="100%" stop-color="#0f0c0b" />
+    </linearGradient>
+    <linearGradient id="my-border" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#f97316" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#35f1d2" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="my-stroke-1" x1="28" y1="34" x2="100" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff6b6b" />
+      <stop offset="50%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <linearGradient id="my-core" x1="56" y1="24" x2="72" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#my-bg)" />
+  <rect x="6" y="6" width="116" height="116" rx="28" stroke="url(#my-border)" stroke-width="2.5" />
+  <!-- 几何 M+Y 科技互联架构 -->
+  <path d="M30 88V44L64 69L98 44V88" stroke="url(#my-stroke-1)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M64 69V95" stroke="url(#my-stroke-1)" stroke-width="9" stroke-linecap="round" />
+  <!-- 顶部算力核心节点 -->
+  <circle cx="64" cy="34" r="7.5" fill="url(#my-core)" />
+  <circle cx="64" cy="34" r="12" stroke="#35f1d2" stroke-opacity="0.32" stroke-width="1.5" />
+</svg>
