@@ -13,6 +13,9 @@
           <a href="https://testflight.apple.com/join/M4m7u1uJ" target="_blank" rel="noopener noreferrer" class="open-beta-chip">
             {{ pick('THLNTFS 公测 →', 'THLNTFS Open Beta →') }}
           </a>
+          <a v-if="!isAliyun" href="https://testflight.apple.com/join/rkvvdp7J" target="_blank" rel="noopener noreferrer" class="open-beta-chip">
+            {{ pick('糖葫芦Haw 公测 →', 'THLRedLook Open Beta →') }}
+          </a>
           <a href="https://testflight.apple.com/join/WpRhUUyp" target="_blank" rel="noopener noreferrer" class="open-beta-chip">
             {{ pick('糖葫芦浏览器 公测 →', 'THLBrowser Open Beta →') }}
           </a>
@@ -225,6 +228,7 @@ import { useRoute } from 'vue-router';
 import { useI18n } from '../i18n';
 
 const { isEn, pick } = useI18n();
+const isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun';
 
 const props = defineProps({
   appId: { type: String, default: '' }
@@ -244,6 +248,7 @@ const APP_LIST = [
   { id: 'thl-watch',    name: '糖葫芦修仙',   nameEn: 'THLCultivate',  icon: '⌚' },
   { id: 'thl-send',     name: '糖葫芦投送',   nameEn: 'THLSend',       icon: '🚀' },
   { id: 'thl-remote',   name: '糖葫芦遥控器', nameEn: 'THLRemote',     icon: '🎮' },
+  ...(!isAliyun ? [{ id: 'thl-haw', name: '糖葫芦Haw', nameEn: 'THLRedLook', icon: '🍡' }] : []),
   { id: 'thl-dytv',     name: '糖葫芦视界',   nameEn: 'THLDYTV',       icon: '🎭' },
 ];
 
@@ -260,6 +265,7 @@ function getAppImage(id) {
     'thl-pdf': new URL('../assets/thlpdf.jpg', import.meta.url).href,
     'thl-send': new URL('../assets/thlsend.png', import.meta.url).href,
     'thl-dytv': new URL('../assets/dytv/logo.png', import.meta.url).href,
+    ...(!isAliyun ? { 'thl-haw': new URL('../assets/haw/logo.png', import.meta.url).href } : {}),
     'thl-remote': new URL('../assets/remote/logo.png', import.meta.url).href,
     'thl-watch': new URL('../assets/watch/xiuxian_logo.jpg', import.meta.url).href,
   };
@@ -279,7 +285,8 @@ const form = reactive({
 const PUBLIC_TF_URLS = {
   'thl-browser': 'https://testflight.apple.com/join/WpRhUUyp',
   'thl-dance': 'https://testflight.apple.com/join/EvqUqfgC',
-  'thl-ntfs': 'https://testflight.apple.com/join/M4m7u1uJ'
+  'thl-ntfs': 'https://testflight.apple.com/join/M4m7u1uJ',
+  ...(!isAliyun ? { 'thl-haw': 'https://testflight.apple.com/join/rkvvdp7J' } : {})
 };
 
 const selectedApp = computed(() => APP_LIST.find(a => a.id === form.app_id));

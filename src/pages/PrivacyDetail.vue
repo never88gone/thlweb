@@ -73,6 +73,8 @@ import { PRIVACY_DATA_EN } from '../i18n/privacyEn'
 
 const { isEn, pick } = useI18n()
 
+const isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun'
+
 const props = defineProps({
   appid: {
     type: String,
@@ -521,10 +523,48 @@ const PRIVACY_DATA = {
         ]
       }
     ]
-  }
+  },
+  ...(!isAliyun ? {
+    'thl-haw': {
+      name: '糖葫芦Haw',
+      updatedAt: '2026年12月30日',
+      contactEmail: 'support@thltv.com',
+      badges: ['全平台端侧独立播放器', '无需注册账号·无第三方广告追踪', '数据与播放记录本地保存'],
+      intro: '糖葫芦Haw（THLRedLook）是一款纯本地端侧播放工具，仅供编程技术交流与跨平台客户端架构研究。应用不要求注册或登录，不托管或分发任何音视频资源，也不集成第三方广告追踪 SDK。',
+      sections: [
+        {
+          title: '端侧本地请求与数据解析',
+          paragraphs: [
+            '网络请求、规则解析与音视频解码均直接发生在您的设备本地，不经过我们自建的云端中转服务器。',
+            '开源仓库源码不直接托管 JS 数据源源文件；若您自行配置数据源脚本，相关网络交互将按对应脚本逻辑直接发起。'
+          ]
+        },
+        {
+          title: '本地存储与可选同步',
+          paragraphs: [
+            '追剧收藏、观看历史、断点进度、下载文件与隐私锁配置默认保存在设备本地。',
+            '在 Windows 绿色便携版中，上述数据默认保存在程序同级的 THLData/ 目录中，不写入系统注册表或 %APPDATA% / %LOCALAPPDATA%。'
+          ],
+          list: [
+            { label: 'iCloud 进度同步', detail: '在 iOS / iPadOS / Apple tvOS 上，观看进度可通过 Apple iCloud 在您自己的设备间同步，不经由第三方服务器。' },
+            { label: '隐私锁与私密库', detail: '九宫格手势锁屏配置及独立私密短剧库仅留存在当前设备本地。' }
+          ]
+        },
+        {
+          title: '联系我们',
+          paragraphs: [
+            '如对本隐私政策或应用行为有任何疑问，请联系 support@thltv.com，或前往 GitHub 仓库 github.com/never88gone/THLRedGuo 提交反馈。'
+          ]
+        }
+      ]
+    }
+  } : {})
 }
 
 const appPrivacy = computed(() => {
+  if (isAliyun && props.appid === 'thl-haw') {
+    return null
+  }
   if (isEn.value && PRIVACY_DATA_EN[props.appid]) {
     return PRIVACY_DATA_EN[props.appid]
   }

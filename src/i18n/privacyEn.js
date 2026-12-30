@@ -477,5 +477,41 @@ export const PRIVACY_DATA_EN = {
         ]
       }
     ]
-  }
+  },
+  ...(import.meta.env.VITE_APP_PLATFORM === 'aliyun' ? {} : {
+    'thl-haw': {
+      name: 'THLRedLook',
+      updatedAt: 'December 30, 2026',
+      contactEmail: 'support@thltv.com',
+      badges: ['Local-First Cross-Platform Player', 'No Account · Zero Ad Trackers', 'Watchlists & History Stay On-Device'],
+      intro:
+        'THLRedLook is a local-first media player provided strictly for programming study and cross-platform client architecture research. It requires no account, hosts or distributes zero media files, and includes no third-party ad tracking SDKs.',
+      sections: [
+        {
+          title: 'On-Device Requests & Parsing',
+          paragraphs: [
+            'Network requests, rule parsing, and hardware video decoding run directly on your device without any relay server operated by us.',
+            'The public source repository does not host JS source files. Any custom source script you configure makes requests directly according to that script.'
+          ]
+        },
+        {
+          title: 'Local Storage & Optional Sync',
+          paragraphs: [
+            'Watchlists, playback history, resume positions, offline downloads, and privacy lock settings are stored on-device by default.',
+            'On the portable Windows edition, data is saved inside the adjacent THLData/ folder without writing to the Windows Registry or %APPDATA% / %LOCALAPPDATA%.'
+          ],
+          list: [
+            { label: 'iCloud Progress Sync', detail: 'On iOS, iPadOS, and Apple tvOS, watch progress can sync across your own Apple devices via iCloud without touching third-party servers.' },
+            { label: 'Privacy Lock & Vault', detail: 'Pattern lock settings and the isolated private library remain solely on the current device.' }
+          ]
+        },
+        {
+          title: 'Contact Us',
+          paragraphs: [
+            'Questions about this policy or app behavior can be sent to support@thltv.com or submitted via github.com/never88gone/THLRedGuo.'
+          ]
+        }
+      ]
+    }
+  })
 }

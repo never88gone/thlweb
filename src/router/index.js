@@ -77,6 +77,20 @@ const routes = [
     path: '/thl-ntfs/privacy',
     redirect: '/privacy/thl-ntfs'
   },
+  ...(import.meta.env.VITE_APP_PLATFORM === 'aliyun' ? [] : [
+    {
+      path: '/thlhaw',
+      redirect: '/app/thl-haw'
+    },
+    {
+      path: '/thlhaw/privacy',
+      redirect: '/privacy/thl-haw'
+    },
+    {
+      path: '/thl-haw/privacy',
+      redirect: '/privacy/thl-haw'
+    }
+  ]),
   {
     path: '/testflight',
     name: 'TestFlightApply',

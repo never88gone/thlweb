@@ -172,6 +172,23 @@ export const baseProducts = [
     accessLabel: '详情与内测申请',
     accessLabelEn: 'Details & Beta'
   },
+  ...(import.meta.env.VITE_APP_PLATFORM === 'aliyun' ? [] : [{
+    id: 'thl-haw',
+    name: '糖葫芦Haw',
+    nameEn: 'THLRedLook',
+    desc: '全平台端侧独立短剧聚合播放器，覆盖手机、桌面、Apple tvOS / Android TV、CarPlay 车载屏与 HarmonyOS NEXT。无需注册登录，请求、解析与硬解均在本机完成。',
+    descEn: 'Cross-platform local-first short-drama player across mobile, desktop, Apple tvOS, Android TV, CarPlay, and HarmonyOS NEXT. No account required—parsing and hardware decoding run on-device.',
+    img: new URL('../assets/haw/logo.png', import.meta.url).href,
+    bg: 'bg-gradient-haw',
+    platforms: ['iOS / CarPlay', 'Apple TV', 'Android / TV', 'HarmonyOS NEXT', 'Windows', 'macOS'],
+    categories: ['tvos', 'macos', 'connect'],
+    tags: ['全端硬件解码', 'CarPlay 车载听剧', 'Windows 绿色便携', '本地隐私锁'],
+    tagsEn: ['HW Decoding', 'CarPlay Audio', 'Portable Windows', 'Privacy Vault'],
+    badge: '公测体验',
+    badgeEn: 'Public Beta',
+    accessLabel: 'TestFlight / GitHub',
+    accessLabelEn: 'TestFlight / GitHub'
+  }]),
   {
     id: 'thl-dytv',
     name: '糖葫芦视界',
@@ -212,6 +229,8 @@ export const filterTabs = [
   { key: 'connect', label: '跨端互联', labelEn: 'Cross-Device' }
 ];
 
+const CLOUDFLARE_ONLY_PRODUCT_IDS = new Set(['thl-dytv', 'thl-haw']);
+
 export function getProducts(isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun') {
-  return isAliyun ? baseProducts.filter(p => p.id !== 'thl-dytv') : baseProducts;
+  return isAliyun ? baseProducts.filter(p => !CLOUDFLARE_ONLY_PRODUCT_IDS.has(p.id)) : baseProducts;
 }

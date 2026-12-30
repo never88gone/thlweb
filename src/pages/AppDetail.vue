@@ -89,13 +89,14 @@
         <RemoteReadme v-if="$route.params.appid === 'thl-remote'" />
         <ShotReadme v-if="$route.params.appid === 'thl-shot'" />
         <NtfsReadme v-if="$route.params.appid === 'thl-ntfs'" />
+        <HawReadme v-if="!isAliyun && $route.params.appid === 'thl-haw' && HawReadme" />
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, watch, computed, nextTick } from 'vue'
+import { ref, onMounted, onUnmounted, watch, computed, nextTick, defineAsyncComponent } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from '../i18n'
 import MarkdownReadme from '../components/MarkdownReadme.vue'
@@ -110,6 +111,9 @@ import DytvReadme from '../components/DytvReadme.vue'
 import RemoteReadme from '../components/RemoteReadme.vue'
 import ShotReadme from '../components/ShotReadme.vue'
 import NtfsReadme from '../components/NtfsReadme.vue'
+
+const isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun'
+const HawReadme = !isAliyun ? defineAsyncComponent(() => import('../components/HawReadme.vue')) : null
 
 const route = useRoute()
 const { isEn, pick } = useI18n()
@@ -222,6 +226,20 @@ const APP_META = {
       { title: '跨平台无缝联通', titleEn: 'Universal Interoperability', detail: '与 Windows, macOS, Linux, iOS, Android 各大平台上的 LocalSend 客户端原生完全互通。', detailEn: 'Works out of the box with LocalSend clients on Windows, macOS, Linux, iOS, and Android.', iconPath: ICON_WIFI }
     ]
   },
+  ...(!isAliyun ? {
+    'thl-haw': {
+      name: '糖葫芦Haw',
+      nameEn: 'THLRedLook',
+      desc: '全平台端侧独立短剧聚合播放器，覆盖 Android / Android TV、iOS / iPadOS / CarPlay、Apple tvOS、HarmonyOS NEXT、Windows 与 macOS。无需注册登录，请求与解析由端侧 JS 引擎驱动，硬解留在本机。',
+      descEn: 'Cross-platform local-first short-drama player across Android / Android TV, iOS / iPadOS / CarPlay, Apple tvOS, HarmonyOS NEXT, Windows, and macOS. No account required—parsing and hardware decoding run on your device.',
+      features: [
+        { title: '全端硬件解码与边下边解', titleEn: 'Hardware Decoding & Streaming Decrypt', detail: 'iOS、Apple tvOS 与 HarmonyOS NEXT 支持加密短剧边下边解流式播放，搭配多清晰度切换、双播放器预加载与实时弹幕。', detailEn: 'Native streaming decryption on iOS, tvOS, and HarmonyOS NEXT paired with adaptive quality, dual-player preloading, and live danmaku.', iconPath: ICON_PLAY },
+        { title: 'CarPlay 车载听剧播控', titleEn: 'Apple CarPlay Audio Drama', detail: '多列海报卡片浏览继续观看、推荐与离线片库，接入 CPNowPlayingTemplate 原生播控，支持 0.75x ~ 2.0x 倍速与双端进度同步。', detailEn: 'Browse Continue Watching, Picks, and offline library via poster grids with CPNowPlayingTemplate controls, 0.75x–2.0x speed, and synced progress.', iconPath: ICON_WIFI },
+        { title: 'Windows 纯绿色便携存储', titleEn: 'Portable Windows Storage', detail: '默认将设置、缓存、数据源与下载放进程序同级 THLData/ 目录，不写入注册表或系统用户目录，相对路径可随 U 盘迁移。', detailEn: 'Stores settings, caches, sources, and downloads inside the adjacent THLData/ directory with relative paths for easy USB portability.', iconPath: ICON_DB },
+        { title: '本地隐私锁与多季追剧', titleEn: 'Privacy Vault & Multi-Season Library', detail: '支持多季聚合、按范围批量选集下载、九宫格手势锁屏、后台防窥虚化与独立私密短剧库，数据留存本机。', detailEn: 'Multi-season grouping, range-based batch downloads, pattern lock, background privacy blur, and an isolated private vault stored locally.', iconPath: ICON_UI }
+      ]
+    }
+  } : {}),
   'thl-dytv': {
     name: '糖葫芦视界',
     nameEn: 'THLDYTV',
@@ -294,6 +312,7 @@ const PLATFORM_MAP = {
   'thl-pdf': 'Apple TV · iOS',
   'thl-watch': 'Apple Watch (watchOS 9+) · iOS 16+ · iPhone Duo',
   'thl-send': 'HarmonyOS NEXT · 鸿蒙原生',
+  ...(!isAliyun ? { 'thl-haw': 'iOS / CarPlay · Apple TV · Android / TV · HarmonyOS NEXT · Windows · macOS' } : {}),
   'thl-dytv': 'Apple TV (tvOS 16+)',
   'thl-remote': 'Apple TV · iOS (CoreML/MLX)'
 }
@@ -305,7 +324,8 @@ const PLATFORM_MAP_EN = {
 
 const PUBLIC_TF_MAP = {
   'thl-browser': 'https://testflight.apple.com/join/WpRhUUyp',
-  'thl-ntfs': 'https://testflight.apple.com/join/M4m7u1uJ'
+  'thl-ntfs': 'https://testflight.apple.com/join/M4m7u1uJ',
+  ...(!isAliyun ? { 'thl-haw': 'https://testflight.apple.com/join/rkvvdp7J' } : {})
 }
 
 const currentPublicTfLink = computed(() => {
@@ -320,9 +340,12 @@ const appPlatformTag = computed(() => {
   return PLATFORM_MAP[id] || ''
 })
 
-const isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun'
-
 const loadApp = (appid) => {
+  if (isAliyun && appid === 'thl-haw') {
+    error.value = pick(`请求的应用 (${appid}) 不在目录中。`, `Requested app (${appid}) was not found in our catalog.`)
+    currentApp.value = null
+    return
+  }
   const meta = APP_META[appid]
   if (meta) {
     currentApp.value = { app_name: meta.name, app_name_en: meta.nameEn }

@@ -307,6 +307,7 @@ onMounted(() => {
 .bg-gradient-markdown { background: radial-gradient(circle at 50% 50%, #8b5cf6 0%, #2e1065 65%, #0d0b0a 100%); }
 .bg-gradient-shot { background: radial-gradient(circle at 50% 50%, #0284c7 0%, #0c4a6e 65%, #0d0b0a 100%); }
 .bg-gradient-ntfs { background: radial-gradient(circle at 50% 50%, #2563eb 0%, #172554 65%, #0d0b0a 100%); }
+.bg-gradient-haw { background: radial-gradient(circle at 50% 50%, #dc2626 0%, #450a0a 62%, #0d0b0a 100%); }
 .bg-gradient-dance {
   overflow: hidden;
   background:
