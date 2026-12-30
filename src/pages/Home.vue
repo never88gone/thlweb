@@ -36,27 +36,23 @@
       <p class="hero-subtitle reveal" style="transition-delay: 0.2s">
         {{ isAliyun
           ? pick(
-              `${products.length} 款原生应用覆盖 Apple TV、Android TV、macOS 与 HarmonyOS NEXT：客厅动漫体感舞蹈拳击、Apple FSKit 免关 SIP 读写 NTFS 硬盘、4x 像素放大镜截屏贴图，以及端侧离线 AI。`,
-              `${products.length} native apps across Apple TV, Android TV, macOS, and HarmonyOS NEXT—including anime motion dance & boxing, sandboxed FSKit NTFS read/write, 4x pixel screenshot pinning, and on-device AI.`
+              '深耕 Apple TV、Android TV、macOS、Apple Watch 与 HarmonyOS NEXT 原生应用研发，持续迭代发布客厅互动、系统级存储工具、桌面效率与端侧离线 AI 软件。各应用完整功能介绍、实机界面与获取方式请进入应用详情页查看。',
+              'Native software engineered across Apple TV, Android TV, macOS, Apple Watch, and HarmonyOS NEXT—continuously updated across living-room motion, system storage tools, desktop productivity, and on-device AI. Visit our App Directory for individual product details.'
             )
           : pick(
-              `${products.length} 款原生应用覆盖 Apple TV、Android TV、macOS、Apple Watch 与 HarmonyOS NEXT：客厅体感舞蹈拳击、FSKit 原生 NTFS 读写、像素级截屏贴图与低延迟无线投屏，装上就能用。`,
-              `${products.length} native apps across Apple TV, Android TV, macOS, Apple Watch, and HarmonyOS NEXT—motion fitness, FSKit NTFS read/write, pixel-accurate screenshot pinning, and low-latency wireless casting.`
+              '专注打造不弹广告、数据留存本地的全场景原生工具，覆盖 Apple TV、Android TV、macOS、Apple Watch 与 HarmonyOS NEXT。应用与功能持续更新上新，具体产品介绍、下载链接与隐私说明请进入应用详情页查看。',
+              'Crafting zero-ad, local-first native apps across Apple TV, Android TV, macOS, Apple Watch, and HarmonyOS NEXT. Our lineup evolves continuously—explore full details, screenshots, and download links on each app page.'
             )
         }}
       </p>
 
       <div class="hero-actions reveal" style="transition-delay: 0.3s">
-        <a href="#products" class="btn-primary">
-          <span>{{ pick(`浏览 ${products.length} 款原生应用`, `Browse ${products.length} Native Apps`) }}</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-        </a>
-        <router-link to="/app/thl-dance" class="btn-secondary">
-          <span>{{ pick('免费开练 糖葫芦Dance', 'Try THLDance Free') }}</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <router-link to="/apps" class="btn-primary">
+          <span>{{ pick('浏览应用详情', 'Explore App Details') }}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </router-link>
-        <router-link to="/testflight" class="hero-text-link">
-          {{ pick('申请 TestFlight 内测 →', 'Apply for TestFlight →') }}
+        <router-link to="/testflight" class="btn-secondary">
+          <span>{{ pick('申请 TestFlight 内测', 'Apply for TestFlight') }}</span>
         </router-link>
       </div>
 
@@ -82,18 +78,18 @@
     <section class="stats-section reveal">
       <div class="stat-item">
         <div class="stat-icon-wrapper">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
         </div>
-        <span class="stat-value">{{ products.length }} {{ pick('款应用', 'Native Apps') }}</span>
-        <span class="stat-label">{{ pick('覆盖 7 大终端系统 · 持续迭代维护', 'Across 7 OS Platforms · Actively Maintained') }}</span>
+        <span class="stat-value">{{ pick('持续更新', 'Always Evolving') }}</span>
+        <span class="stat-label">{{ pick('原生应用持续上新与迭代 · 详细说明见详情页', 'New Apps & Features Shipped Regularly') }}</span>
       </div>
       <div class="stat-divider"></div>
       <div class="stat-item">
         <div class="stat-icon-wrapper">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         </div>
-        <span class="stat-value">{{ pick('3 款开放公测', '3 Open Betas') }}</span>
-        <span class="stat-label">{{ pick('糖葫芦Dance · 糖葫芦浏览器 · THLNTFS 免审直达', 'THLDance · THLBrowser · THLNTFS Direct Join') }}</span>
+        <span class="stat-value">{{ pick('全端原生', 'Multi-Platform') }}</span>
+        <span class="stat-label">{{ pick('覆盖大屏电视、桌面、移动与可穿戴系统生态', 'Native Across TV, Desktop, Mobile & Watch') }}</span>
       </div>
       <div class="stat-divider"></div>
       <div class="stat-item">
@@ -105,72 +101,36 @@
       </div>
     </section>
 
-    <!-- Products Grid -->
-    <section id="products" class="products-grid">
+    <!-- Focus Areas (Link to App Directory & Detail Pages) -->
+    <section id="directions" class="directions-section">
       <div class="section-header reveal">
-        <h2 class="display-text">{{ pick('全系原生产品矩阵', 'Native Product Matrix') }}</h2>
-        <p>{{ pick('按场景筛选，点击任一产品卡片查看实机界面、获取链接与隐私说明。', 'Filter by device or workflow, and open any card for screenshots, App Store/TestFlight links, and privacy policies.') }}</p>
-
-        <!-- Category Filter Tabs -->
-        <div class="category-tabs">
-          <button
-            v-for="tab in filterTabs"
-            :key="tab.key"
-            class="tab-btn"
-            :class="{ active: currentCategory === tab.key }"
-            @click="setCategory(tab.key)"
-          >
-            <span>{{ isEn ? tab.labelEn : tab.label }}</span>
-            <span class="tab-count">{{ getTabCount(tab.key) }}</span>
-          </button>
-        </div>
+        <div class="section-eyebrow">CONTINUOUSLY UPDATED · APP CATEGORIES</div>
+        <h2 class="display-text">{{ pick('核心研发方向', 'Core Focus Areas') }}</h2>
+        <p>{{ pick('我们按使用场景持续打磨并发布新应用，所有具体应用的功能介绍、实机截图与获取链接均置于对应详情页。', 'We continuously build and ship apps across living-room, desktop, wearable, and LAN scenarios. Open any category to browse individual app details.') }}</p>
       </div>
-      
-      <div class="grid-container">
+
+      <div class="directions-grid">
         <router-link
-          v-for="(prod, index) in filteredProducts"
-          :key="prod.id"
-          :to="prod.id === 'thl-dance' ? '/app/thl-dance' : `/app/${prod.id}`"
-          class="glass-card product-card reveal active"
-          :class="{ 'dance-product-card': prod.id === 'thl-dance' }"
-          :style="{ transitionDelay: (0.05 + (index % 4) * 0.06) + 's' }"
+          v-for="(area, index) in focusAreas"
+          :key="area.category"
+          :to="`/apps?category=${area.category}`"
+          class="glass-card direction-card reveal"
+          :style="{ transitionDelay: (0.06 * (index + 1)) + 's' }"
         >
-          <div class="card-image" :class="prod.bg">
-            <div v-if="prod.id === 'thl-dance'" class="dance-card-orbit" aria-hidden="true"></div>
-            <img loading="lazy" :src="prod.img" :alt="isEn ? prod.nameEn : prod.name" class="hero-image" />
-            <span v-if="prod.id === 'thl-dance'" class="dance-card-label">APPLE TV · ANDROID TV · IPHONE · WATCH</span>
-            <span v-if="prod.badge" class="product-badge-flag">{{ isEn ? prod.badgeEn : prod.badge }}</span>
-          </div>
+          <div class="direction-badge">{{ area.platforms }}</div>
+          <h3 class="display-text">{{ isEn ? area.titleEn : area.title }}</h3>
+          <p>{{ isEn ? area.descEn : area.desc }}</p>
+          <span class="direction-link">
+            {{ pick('查看该领域应用详情', 'Explore Apps') }}
+            <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </router-link>
+      </div>
 
-          <div class="card-content">
-            <!-- Platform Pills -->
-            <div class="platform-row">
-              <span v-for="plat in prod.platforms" :key="plat" class="platform-pill">
-                {{ plat }}
-              </span>
-            </div>
-
-            <h3 class="display-text">{{ isEn ? prod.nameEn : prod.name }}</h3>
-            
-            <p>{{ isEn ? prod.descEn : prod.desc }}</p>
-
-            <!-- Feature Tags -->
-            <div class="tags-container" v-if="prod.tags && prod.tags.length">
-              <span v-for="tag in (isEn ? prod.tagsEn : prod.tags)" :key="tag" class="feature-tag">
-                # {{ tag }}
-              </span>
-            </div>
-
-            <div class="card-footer-action">
-              <span class="view-details">
-                {{ pick('查看详情与获取', 'Details & Download') }}
-                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </span>
-              <span v-if="prod.accessLabel" class="access-pill">
-                {{ isEn ? prod.accessLabelEn : prod.accessLabel }}
-              </span>
-            </div>
-          </div>
+      <div class="directions-cta reveal">
+        <router-link to="/apps" class="btn-primary">
+          <span>{{ pick('进入应用中心查看全部详情', 'Open App Directory & Details') }}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </router-link>
       </div>
     </section>
@@ -190,7 +150,7 @@
             </svg>
           </div>
           <h3>{{ pick('硬件级原生引擎', 'Hardware-Accelerated Engines') }}</h3>
-          <p>{{ pick('基于 Apple FSKit + 纯 Rust 构建 NTFS 读写，AVSampleBufferDisplayLayer 支撑 60fps AirPlay 投屏，Remote 触控采样达 120Hz。', 'Pure Rust + Apple FSKit for NTFS storage, AVSampleBufferDisplayLayer for 60fps AirPlay mirroring, and 120Hz remote trackpad input.') }}</p>
+          <p>{{ pick('深度结合 Apple FSKit / Rust 系统存储引擎、AVSampleBufferDisplayLayer 高帧率音视频硬件渲染与高采样交互映射。', 'Powered by user-space FSKit + Rust storage engines, AVSampleBufferDisplayLayer hardware video pipelines, and low-latency input mapping.') }}</p>
         </div>
 
         <div class="feature-card glass-card reveal">
@@ -201,7 +161,7 @@
             </svg>
           </div>
           <h3>{{ pick('端侧闭环 · 数据不上云', 'On-Device Processing Only') }}</h3>
-          <p>{{ pick('糖葫芦Dance 的腕部运动与 HealthKit、糖葫芦修仙的 GGUF 大模型及糖葫芦截屏的 Vision OCR 均在设备本地计算，绝无第三方广告追踪。', 'THLDance motion & HealthKit, THLCultivate GGUF AI, and THLShot Apple Vision OCR all run locally with zero third-party ad SDKs.') }}</p>
+          <p>{{ pick('可穿戴传感器动作与健康数据、离线大模型推理及 Apple Vision 本地识别均在设备本地计算，绝无第三方广告追踪。', 'Wearable motion & health metrics, offline AI inference, and Apple Vision OCR all execute locally with zero third-party ad SDKs.') }}</p>
         </div>
 
         <div class="feature-card glass-card reveal">
@@ -211,8 +171,8 @@
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
           </div>
-          <h3>{{ pick('遵循系统沙盒，免关 SIP', 'App Sandbox Compliant') }}</h3>
-          <p>{{ pick('THLNTFS 运行于 macOS 15.4+ 用户态 FSKit 扩展与 App Sandbox 内，不写入内核扩展（KEXT），无需用户关闭系统完整性保护（SIP）。', 'THLNTFS operates inside macOS 15.4+ user-space FSKit and App Sandbox—no legacy KEXTs and no disabling SIP.') }}</p>
+          <h3>{{ pick('遵循系统沙盒规范', 'App Sandbox Compliant') }}</h3>
+          <p>{{ pick('系统级桌面与磁盘工具严格遵循用户态扩展框架与 App Sandbox 规范，不写入内核扩展（KEXT），无需关闭系统完整性保护。', 'System utilities run strictly inside user-space frameworks and App Sandbox—no legacy KEXTs and no disabling system security.') }}</p>
         </div>
 
         <div class="feature-card glass-card reveal">
@@ -226,7 +186,7 @@
             </svg>
           </div>
           <h3>{{ pick('免登录局域网多端协同', 'Account-Free LAN Synergy') }}</h3>
-          <p>{{ pick('通过 Bonjour / mDNS 自动发现、DLNA / HTTP 扫码投屏与 LocalSend P2P 协议，在同 Wi-Fi 下完成跨设备直连，无需注册云账号。', 'Bonjour discovery, DLNA/HTTP QR casting, and LocalSend P2P connect TV, phone, watch, and desktop on local Wi-Fi without accounts.') }}</p>
+          <p>{{ pick('通过 Bonjour / mDNS 自动发现、DLNA / HTTP 扫码投屏与 P2P 传输协议，在同 Wi-Fi 下完成跨设备直连，无需注册云账号。', 'Bonjour discovery, DLNA/HTTP QR casting, and LAN P2P protocols connect TV, phone, watch, and desktop on local Wi-Fi without cloud accounts.') }}</p>
         </div>
       </div>
     </section>
@@ -320,280 +280,75 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { useI18n } from '../i18n';
 
 const { isEn, pick } = useI18n();
 const isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun';
 
-const baseProducts = [
+const openFaqIndex = ref(0);
+
+const focusAreas = [
   {
-    id: 'thl-dance',
-    name: '糖葫芦Dance',
-    nameEn: 'THLDance',
-    desc: '把客厅变成舞池与燃脂拳击擂台（V1.2.1）。纯动漫风格舞曲与立体双轨节奏有氧拳击云端曲库持续上新且全免费，覆盖 Apple TV、Android TV、iPhone、iPadOS 与 Apple Watch 本地端侧动作判定，支持本机运动热力图日历与 4 页故事引导。',
-    descEn: 'Turn your living room into an anime dance stage and cardio boxing ring (V1.2.1). Features a cloud-updated free catalog of anime dance & rhythm boxing workouts across Apple TV, Android TV, iPhone, iPadOS, and on-device Apple Watch tracking with local workout heatmaps.',
-    img: new URL('../assets/dance/app-icon.jpg', import.meta.url).href,
-    bg: 'bg-gradient-dance',
-    platforms: ['Apple TV', 'Android TV', 'iPhone', 'iPadOS', 'Apple Watch'],
-    categories: ['tvos', 'watch'],
-    tags: ['纯动漫舞曲 & 拳击', '运动统计热力图', 'CoreMotion 本地判定', '多端大屏联动'],
-    tagsEn: ['Anime Dance & Boxing', 'Workout Heatmaps', 'Local CoreMotion', 'TV & Mobile Sync'],
-    badge: 'V1.2.1 双模',
-    badgeEn: 'V1.2.1 Dual',
-    accessLabel: 'App Store 免费 · 公测开放',
-    accessLabelEn: 'Free on App Store & Beta'
+    category: 'tvos',
+    platforms: 'APPLE TV · ANDROID TV',
+    title: '客厅大屏互动与影音',
+    titleEn: 'Living-Room TV & Motion',
+    desc: '围绕遥控交互、高清流媒体、大屏体感互动与无感无线投屏持续打造原生大屏体验，详细功能见对应应用详情页。',
+    descEn: 'Continuously shipping native big-screen apps for remote interaction, streaming, motion fitness, and low-latency casting.'
   },
   {
-    id: 'thl-shot',
-    name: '糖葫芦截屏',
-    nameEn: 'THLShot',
-    desc: '专为 macOS 打造的原生极速截图标注与长图拼接利器，支持智能吸附、置顶贴图与离线 OCR。',
-    descEn: 'Native macOS screenshot, annotation, and scrolling capture tool with smart window snapping, pinned floating windows, and offline Apple Vision OCR.',
-    img: new URL('../assets/shot/logo.png', import.meta.url).href,
-    bg: 'bg-gradient-shot',
-    platforms: ['macOS'],
-    categories: ['macos'],
-    tags: ['像素级吸附', '桌面置顶贴图', '端侧离线 OCR', '平滑长拼图'],
-    tagsEn: ['Pixel Snapping', 'Pin to Desktop', 'Offline OCR', 'Scroll Capture'],
-    badge: 'Mac 精品',
-    badgeEn: 'Mac Pick',
-    accessLabel: '详情与内测申请',
-    accessLabelEn: 'Details & Beta'
+    category: 'macos',
+    platforms: 'MACOS · IPADOS',
+    title: 'Mac 系统工程与桌面效率',
+    titleEn: 'macOS System & Productivity',
+    desc: '涵盖基于 Apple FSKit / Rust 的系统级存储工具、像素级图像标注与排版写作套件，持续适配新系统特性。',
+    descEn: 'System-level FSKit/Rust storage tools, pixel-accurate screen annotation, and writing suites built natively for Apple silicon.'
   },
   {
-    id: 'thl-ntfs',
-    name: 'THLNTFS',
-    nameEn: 'THLNTFS',
-    desc: '基于 Apple FSKit 与纯 Rust 引擎的 macOS 原生 NTFS 外置磁盘读写工具，100% App Sandbox 合规，免关闭 SIP。',
-    descEn: 'Native macOS NTFS read/write driver powered by Apple FSKit and pure Rust. 100% App Sandbox compliant—no SIP disabling or kernel extensions needed.',
-    img: new URL('../assets/ntfs/logo.png', import.meta.url).href,
-    bg: 'bg-gradient-ntfs',
-    platforms: ['macOS'],
-    categories: ['macos'],
-    tags: ['Apple FSKit', '纯 Rust 引擎', '纯沙盒免 SIP', 'IOKit 吞吐监控'],
-    tagsEn: ['Apple FSKit', 'Pure Rust Engine', 'Sandboxed / No SIP', 'IOKit Telemetry'],
-    badge: 'Mac 新品',
-    badgeEn: 'Mac New',
-    accessLabel: 'TestFlight 公测直达',
-    accessLabelEn: 'Open TestFlight Beta'
+    category: 'watch',
+    platforms: 'APPLE WATCH · IPHONE',
+    title: '可穿戴传感与端侧智能',
+    titleEn: 'Wearables & On-Device AI',
+    desc: '深度整合 HealthKit 运动数据、CoreMotion 动作识别与离线端侧 AI 推理，所有个人健康与交互数据留存本地。',
+    descEn: 'Combining HealthKit telemetry, CoreMotion gesture detection, and offline local AI inference with zero cloud tracking.'
   },
   {
-    id: 'thl-markdown',
-    name: '糖葫芦墨记',
-    nameEn: 'THLMoji (Tanghulu Notes)',
-    desc: '落笔生墨，文以载道。融合东方文人雅致与现代异构渲染技术的高性能 Markdown 写作与排版套件。',
-    descEn: 'High-performance Markdown writing and publishing suite blending Eastern literary aesthetics with knowledge cards, interactive mind boards, and dual-track exports.',
-    img: new URL('../assets/markdown/logo.png', import.meta.url).href,
-    bg: 'bg-gradient-markdown',
-    platforms: ['macOS', 'iPadOS'],
-    categories: ['macos'],
-    tags: ['独创墨记雅卡', '思维脉络看板', '双轨出版级导出'],
-    tagsEn: ['Knowledge Cards', 'Mind Board', 'Print-Grade Export'],
-    badge: '文人雅致',
-    badgeEn: 'Editorial',
-    accessLabel: '详情与内测申请',
-    accessLabelEn: 'Details & Beta'
-  },
-  {
-    id: 'thl-play',
-    name: '糖葫芦享屏',
-    nameEn: 'THLPlay',
-    desc: '旗舰级 AirPlay 接收方案。支持高清镜像与无损音频，适配全系 Apple 生态。',
-    descEn: 'High-performance AirPlay & DLNA receiver built for the Apple ecosystem and cross-platform displays, featuring 60fps mirroring and lossless audio.',
-    img: new URL('../assets/play/logo.png', import.meta.url).href,
-    bg: 'bg-gradient-indigo',
-    platforms: ['Apple TV', 'macOS', 'iOS'],
-    categories: ['tvos', 'macos', 'connect'],
-    tags: ['原生 AirPlay 接收', '60fps 硬件加速', '16级音频缓冲'],
-    tagsEn: ['AirPlay Receiver', '60fps HW Accel', '16-Stage Audio Buffer'],
-    accessLabel: 'App Store 可用',
-    accessLabelEn: 'On App Store'
-  },
-  {
-    id: 'thl-browser',
-    name: '糖葫芦浏览器',
-    nameEn: 'THLBrowser',
-    desc: '快如闪电的高效浏览体验，保护隐私安全的现代网络入口。针对大屏与遥控深度适配。',
-    descEn: 'Fast, privacy-first web browser built for Apple TV with 4D remote cursor controls, video fullscreen interception, and local JS script injection.',
-    img: new URL('../assets/thlbrowser.png', import.meta.url).href,
-    bg: 'bg-gradient-blue',
-    platforms: ['Apple TV'],
-    categories: ['tvos'],
-    tags: ['全能播放控制器', '多维遥控交互', '本地脚本注入'],
-    tagsEn: ['Media Controller', '4D Remote Engine', 'Local JS Injection'],
-    accessLabel: 'TestFlight 公测直达',
-    accessLabelEn: 'Open TestFlight Beta'
-  },
-  {
-    id: 'thl-screen',
-    name: '糖葫芦投屏',
-    nameEn: 'THLScreen',
-    desc: '无缝的无线屏幕投射工具。让您的移动设备可即时共享媒体到大屏。',
-    descEn: 'Effortless wireless media casting to Apple TV with minimalist clock standby, native DLNA streaming, and browser-based QR HTTP casting.',
-    img: new URL('../assets/thlairplay.png', import.meta.url).href,
-    bg: 'bg-gradient-purple',
-    platforms: ['Apple TV'],
-    categories: ['tvos', 'connect'],
-    tags: ['原生 DLNA 推流', '免 App 网页直投', '极简时钟待机'],
-    tagsEn: ['Native DLNA', 'App-Free HTTP Cast', 'Clock Standby'],
-    accessLabel: 'App Store $0.99',
-    accessLabelEn: 'App Store $0.99'
-  },
-  {
-    id: 'thl-tv',
-    name: '糖葫芦TV',
-    nameEn: 'THLTV',
-    desc: '高端奢华的 IPTV 流媒体播放器，支持完备的频道管理。',
-    descEn: 'Sleek Apple TV IPTV player featuring collapsible channel drawers, smart playlist health checks, full EPG guide decoding, and borderless cinema playback.',
-    img: new URL('../assets/thltv.jpg', import.meta.url).href,
-    bg: 'bg-gradient-orange',
-    platforms: ['Apple TV'],
-    categories: ['tvos'],
-    tags: ['IPTV 奢华大屏', 'EPG 节目单解码', '无边框沉浸影音舱'],
-    tagsEn: ['IPTV Big Screen', 'EPG Decoding', 'Borderless Cinema'],
-    accessLabel: 'App Store $3.99 买断',
-    accessLabelEn: 'App Store $3.99'
-  },
-  {
-    id: 'thl-pdf',
-    name: '糖葫芦PDF',
-    nameEn: 'THLPDF',
-    desc: '功能强大且直观的文档解决利器。支持本地及 SMB 跨网协议，满足严苛的大屏阅读场景。',
-    descEn: 'Powerful big-screen PDF reader for Apple TV & iOS with native SMB server mounting, instant phone-to-TV wireless push, and smart reading history.',
-    img: new URL('../assets/thlpdf.jpg', import.meta.url).href,
-    bg: 'bg-gradient-green',
-    platforms: ['Apple TV', 'iOS'],
-    categories: ['tvos'],
-    tags: ['局域网 SMB 挂载', '隔空无线直推', '智能阅读足迹'],
-    tagsEn: ['LAN SMB Mount', 'Wireless Push', 'Reading Sync'],
-    accessLabel: 'App Store 可用',
-    accessLabelEn: 'On App Store'
-  },
-  {
-    id: 'thl-watch',
-    name: '糖葫芦修仙',
-    nameEn: 'THLCultivate',
-    desc: '将日常运动转化为真气修行，数字洞府随身运转。内置纯本地离线端侧 AI 戒灵墨老与天降机缘。',
-    descEn: 'Gamified Xianxia fitness RPG for Apple Watch & iPhone. Convert daily steps and calories into Qi energy with an 100% offline local AI companion.',
-    img: new URL('../assets/watch/xiuxian_logo.jpg', import.meta.url).href,
-    bg: 'bg-gradient-cyan',
-    platforms: ['Apple Watch', 'iPhone', 'iPhone Duo'],
-    categories: ['watch'],
-    tags: ['HealthKit 灵气转化', '纯本地离线 AI', '天降机缘盲盒', '洞府大盘'],
-    tagsEn: ['HealthKit to Qi', '100% Offline AI', 'Fortune Chests', 'Watch Dashboard'],
-    accessLabel: 'App Store 可用',
-    accessLabelEn: 'On App Store'
-  },
-  {
-    id: 'thl-send',
-    name: '糖葫芦投送',
-    nameEn: 'THLSend',
-    desc: '基于 LocalSend 鸿蒙 Next 局域网点对点互传工具，零流量，安全极速。',
-    descEn: 'Native HarmonyOS NEXT LAN peer-to-peer file and text transfer app compatible with the open-source LocalSend protocol—fast, private, zero mobile data.',
-    img: new URL('../assets/thlsend.png', import.meta.url).href,
-    bg: 'bg-gradient-teal',
-    platforms: ['HarmonyOS NEXT', 'Cross-Platform'],
-    categories: ['connect'],
-    tags: ['ArkUI 原生动效', 'P2P 局域网直连', '全平台客户端互通'],
-    tagsEn: ['Native ArkUI', 'P2P LAN Transfer', 'Cross-Platform Sync'],
-    accessLabel: '详情与内测申请',
-    accessLabelEn: 'Details & Beta'
-  },
-  {
-    id: 'thl-dytv',
-    name: '糖葫芦视界',
-    nameEn: 'THLDYTV',
-    desc: '专为 Apple TV 打造的第三方流媒体客户端，提供沉浸式大屏刷视频体验。',
-    descEn: 'Immersive short-video streaming client built for Apple TV & Android TV with zero-wait pre-buffering, ambient blurred framing, and multi-device sync.',
-    img: new URL('../assets/dytv/logo.png', import.meta.url).href,
-    bg: 'bg-gradient-pink',
-    platforms: ['Apple TV'],
-    categories: ['tvos'],
-    tags: ['Apple TV 焦点引擎', '零等待无感预缓冲', '多端算法同步'],
-    tagsEn: ['tvOS Focus Engine', 'Zero-Wait Preload', 'Account Sync'],
-    accessLabel: '详情与内测申请',
-    accessLabelEn: 'Details & Beta'
-  },
-  {
-    id: 'thl-remote',
-    name: '糖葫芦遥控器',
-    nameEn: 'THLRemote',
-    desc: '基于端侧大模型与实时计算机视觉构建的多屏互动引擎与万能遥控。',
-    descEn: 'Dual-mode smart remote and edge-AI hub for Apple TV, macOS, and Apple Watch featuring a 120Hz 5.5x trackpad and on-device MLX OCR translation.',
-    img: new URL('../assets/remote/logo.png', import.meta.url).href,
-    bg: 'bg-gradient-orange',
-    platforms: ['Apple TV', 'iOS'],
-    categories: ['tvos', 'connect'],
-    tags: ['MLX-Swift 端侧推理', '毫秒级视频 OCR', '120Hz 丝滑触控'],
-    tagsEn: ['MLX-Swift Edge AI', 'Millisecond OCR', '120Hz Trackpad'],
-    accessLabel: '详情与内测申请',
-    accessLabelEn: 'Details & Beta'
+    category: 'connect',
+    platforms: 'CROSS-DEVICE · LAN P2P',
+    title: '免账号局域网多端协同',
+    titleEn: 'Account-Free LAN Synergy',
+    desc: '基于 Bonjour、DLNA 与局域网 P2P 传输协议实现电视、手机、桌面与手表之间的跨平台极速连接。',
+    descEn: 'Bonjour, DLNA, and local P2P protocols connecting TV, desktop, phone, and wearable devices seamlessly on Wi-Fi.'
   }
 ];
-
-const products = isAliyun ? baseProducts.filter(p => p.id !== 'thl-dytv') : baseProducts;
-
-// 分类筛选配置
-const currentCategory = ref('all');
-const openFaqIndex = ref(0);
 
 const faqItems = [
   {
-    q: 'THLNTFS 需要关闭 Mac 的系统完整性保护（SIP）吗？',
-    qEn: 'Does THLNTFS require disabling macOS SIP?',
-    a: '不需要。THLNTFS 基于 macOS 15.4+ 原生 Apple FSKit 用户态框架与纯 Rust NTFS 引擎构建，完整运行于 App Sandbox 内，不安装第三方内核扩展（KEXT），也无需关闭 SIP。',
-    aEn: 'No. THLNTFS uses Apple’s native user-space FSKit framework on macOS 15.4+ and a pure Rust NTFS engine inside App Sandbox—no KEXTs and no disabling SIP.'
+    q: '在哪里查看各款应用的详细介绍、截图和下载方式？',
+    qEn: 'Where can I view details, screenshots, and downloads for each app?',
+    a: '旗下产品会持续更新与扩充，首页仅展示品牌能力方向与技术原则。请点击顶部或页面的“应用介绍”进入应用中心，再点击任意应用前往其独立详情页查看完整介绍、兼容性、隐私政策和下载/公测入口。',
+    aEn: 'Our app lineup is updated continuously, so the homepage focuses on core capabilities and privacy principles. Visit the Apps directory to open any individual app page for full details, screenshots, and download links.'
   },
   {
-    q: '运动健康、AI 对话和文档数据会上传到服务器吗？',
+    q: '系统工具会要求关闭系统的完整性保护（SIP）或修改内核吗？',
+    qEn: 'Do system tools require disabling System Integrity Protection (SIP)?',
+    a: '不需要。桌面端系统级应用严格基于 Apple 原生用户态扩展框架（如 FSKit）与 App Sandbox 规范开发，不安装第三方内核扩展（KEXT），也无需用户关闭系统安全保护。',
+    aEn: 'No. Our system utilities rely strictly on official user-space frameworks such as Apple FSKit and App Sandbox—no third-party KEXTs and no disabling SIP.'
+  },
+  {
+    q: '运动健康、AI 对话与本地文档数据会上传到服务器吗？',
     qEn: 'Is my motion, health, AI, or document data uploaded to the cloud?',
-    a: '不会。糖葫芦Dance 的腕部 CoreMotion 与 HealthKit 数据仅在本地设备处理，不上传至内容服务；糖葫芦修仙的 GGUF 大模型、糖葫芦截屏的 Apple Vision OCR、糖葫芦墨记文档均 100% 在本地运行与存储，所有产品均未接入广告追踪 SDK。',
-    aEn: 'No. THLDance keeps wrist motion and HealthKit metrics local; THLCultivate LLM, THLShot Vision OCR, and THLMoji documents all run strictly on-device with zero ad tracking SDKs.'
+    a: '不会。可穿戴动作与 HealthKit 指标、端侧大模型推理以及 Vision OCR 文本识别均在设备本地处理与存储，所有原生应用均未接入第三方广告追踪 SDK。具体权限边界也可在各应用隐私政策页查阅。',
+    aEn: 'No. Wearable motion and HealthKit metrics, offline AI inference, and Vision OCR run strictly on-device with zero third-party ad tracking SDKs. Full details are documented on each app’s privacy page.'
   },
   {
-    q: '没有 Apple TV 可以使用 糖葫芦Dance 吗？是否收费？',
-    qEn: 'Can I use THLDance without an Apple TV, and is it free?',
-    a: '可以且免费。V1.2.1 云端发布的纯动漫舞曲与节奏有氧拳击课程全部免费开放并持续上新；除了 Apple TV 与 Android TV 客厅大屏外，还支持使用 iPhone + Apple Watch 随时随地本机独立开练。',
-    aEn: 'Yes, and it is free. All cloud-updated anime dance tracks and rhythm boxing sessions in V1.2.1 are free. You can train standalone on iPhone + Apple Watch or cast to Apple TV / Android TV.'
-  },
-  {
-    q: 'TestFlight 公开测试与内测申请表单有什么区别？',
-    qEn: 'What is the difference between open TestFlight links and the request form?',
-    a: '糖葫芦Dance、糖葫芦浏览器与 THLNTFS 目前开放免审 TestFlight 公测链接，在产品详情页即可一键加入；其余 App Store 付费买断或内测应用可通过“申请 TestFlight 内测”页面提交订单凭证，审核后发送邀请邮件。',
-    aEn: 'THLDance, THLBrowser, and THLNTFS offer direct public TestFlight join links on their product pages. Paid App Store apps accept order-verified TestFlight requests via the beta application form.'
+    q: '如何体验公测版本或申请 TestFlight 内测资格？',
+    qEn: 'How can I join public betas or apply for TestFlight access?',
+    a: '开放公测的应用可在各自详情页及 TestFlight 申请页面直接免审加入；已购或内测期应用可通过“内测申请”页面提交购买订单凭证，审核通过后系统将发送邀请邮件。',
+    aEn: 'Apps with open betas provide direct join links on their detail pages and the TestFlight page. Verified buyers can submit an order receipt on the TestFlight page for an email invite.'
   }
 ];
-
-const filterTabs = [
-  { key: 'all', label: '全部生态', labelEn: 'All Apps' },
-  { key: 'tvos', label: 'Apple TV 大屏', labelEn: 'Apple TV' },
-  { key: 'macos', label: 'Mac 生产力', labelEn: 'Mac Productivity' },
-  { key: 'watch', label: '穿戴与健康', labelEn: 'Watch & Health' },
-  { key: 'connect', label: '跨端互联', labelEn: 'Cross-Device' }
-];
-
-const getTabCount = (key) => {
-  if (key === 'all') return products.length;
-  return products.filter(p => p.categories && p.categories.includes(key)).length;
-};
-
-const setCategory = (key) => {
-  currentCategory.value = key;
-  nextTick(() => {
-    // 重新对新出现的 DOM 元素绑定 IntersectionObserver
-    if (observer) {
-      document.querySelectorAll('.reveal:not(.active)').forEach(el => observer.observe(el));
-    }
-  });
-};
-
-const filteredProducts = computed(() => {
-  if (currentCategory.value === 'all') {
-    return products;
-  }
-  return products.filter(p => p.categories && p.categories.includes(currentCategory.value));
-});
 
 let observer;
 
@@ -896,16 +651,16 @@ onUnmounted(() => {
   background: rgba(255, 230, 200, 0.08);
 }
 
-/* Products Grid */
-.products-grid {
+/* Focus Directions Grid */
+.directions-section {
   width: 100%;
   max-width: var(--container-max-width);
-  padding: 3rem 5% 7rem;
+  padding: 2rem 5% 6.5rem;
 }
 
 .section-header {
   text-align: center;
-  margin-bottom: 4.5rem;
+  margin-bottom: 4rem;
 }
 
 .section-eyebrow {
@@ -925,295 +680,88 @@ onUnmounted(() => {
 .section-header p {
   color: var(--text-secondary);
   font-size: 1.15rem;
-  max-width: 600px;
+  max-width: 680px;
   margin: 0 auto;
+  line-height: 1.75;
 }
 
-/* Category Tabs */
-.category-tabs {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 2.5rem;
-  flex-wrap: wrap;
-}
-
-.tab-btn {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 230, 200, 0.08);
-  color: var(--text-secondary);
-  padding: 0.55rem 1.2rem;
-  border-radius: 100px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: var(--transition-base);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  backdrop-filter: blur(12px);
-}
-
-.tab-count {
-  font-size: 0.75rem;
-  padding: 0.1rem 0.45rem;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-muted);
-}
-
-.tab-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: white;
-  border-color: rgba(255, 230, 200, 0.18);
-}
-
-.tab-btn.active {
-  background: var(--accent-gradient);
-  color: white;
-  border-color: transparent;
-  box-shadow: 0 4px 16px rgba(255, 78, 80, 0.3);
-}
-
-.tab-btn.active .tab-count {
-  background: rgba(255, 255, 255, 0.25);
-  color: white;
-}
-
-.grid-container {
+.directions-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
-.product-card {
-  overflow: hidden;
+.direction-card {
+  padding: 2.5rem 2.2rem;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(32, 28, 26, 0.55), rgba(18, 15, 14, 0.72));
+  border: 1px solid rgba(255, 230, 200, 0.09);
   display: flex;
   flex-direction: column;
-  height: 100%;
-  position: relative;
-  border-radius: 28px;
+  gap: 0.9rem;
   transition: var(--transition-slow);
+  text-decoration: none;
 }
 
-.card-image {
-  height: 270px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
+.direction-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(249, 115, 22, 0.42);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48);
 }
 
-.product-badge-flag {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  background: rgba(0, 0, 0, 0.65);
-  border: 1px solid rgba(255, 230, 200, 0.2);
-  color: #ffedd5;
+.direction-badge {
+  align-self: flex-start;
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.25rem 0.7rem;
-  border-radius: 100px;
-  backdrop-filter: blur(10px);
-  letter-spacing: 0.05em;
-  z-index: 4;
-}
-
-.hero-image {
-  width: 135px;
-  height: 135px;
-  border-radius: 30px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-  transition: var(--transition-slow);
-  object-fit: cover;
-}
-
-.product-card:hover .hero-image {
-  transform: scale(1.08) translateY(-4px) rotate(2deg);
-}
-
-.bg-gradient-blue { background: radial-gradient(circle at 50% 50%, #ff5e62 0%, #3a1c1c 65%, #0d0b0a 100%); }
-.bg-gradient-purple { background: radial-gradient(circle at 50% 50%, #7c3aed 0%, #311042 60%, #0d0b0a 100%); }
-.bg-gradient-orange { background: radial-gradient(circle at 50% 50%, #ea580c 0%, #431407 60%, #0d0b0a 100%); }
-.bg-gradient-green { background: radial-gradient(circle at 50% 50%, #16a34a 0%, #062f1e 60%, #0d0b0a 100%); }
-.bg-gradient-cyan { background: radial-gradient(circle at 50% 50%, #a855f7 0%, #3b0764 65%, #0d0b0a 100%); }
-.bg-gradient-indigo { background: radial-gradient(circle at 50% 50%, #f59e0b 0%, #3e2504 65%, #0d0b0a 100%); }
-.bg-gradient-teal { background: radial-gradient(circle at 50% 50%, #06b6d4 0%, #083344 65%, #0d0b0a 100%); }
-.bg-gradient-pink { background: radial-gradient(circle at 50% 50%, #ec4899 0%, #4c1d95 65%, #0d0b0a 100%); }
-.bg-gradient-markdown { background: radial-gradient(circle at 50% 50%, #8b5cf6 0%, #2e1065 65%, #0d0b0a 100%); }
-.bg-gradient-shot { background: radial-gradient(circle at 50% 50%, #0284c7 0%, #0c4a6e 65%, #0d0b0a 100%); }
-.bg-gradient-ntfs { background: radial-gradient(circle at 50% 50%, #2563eb 0%, #172554 65%, #0d0b0a 100%); }
-.bg-gradient-dance {
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 70% 25%, rgba(53, 241, 210, 0.34), transparent 28%),
-    radial-gradient(circle at 42% 60%, #7c3aed 0%, #3b0b5c 46%, #0d0716 78%);
-}
-
-.dance-product-card {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  border-color: rgba(139, 92, 246, 0.35);
-  box-shadow: 0 24px 60px rgba(59, 11, 92, 0.25);
-}
-
-.dance-product-card .card-image { min-height: 400px; }
-.dance-product-card .hero-image {
-  position: relative;
-  z-index: 2;
-  width: 190px;
-  height: 190px;
-  border-radius: 50px;
-  box-shadow: 0 30px 80px rgba(20, 3, 35, 0.68), 0 0 50px rgba(255, 63, 127, 0.25);
-}
-
-.dance-product-card .card-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: linear-gradient(135deg, rgba(30, 12, 43, 0.92), rgba(15, 10, 22, 0.98));
-}
-
-.dance-product-card .card-content h3 {
-  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-  color: transparent;
-  background: linear-gradient(120deg, #ffffff, #d9c5ff 44%, #ff5c95);
-  background-clip: text;
-  -webkit-background-clip: text;
-}
-
-.dance-product-card .view-details { color: #35f1d2; }
-.dance-card-orbit {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border: 1px solid rgba(53, 241, 210, 0.42);
-  border-radius: 50%;
-  box-shadow: inset 0 0 55px rgba(139, 92, 246, 0.15);
-  animation: home-dance-orbit 14s linear infinite;
-}
-
-.dance-card-orbit::after {
-  content: '';
-  position: absolute;
-  top: 24px;
-  left: 58px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #35f1d2;
-  box-shadow: 0 0 16px #35f1d2;
-}
-
-.dance-card-label {
-  position: absolute;
-  z-index: 3;
-  bottom: 24px;
-  left: 28px;
-  color: #bafef1;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-@keyframes home-dance-orbit { to { transform: rotate(360deg); } }
-
-.card-content {
-  padding: 2.8rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.platform-row {
-  display: flex;
-  gap: 0.4rem;
-  margin-bottom: 0.85rem;
-  flex-wrap: wrap;
-}
-
-.platform-pill {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.2rem 0.6rem;
-  border-radius: 100px;
-  background: rgba(255, 230, 200, 0.06);
-  border: 1px solid rgba(255, 230, 200, 0.1);
-  color: var(--accent-cyan);
-}
-
-.card-content h3 {
-  font-size: 2.1rem;
-  margin-bottom: 0.8rem;
-  letter-spacing: -0.02em;
-}
-
-.card-content p {
-  color: var(--text-secondary);
-  margin-bottom: 1.5rem;
-  line-height: 1.75;
-  font-size: 1rem;
-}
-
-.tags-container {
-  display: flex;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-  margin-bottom: 2rem;
-}
-
-.feature-tag {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.03);
-  padding: 0.2rem 0.55rem;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.card-footer-action {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-}
-
-.access-pill {
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 0.28rem 0.72rem;
+  letter-spacing: 0.1em;
+  padding: 0.28rem 0.75rem;
   border-radius: 100px;
   background: rgba(249, 115, 22, 0.12);
   border: 1px solid rgba(249, 115, 22, 0.28);
   color: #fed7aa;
 }
 
-.view-details {
+.direction-card h3 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.direction-card p {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  margin: 0;
+  flex: 1;
+}
+
+.direction-link {
+  margin-top: 0.6rem;
   color: var(--accent-blue);
   font-weight: 600;
   font-size: 0.95rem;
-  transition: var(--transition-base);
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  transition: var(--transition-base);
 }
 
 .arrow-icon {
   transition: transform 0.25s ease;
 }
 
-.product-card:hover .view-details {
+.direction-card:hover .direction-link {
   color: white;
 }
 
-.product-card:hover .arrow-icon {
+.direction-card:hover .arrow-icon {
   transform: translateX(5px);
+}
+
+.directions-cta {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
 }
 
 /* Features Section */
@@ -1462,11 +1010,7 @@ onUnmounted(() => {
 }
 
 @media (max-width: 1024px) {
-  .grid-container {
-    grid-template-columns: 1fr;
-  }
-  .dance-product-card {
-    grid-column: auto;
+  .directions-grid {
     grid-template-columns: 1fr;
   }
   .stats-section {
@@ -1509,8 +1053,8 @@ onUnmounted(() => {
     padding: 1rem;
   }
   
-  .products-grid {
-    padding: 3rem 1.5rem 4rem;
+  .directions-section {
+    padding: 2rem 1.5rem 4rem;
   }
   .section-header h2 {
     font-size: 2.2rem;
@@ -1518,30 +1062,8 @@ onUnmounted(() => {
   .section-header p {
     font-size: 0.98rem;
   }
-  .category-tabs {
-    gap: 0.4rem;
-  }
-  .tab-btn {
-    font-size: 0.8rem;
-    padding: 0.45rem 0.9rem;
-  }
-  
-  .card-image {
-    height: 190px;
-  }
-  .dance-product-card .card-image { min-height: 270px; }
-  .dance-product-card .hero-image { width: 130px; height: 130px; border-radius: 36px; }
-  .dance-card-orbit { width: 220px; height: 220px; }
-  .hero-image {
-    width: 100px;
-    height: 100px;
-    border-radius: 22px;
-  }
-  .card-content {
+  .direction-card {
     padding: 1.8rem 1.5rem;
-  }
-  .card-content h3 {
-    font-size: 1.6rem;
   }
   
   .features-section {
@@ -1566,6 +1088,6 @@ onUnmounted(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dance-card-orbit, .ambience-orb, .badge-pulse-dot { animation: none; }
+  .ambience-orb, .badge-pulse-dot { animation: none; }
 }
 </style>

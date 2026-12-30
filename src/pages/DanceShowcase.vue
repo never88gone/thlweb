@@ -7,9 +7,9 @@
       <div class="dance-grid" aria-hidden="true"></div>
 
       <div class="hero-copy dance-reveal">
-        <router-link to="/" class="back-link">
+        <router-link to="/apps" class="back-link">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7" /></svg>
-          {{ pick('返回产品矩阵', 'Back to Products') }}
+          {{ pick('返回应用中心', 'Back to Apps') }}
         </router-link>
         <p class="dance-eyebrow"><span>THL PRODUCT · V1.2.1</span> LIVING ROOM DANCE &amp; BOXING</p>
         <h1 v-if="!isEn">把客厅，<br><em>变成舞池与拳击擂台。</em></h1>

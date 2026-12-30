@@ -8,6 +8,15 @@ const routes = [
     component: Home
   },
   {
+    path: '/apps',
+    name: 'Apps',
+    component: () => import('../pages/Apps.vue')
+  },
+  {
+    path: '/products',
+    redirect: '/apps'
+  },
+  {
     path: '/app/thl-dance',
     name: 'DanceShowcase',
     component: () => import('../pages/DanceShowcase.vue')

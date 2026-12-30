@@ -31,10 +31,14 @@ const app = await source('src/App.vue')
 assert.ok(app.includes('to="/app/thl-ntfs"'), 'footer is missing the THLNTFS app link')
 assert.ok(app.includes('to="/privacy/thl-ntfs"'), 'footer is missing the THLNTFS privacy link')
 
-// 3. 验证首页产品配置
+// 3. 验证首页与产品目录配置
 const home = await source('src/pages/Home.vue')
-assert.ok(home.includes("'thl-ntfs'"), 'Home.vue is missing thl-ntfs product')
-assert.ok(home.includes('bg-gradient-ntfs'), 'Home.vue is missing bg-gradient-ntfs')
+assert.ok(home.includes('/apps'), 'Home.vue must link to /apps directory')
+assert.ok(!home.includes("'thl-ntfs'"), 'Home.vue should not hardcode specific app listings')
+
+const catalog = await source('src/data/products.js')
+assert.ok(catalog.includes("'thl-ntfs'"), 'products.js is missing thl-ntfs product')
+assert.ok(catalog.includes('bg-gradient-ntfs'), 'products.js is missing bg-gradient-ntfs')
 
 // 4. 验证 AppDetail.vue
 const appDetail = await source('src/pages/AppDetail.vue')

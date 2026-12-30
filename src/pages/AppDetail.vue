@@ -19,7 +19,7 @@
         <div class="nav-breadcrumbs reveal">
           <router-link to="/" class="breadcrumb-item">{{ pick('首页', 'Home') }}</router-link>
           <span class="breadcrumb-sep">/</span>
-          <router-link to="/#products" class="breadcrumb-item">{{ pick('产品矩阵', 'Products') }}</router-link>
+          <router-link to="/apps" class="breadcrumb-item">{{ pick('应用介绍', 'Apps') }}</router-link>
           <span class="breadcrumb-sep">/</span>
           <span class="breadcrumb-current">{{ isEn ? currentApp.app_name_en : currentApp.app_name }}</span>
         </div>

@@ -13,15 +13,8 @@
         </router-link>
 
         <div class="nav-links">
-          <router-link to="/" class="nav-item">{{ pick('产品矩阵', 'Products') }}</router-link>
-          <router-link to="/app/thl-dance" class="nav-item highlight-dance">
-            <span>{{ pick('糖葫芦Dance', 'THLDance') }}</span>
-            <span class="hot-badge">NEW</span>
-          </router-link>
-          <router-link to="/app/thl-shot" class="nav-item highlight-shot">
-            <span>{{ pick('糖葫芦截屏', 'THLShot') }}</span>
-            <span class="plat-badge">macOS</span>
-          </router-link>
+          <router-link to="/" class="nav-item">{{ pick('首页', 'Home') }}</router-link>
+          <router-link to="/apps" class="nav-item">{{ pick('应用介绍', 'Apps') }}</router-link>
           <router-link to="/testflight" class="nav-link-tf btn-nav-cta">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
             <span>{{ pick('内测申请', 'TestFlight') }}</span>
@@ -150,9 +143,9 @@
         </div>
 
         <div class="footer-links">
-          <!-- 产品列表 -->
+          <!-- 产品详情入口 -->
           <div class="link-group">
-            <h4>{{ pick('产品矩阵', 'Products') }}</h4>
+            <h4>{{ pick('应用详情', 'Applications') }}</h4>
             <div class="product-link-columns">
               <div class="col">
                 <router-link to="/app/thl-dance" class="link-featured">
