@@ -244,6 +244,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useI18n } from './i18n';
+import { installOutboundTracking } from './utils/analytics';
 import mingyanLogo from './assets/brand/mingyan-logo.svg';
 import thlLogo from './assets/brand/thl-logo.svg';
 
@@ -297,10 +298,13 @@ watch(isEn, () => {
   updateDefaultTitle();
 });
 
+let removeOutboundTracking = null;
+
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true });
   document.addEventListener('click', handleDocumentClick);
   document.addEventListener('keydown', handleKeyDown);
+  removeOutboundTracking = installOutboundTracking();
   updateDefaultTitle();
 });
 
@@ -308,6 +312,7 @@ onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
   document.removeEventListener('click', handleDocumentClick);
   document.removeEventListener('keydown', handleKeyDown);
+  if (removeOutboundTracking) removeOutboundTracking();
 });
 </script>
 

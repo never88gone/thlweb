@@ -26,4 +26,6 @@ bucket_name = "thlweb-screenshots"
 
 # 环境变量（在 Cloudflare Dashboard 中配置，不要写在此文件）
 # VITE_APP_PLATFORM = cloudflare   ← 在 Dashboard: Settings > Environment variables
+# VITE_CF_BEACON_TOKEN = <token>   ← 可选：Cloudflare Web Analytics 站点 Token（免 Cookie 访问统计）
+# VITE_ANALYTICS_ENDPOINT = <url>  ← 可选：外链转化点击接收端点（sendBeacon JSON）
 # R2_PUBLIC_URL = https://your-r2-domain.com  ← R2 公开访问域名
