@@ -102,16 +102,16 @@
       </div>
     </div>
 
-    <!-- 2. 实机三端同屏宣传视频专区 -->
+    <!-- 2. 官方产品宣传片专区 -->
     <section id="dance-video" class="dance-section dance-shell">
       <div class="section-heading dance-reveal">
-        <p class="dance-eyebrow"><span>PROMO VIDEO</span> {{ pick('实机演示', 'LIVE DEMO') }}</p>
-        <h2 v-if="!isEn">三端同屏，<br>真实流程一览。</h2>
-        <h2 v-else>Three Screens in Sync.<br>Real Uncut Gameplay.</h2>
+        <p class="dance-eyebrow"><span>PROMO VIDEO</span> {{ pick('产品宣传片', 'PROMO FILM') }}</p>
+        <h2 v-if="!isEn">不用买外设，<br>客厅一秒变舞池。</h2>
+        <h2 v-else>No Extra Hardware.<br>Your Living Room Stage.</h2>
         <p>
           {{ pick(
-            '全程同一次会话实机录制：从 Apple TV 空曲库冷启动点播、四核心资产高速下载校验入库，到安全佩戴确认、时钟毫秒级同步倒计时，再到 31 秒沉浸舞蹈与最终战报结算——无需想象，亲眼见证客厅舞蹈的流畅体验。',
-            'Recorded in a single continuous live session: from cold-start song selection on Apple TV and verified asset downloads, to safety confirmation, millisecond clock sync, 31-second motion gameplay, and full post-round reporting.'
+            '30 秒直观了解 糖葫芦Dance 的完整魅力：手机 + Apple Watch 本机独立开练，立体双轨有氧拳击识别四拳法，纯动漫舞曲大屏柔光跟跳，云端免费曲库持续上新，以及纯本地运动热力图打卡日历。',
+            'See THLDance in 30 seconds: solo workouts on iPhone + Apple Watch, stereo dual-lane cardio boxing with 4-punch detection, anime dance on TV with ambient glow, a continuously updated free cloud catalog, and 100% local workout heatmaps.'
           ) }}
         </p>
       </div>
@@ -125,7 +125,7 @@
               controls
               playsinline
               preload="metadata"
-              :poster="tvosDancing"
+              :poster="tvosBoxing"
             >
               <source :src="promoVideoUrl" type="video/mp4" />
               {{ pick('您的浏览器不支持 HTML5 视频播放。', 'Your browser does not support HTML5 video playback.') }}
@@ -231,9 +231,9 @@
             <div class="companion-body">
               <!-- 双设备同屏组合：左边 iPhone，右边 Watch，绝不变形 -->
               <div class="dual-devices-stage">
-                <!-- iPhone / iPad 拟物模型 -->
+                <!-- iPhone 拟物模型 -->
                 <div class="phone-mockup-wrap">
-                  <div class="phone-frame" :class="{ 'is-tablet': currentCompanionTab === 'ipad' }">
+                  <div class="phone-frame">
                     <div class="phone-notch" aria-hidden="true"></div>
                     <div class="phone-screen">
                       <transition name="fade-screen" mode="out-in">
@@ -458,10 +458,9 @@ import tvosBoxing from '../assets/dance/tvos-boxing.png'
 import tvosSettlement from '../assets/dance/tvos-settlement.png'
 import tvosDownloading from '../assets/dance/tvos-downloading.png'
 
-// iOS & iPadOS 截图
-import ipadWorkbench from '../assets/dance/ipad-workbench.png'
+// iOS 最新实机截图
+import iphoneRemoteLatest from '../assets/dance/iphone-remote-latest.png'
 import iphoneStoreLatest from '../assets/dance/iphone-store-latest.png'
-import iphoneDetailLatest from '../assets/dance/iphone-detail-latest.png'
 import iphoneSettingsLatest from '../assets/dance/iphone-settings-latest.png'
 import iphoneHome from '../assets/dance/iphone-home.png'
 import iphoneBoxing from '../assets/dance/iphone-boxing.png'
@@ -541,19 +540,19 @@ const signalItemsEn = [
 
 // 宣传视频 5 大核心节点
 const videoFlowSteps = [
-  { step: '01', title: '手机浏览点播', desc: 'iPhone 曲库详情选歌，一键投屏点播' },
-  { step: '02', title: '电视极速入库', desc: 'Apple TV 现场下载四资产并完整性校验' },
-  { step: '03', title: '腕上安全准备', desc: '时钟毫秒同步与安全佩戴确认' },
-  { step: '04', title: '沉浸跳舞判定', desc: '竖屏大屏柔光渲染，实时手腕判定' },
-  { step: '05', title: '完整战报结算', desc: '得分、命中率与最高 Combo 全局汇总' }
+  { step: '01', title: '手机+表直接开练', desc: '无需体感配件，30秒客厅变舞台' },
+  { step: '02', title: '双轨有氧拳击', desc: '端侧毫秒识别刺直摆勾四大拳法' },
+  { step: '03', title: '纯动漫舞曲跟跳', desc: 'Apple TV & Android TV 柔光无黑边' },
+  { step: '04', title: '免费云端曲库', desc: '持续上新全免费，适配折叠外屏' },
+  { step: '05', title: '本地热力图战报', desc: '健康数据不上云，SS 战报一目了然' }
 ]
 
 const videoFlowStepsEn = [
-  { step: '01', title: 'Pick on iPhone', desc: 'Browse tracks and cast to TV in one tap' },
-  { step: '02', title: 'Verified TV Download', desc: 'Apple TV pulls and verifies 4 core assets' },
-  { step: '03', title: 'Wrist Safety Ready', desc: 'Millisecond clock sync & strap check' },
-  { step: '04', title: 'Immersive Motion Play', desc: 'Ambient glow stage + real-time wrist tracking' },
-  { step: '05', title: 'Full Score Report', desc: 'Total score, hit accuracy, and max combo' }
+  { step: '01', title: 'Zero Extra Gear', desc: 'Play anytime with iPhone + Apple Watch' },
+  { step: '02', title: 'Dual-Lane Boxing', desc: 'Local Jab, Straight, Hook & Uppercut tracking' },
+  { step: '03', title: 'Anime Stage Dance', desc: 'TV ambient glow framing with wrist guidance' },
+  { step: '04', title: 'Free Cloud Catalog', desc: 'Updated regularly across Phone, Duo & TV' },
+  { step: '05', title: 'Local Stats Heatmap', desc: 'Streaks, calories & SS report kept strictly on-device' }
 ]
 
 // 电视交互展台 6 大阶段
@@ -577,7 +576,7 @@ const companionPhoneTabs = [
   { id: 'store', label: '精选曲库', labelEn: 'Catalog' },
   { id: 'boxing', label: '本机拳击', labelEn: 'Solo Boxing' },
   { id: 'stats', label: '统计热力图', labelEn: 'Stats Heatmap' },
-  { id: 'ipad', label: 'iPad 双栏', labelEn: 'iPad Split' },
+  { id: 'remote', label: '遥控自检', labelEn: 'Watch Check' },
   { id: 'duo', label: 'Duo 外屏', labelEn: 'Duo Outer' },
   { id: 'story', label: '能量故事', labelEn: 'Story Intro' },
   { id: 'settings', label: '偏好设置', labelEn: 'Settings' },
@@ -615,15 +614,15 @@ const companionMap = {
     desc: '自动统计活跃天数、连续打卡 Streak、累计锻炼时长、卡路里与估算减脂克数，并通过月度颜色热力图记录每一次暴汗坚持。数据全存本地，绝不上云。',
     descEn: 'Track active days, streak, total time, calories, and estimated fat loss on a monthly heatmap calendar—stored strictly on-device.'
   },
-  ipad: {
-    image: ipadWorkbench,
-    alt: 'iPadOS 与折叠大屏双栏沉浸工作台',
-    tabTitle: 'iPad 双栏',
-    tabTitleEn: 'iPad Split View',
-    title: 'iPadOS 展开态大屏双栏工作台',
-    titleEn: 'iPadOS & Foldable Split-View Workbench',
-    desc: '深度适配 iPad 与折叠大屏展开态：左侧浏览完整曲目列表，右侧大图呈现有氧拳击或舞蹈卡点、卡路里消耗与本机/TV 一键开练操作。',
-    descEn: 'Built for large displays: browse the full track list on the left while previewing beat counts, calories, and solo or TV launch options on the right.'
+  remote: {
+    image: iphoneRemoteLatest,
+    alt: 'iPhone 遥控器与 Apple Watch 动作自检波形',
+    tabTitle: '遥控自检',
+    tabTitleEn: 'Watch Check & Remote',
+    title: 'Watch 挥腕自检与电视实时遥控',
+    titleEn: 'Watch Motion Self-Check & TV Control',
+    desc: '在 iPhone 端实时观测手表采样频率与 0.00g 挥腕能量条，一键完成测试播报、大屏播放暂停与重新开练切换。',
+    descEn: 'Monitor real-time Watch telemetry and wrist impulse bars right on iPhone while controlling playback, pause, and restarts seamlessly.'
   },
   duo: {
     image: iphoneDuoOuter,
@@ -644,16 +643,6 @@ const companionMap = {
     titleEn: '4-Page Story Onboarding & Energy Lamp',
     desc: '首次启动即通过 4 页精美动漫故事引导点亮糖葫芦能量灯，开启你的客厅与腕间律动挑战之旅。',
     descEn: 'A 4-page illustrated prologue introduces the Tanghulu Energy Lamp challenge on first launch.'
-  },
-  detail: {
-    image: iphoneDetailLatest,
-    alt: 'iPhone 舞曲与拳击详情',
-    tabTitle: '单曲详情',
-    tabTitleEn: 'Track Detail',
-    title: '单曲详情与本机开练',
-    titleEn: 'Track Breakdown & Solo Play',
-    desc: '查看节拍卡点解析、动作点数与热量消耗预估，一键开启「iPhone 本机独立开练」或「投屏至 Apple TV」。',
-    descEn: 'Inspect difficulty stars, beat counts, and calorie estimates—then launch straight on iPhone or cast to TV.'
   },
   settings: {
     image: iphoneSettingsLatest,
