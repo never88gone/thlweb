@@ -32,10 +32,11 @@ const PRODUCT_DOWNLOAD_URLS = {
   'thl-haw': 'https://testflight.apple.com/join/rkvvdp7J',
   'thl-dance': 'https://testflight.apple.com/join/EvqUqfgC',
   'thl-ntfs': 'https://testflight.apple.com/join/M4m7u1uJ',
-  'thl-browser': 'https://testflight.apple.com/join/WpRhUUyp'
+  'thl-browser': 'https://testflight.apple.com/join/WpRhUUyp',
+  'thl-webplayer': 'https://testflight.apple.com/join/4hp3Nz9Z'
 }
 
-const PRIORITY_HIGH = new Set(['thl-haw', 'thl-dance', 'thl-ntfs', 'thl-shot'])
+const PRIORITY_HIGH = new Set(['thl-haw', 'thl-dance', 'thl-ntfs', 'thl-shot', 'thl-webplayer', 'thl-player'])
 
 async function loadProducts() {
   const source = await readFile(path.join(root, 'src/data/products.js'), 'utf8')
@@ -230,7 +231,7 @@ async function main() {
             alternateName: product.nameEn,
             description: product.desc,
             operatingSystem: platformsText,
-            applicationCategory: 'MultimediaApplication',
+            applicationCategory: product.id === 'thl-player' ? 'DeveloperApplication' : 'MultimediaApplication',
             url: `${SITE.origin}${appPath}`,
             downloadUrl,
             publisher: {

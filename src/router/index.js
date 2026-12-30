@@ -77,6 +77,38 @@ const routes = [
     path: '/thl-ntfs/privacy',
     redirect: '/privacy/thl-ntfs'
   },
+  {
+    path: '/thlwebplayer',
+    redirect: '/app/thl-webplayer'
+  },
+  {
+    path: '/thlreel',
+    redirect: '/app/thl-webplayer'
+  },
+  {
+    path: '/reel',
+    redirect: '/app/thl-webplayer'
+  },
+  {
+    path: '/thlwebplayer/privacy',
+    redirect: '/privacy/thl-webplayer'
+  },
+  {
+    path: '/thl-webplayer/privacy',
+    redirect: '/privacy/thl-webplayer'
+  },
+  {
+    path: '/thlplayer',
+    redirect: '/app/thl-player'
+  },
+  {
+    path: '/thlplayer/privacy',
+    redirect: '/privacy/thl-player'
+  },
+  {
+    path: '/thl-player/privacy',
+    redirect: '/privacy/thl-player'
+  },
   ...(import.meta.env.VITE_APP_PLATFORM === 'aliyun' ? [] : [
     {
       path: '/thlhaw',

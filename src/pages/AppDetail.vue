@@ -89,6 +89,8 @@
         <RemoteReadme v-if="$route.params.appid === 'thl-remote'" />
         <ShotReadme v-if="$route.params.appid === 'thl-shot'" />
         <NtfsReadme v-if="$route.params.appid === 'thl-ntfs'" />
+        <WebPlayerReadme v-if="$route.params.appid === 'thl-webplayer'" />
+        <ThlPlayerReadme v-if="$route.params.appid === 'thl-player'" />
         <HawReadme v-if="!isAliyun && $route.params.appid === 'thl-haw' && HawReadme" />
       </div>
     </div>
@@ -111,6 +113,8 @@ import DytvReadme from '../components/DytvReadme.vue'
 import RemoteReadme from '../components/RemoteReadme.vue'
 import ShotReadme from '../components/ShotReadme.vue'
 import NtfsReadme from '../components/NtfsReadme.vue'
+import WebPlayerReadme from '../components/WebPlayerReadme.vue'
+import ThlPlayerReadme from '../components/ThlPlayerReadme.vue'
 
 const isAliyun = import.meta.env.VITE_APP_PLATFORM === 'aliyun'
 const HawReadme = !isAliyun ? defineAsyncComponent(() => import('../components/HawReadme.vue')) : null
@@ -287,6 +291,30 @@ const APP_META = {
       { title: '真实硬件参数与 I/O 监控', titleEn: 'Real IOKit Hardware Telemetry', detail: '基于 IOKit 与 DiskArbitration 展示真实 MBR/GPT 分区图谱、实时读写速度与物理存储设备参数。', detailEn: 'Reads authentic MBR/GPT partition layouts and live block I/O throughput directly via IOKit and DiskArbitration.', iconPath: ICON_PLAY },
       { title: '沙盒合规的磁盘管理', titleEn: 'Sandboxed Disk Management', detail: '通过系统 NSOpenPanel 目录授权安全修改卷标与 Spotlight 控制文件，一键定位访达、推出或联动系统磁盘工具。', detailEn: 'Uses NSOpenPanel user consent for volume label edits and Spotlight controls, with Finder reveal and Disk Utility integration.', iconPath: ICON_UI }
     ]
+  },
+  'thl-webplayer': {
+    name: '糖葫芦 Reel',
+    nameEn: 'THL Reel (THL Web Player)',
+    desc: '无需自建后端的跨端私人影视库播放器（v1.0.1），覆盖 Apple TV、iOS / iPadOS、Android Phone / Pad 与 Android TV。整合 SMB/WebDAV/Emby/Jellyfin/网盘挂载、刮削海报墙、IPTV/EPG、实时弹幕与全平台画中画。',
+    descEn: 'Local-first private cinema player (v1.0.1) across Apple TV, iOS/iPadOS, Android Phone/Pad, and Android TV. Combines SMB/WebDAV/Emby/Jellyfin/cloud drives, poster walls, IPTV/EPG, live danmaku, and native PiP.',
+    features: [
+      { title: 'Bonjour 发现与扫码填 SMB', titleEn: 'LAN Discovery & QR SMB Setup', detail: '原生 libsmb2 支持 SMB v2/v3，自动探测局域网共享与 WebDAV 端口；支持同 Wi-Fi 手机扫码网页提交复杂账号密码。', detailEn: 'Native libsmb2 (SMB v2/v3) with Bonjour and port probing; scan a QR code on your phone to submit credentials straight to TV.', iconPath: ICON_WIFI },
+      { title: '自研 THLPlayer 硬解内核', titleEn: 'THLPlayer Hardware Engine', detail: 'Apple 端支持 VideoToolbox 硬件加速、HDR10/杜比视界与音频原码直通、边下边播缓冲及直链试播诊断；Android 端兼容 MPV。', detailEn: 'Apple builds use THLPlayer for VideoToolbox decode, HDR10/Dolby Vision and audio passthrough, progressive cache, and diagnostics.', iconPath: ICON_PLAY },
+      { title: '多源刮削与开放 JSON 订阅', titleEn: 'Multi-Source Scraping & Open JSON', detail: '支持 TMDB / 豆瓣 / NFO 自动刮削与外部 .js 刮削脚本，以及开放 JSON 订阅源和实时多线路测速优先排序。', detailEn: 'Supports TMDB, Douban, NFO, and external .js scrapers plus open JSON feed subscriptions with live multi-line speed sorting.', iconPath: ICON_DB },
+      { title: '全平台画中画与隐私锁', titleEn: 'Native PiP & Privacy Space', detail: '支持 iOS/iPadOS/macOS/Android 原生与自动画中画、本地目录数据源、XML/VTT/ASS/SRT 外置字幕与隐私空间锁。', detailEn: 'Native and auto-PiP, persistent local folder sources, XML/VTT/ASS/SRT subtitles, and a local privacy space lock.', iconPath: ICON_UI }
+    ]
+  },
+  'thl-player': {
+    name: 'THLPlayer',
+    nameEn: 'THLPlayer Media Engine',
+    desc: '基于 FFmpeg 9.0.2 的跨平台工业级音视频播放内核 SDK（v0.0.1），提供 Apple Metal/VideoToolbox 零拷贝渲染、Android MediaCodec 原生库、Flutter 纯控制层插件与 Windows D3D11 桥接。',
+    descEn: 'Industrial-grade media playback engine SDK (v0.0.1) based on FFmpeg 9.0.2 with Metal/VideoToolbox zero-copy rendering on Apple, MediaCodec on Android, a pure-Flutter plugin, and Windows D3D11 bridge.',
+    features: [
+      { title: 'HDR / 杜比视界零拷贝管线', titleEn: 'HDR / Dolby Vision Zero-Copy', detail: 'VideoToolbox 与自定义 Metal 着色器协同，完整支持 HDR10、HLG、HDR10+、Dolby Vision（P5/8.1/8.4/7）与帧级精确跳转。', detailEn: 'Custom Metal shaders pair with VideoToolbox for HDR10, HLG, HDR10+, Dolby Vision (P5/8.1/8.4/7), and frame-accurate seeking.', iconPath: ICON_PLAY },
+      { title: '全能 libass 与内嵌字体', titleEn: 'libass & Embedded MKV Fonts', detail: '支持 SRT/WebVTT/ASS/PGS/VobSub/DVB/CEA-608 字幕与 512 路外挂轨，支持 MKV 内嵌字体自动提取并注册 CoreText。', detailEn: 'Renders SRT, WebVTT, ASS, PGS, VobSub, DVB, and CEA-608 captions with MKV embedded font extraction via CoreText.', iconPath: ICON_UI },
+      { title: '副音轨同步与低延迟直播', titleEn: 'Dual-URL Audio & Low Latency', detail: '支持独立副音轨双 URL 主从时钟同步挂载、A-B 区间循环、精确 PTS 缩略图及双 200ms 低延迟直播预设。', detailEn: 'Secondary audio URL clock sync, A-B looping, PTS-exact seek thumbnails, and dual-200ms low-latency live presets.', iconPath: ICON_WIFI },
+      { title: '原生库与 Flutter 插件并行', titleEn: 'Native SDKs & Flutter Plugin', detail: '提供 CocoaPods、Gradle/AAR/Maven 与 thlplayer_flutter（离屏纹理 + 全平台 PiP），iOS/tvOS 下载增量约 8–11 MB。', detailEn: 'Ships via CocoaPods, Gradle/AAR/Maven, and thlplayer_flutter (Texture + native PiP) with ~8–11 MB iOS/tvOS download delta.', iconPath: ICON_MODE }
+    ]
   }
 }
 
@@ -314,7 +342,9 @@ const PLATFORM_MAP = {
   'thl-send': 'HarmonyOS NEXT · 鸿蒙原生',
   ...(!isAliyun ? { 'thl-haw': 'iOS / CarPlay · Apple TV · Android / TV · HarmonyOS NEXT · Windows · macOS' } : {}),
   'thl-dytv': 'Apple TV (tvOS 16+)',
-  'thl-remote': 'Apple TV · iOS (CoreML/MLX)'
+  'thl-remote': 'Apple TV · iOS (CoreML/MLX)',
+  'thl-webplayer': 'Apple TV · iOS / iPadOS · Android Phone / TV',
+  'thl-player': 'iOS 15+ · tvOS 15+ · macOS 12+ · Android · Flutter'
 }
 
 const PLATFORM_MAP_EN = {
@@ -325,6 +355,7 @@ const PLATFORM_MAP_EN = {
 const PUBLIC_TF_MAP = {
   'thl-browser': 'https://testflight.apple.com/join/WpRhUUyp',
   'thl-ntfs': 'https://testflight.apple.com/join/M4m7u1uJ',
+  'thl-webplayer': 'https://testflight.apple.com/join/4hp3Nz9Z',
   ...(!isAliyun ? { 'thl-haw': 'https://testflight.apple.com/join/rkvvdp7J' } : {})
 }
 

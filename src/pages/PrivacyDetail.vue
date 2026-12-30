@@ -524,6 +524,68 @@ const PRIVACY_DATA = {
       }
     ]
   },
+  'thl-webplayer': {
+    name: '糖葫芦 Reel (THL Web Player)',
+    updatedAt: '2026年12月30日',
+    contactEmail: 'support@thltv.com',
+    badges: ['纯本地运行·无需自建后端', '无广告追踪 SDK', '凭据与播放历史仅存本机'],
+    intro: '糖葫芦 Reel（THL Web Player / Ghosten Player）是一款面向私人媒体库与局域网影音播放的跨平台播放器。本应用不要求注册或登录公司账号，不托管或分发任何音视频内容资源，也不集成第三方广告追踪 SDK。',
+    sections: [
+      {
+        title: '本地凭据与数据源直连',
+        paragraphs: [
+          '您配置的 SMB、WebDAV、Emby、Jellyfin、阿里云盘、夸克网盘及 OpenList 连接信息仅保存在当前设备的本地安全存储（如 Apple Keychain 或本地受限存储）中，不会上传至我们的服务器。',
+          '所有媒体浏览、元数据刮削（TMDB / 豆瓣 / NFO / 自定义 JS 脚本）及音视频流播放请求均由您的设备直接发往您所配置的目标服务器或第三方官方服务。'
+        ]
+      },
+      {
+        title: '系统权限与本地存储说明',
+        paragraphs: [
+          '为完成局域网设备探测、手机扫码配网及本地视频文件读取，应用仅在相关功能被启用时申请必要权限。'
+        ],
+        list: [
+          { label: '本地网络权限', detail: '用于 Bonjour 发现、局域网 SMB/WebDAV 端口探测、DLNA 投屏以及同 Wi-Fi 手机扫码配网服务。' },
+          { label: '本地文件与外接存储', detail: '仅读取您主动选取的本地文件夹或外接 USB 目录，用于媒体索引与播放，支持权限持久化且不扫描无关目录。' },
+          { label: '隐私空间锁与历史记录', detail: '播放历史、断点进度、弹幕与隐私空间锁配置均保存在设备本地；可选设备间同步仅按您自主配置的渠道进行。' }
+        ]
+      },
+      {
+        title: '联系我们',
+        paragraphs: [
+          '如对本隐私政策或数据安全有任何疑问，请联系 support@thltv.com，或在 GitHub 仓库 github.com/GhostenEditor/Ghosten-Player 提交 Issue。'
+        ]
+      }
+    ]
+  },
+  'thl-player': {
+    name: 'THLPlayer 音视频播放内核',
+    updatedAt: '2026年12月30日',
+    contactEmail: 'support@thltv.com',
+    badges: ['嵌入式端侧播放内核 SDK', '无内置遥测上报', '零广告与用户追踪'],
+    intro: 'THLPlayer 是面向 iOS、tvOS、macOS、Android 与 Flutter 开发者的本地音视频解码与渲染 SDK。内核自身不包含账号体系、广告模块或行为数据上报通道，所有解封装、音视频解码、字幕渲染与缓存处理均在宿主应用所在设备本地完成。',
+    sections: [
+      {
+        title: '数据处理边界',
+        paragraphs: [
+          'THLPlayer 仅接收并处理宿主应用传入的媒体 URL、本地文件路径、外挂字幕与副音轨地址，不主动向糖葫芦工作室或武汉铭研信息技术有限公司的服务器发送任何媒体地址、设备标识符或观看记录。',
+          '当宿主应用播放网络流媒体（HTTP/HTTPS/HLS/DASH/RTSP/RTMP/UDP）时，网络请求直接由宿主设备发往对应媒体源地址；如宿主应用额外集成了统计或登录能力，其隐私义务以宿主应用自身的隐私政策为准。'
+        ]
+      },
+      {
+        title: '系统硬件与本地临时资源',
+        list: [
+          { label: '硬件编解码与渲染', detail: '在本地调用 VideoToolbox、Metal、AudioQueue / AudioUnit、MediaCodec 或 Direct3D 11 执行音视频解码与画面呈现。' },
+          { label: '内嵌字体与缩略图缓存', detail: '仅在宿主应用主动调用时于本地内存或沙盒临时目录提取 MKV 内嵌字体及生成缩略图，不外传任何文件。' }
+        ]
+      },
+      {
+        title: '联系我们',
+        paragraphs: [
+          '如对 THLPlayer SDK 的合规、开源依赖或商业支持有疑问，请联系 support@thltv.com。'
+        ]
+      }
+    ]
+  },
   ...(!isAliyun ? {
     'thl-haw': {
       name: '糖葫芦Haw',

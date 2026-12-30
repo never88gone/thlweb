@@ -478,6 +478,67 @@ export const PRIVACY_DATA_EN = {
       }
     ]
   },
+  'thl-webplayer': {
+    name: 'THL Reel (THL Web Player)',
+    updatedAt: 'December 30, 2026',
+    contactEmail: 'support@thltv.com',
+    badges: ['Local-First · No Backend Server', 'Zero Ad Trackers', 'Credentials & History Stay On-Device'],
+    intro:
+      'THL Reel (THL Web Player / Ghosten Player) is a cross-platform private cinema player. It requires no company account, hosts or distributes zero media content, and includes no third-party ad tracking SDKs.',
+    sections: [
+      {
+        title: 'Local Credentials & Direct Connections',
+        paragraphs: [
+          'Connection settings for SMB, WebDAV, Emby, Jellyfin, Aliyun Drive, Quark Drive, and OpenList are stored exclusively in local device storage (such as Apple Keychain) and are never uploaded to our servers.',
+          'Media browsing, metadata scraping (TMDB, Douban, NFO, or custom .js scrapers), and streaming requests go straight from your device to the servers you configure.'
+        ]
+      },
+      {
+        title: 'Permissions & Local Storage',
+        list: [
+          { label: 'Local Network', detail: 'Used for Bonjour discovery, LAN SMB/WebDAV port probing, DLNA casting, and the same-Wi-Fi QR credential setup helper.' },
+          { label: 'Local Folders & USB', detail: 'Reads only directories you explicitly select for media indexing and playback, without scanning unrelated files.' },
+          { label: 'Privacy Space & History', detail: 'Playback history, resume points, danmaku settings, and the privacy space lock stay on-device.' }
+        ]
+      },
+      {
+        title: 'Contact Us',
+        paragraphs: [
+          'Questions about this policy can be emailed to support@thltv.com or submitted at github.com/GhostenEditor/Ghosten-Player.'
+        ]
+      }
+    ]
+  },
+  'thl-player': {
+    name: 'THLPlayer Media Engine',
+    updatedAt: 'December 30, 2026',
+    contactEmail: 'support@thltv.com',
+    badges: ['Embedded Client-Side SDK', 'No Built-In Telemetry', 'Zero Ads or Tracking'],
+    intro:
+      'THLPlayer is a client-side media playback SDK for iOS, tvOS, macOS, Android, and Flutter developers. It contains no account system, ad SDK, or telemetry reporting channel; demuxing, decoding, subtitle rendering, and buffering run locally inside the host application.',
+    sections: [
+      {
+        title: 'Data Processing Boundary',
+        paragraphs: [
+          'THLPlayer processes only the media URLs, local file paths, external subtitles, and secondary audio URLs supplied by the host app. It never transmits URLs, device identifiers, or viewing history to THL Studio or Wuhan Mingyan Information Technology Co., Ltd.',
+          'When playing network streams, requests connect directly from the host device to the target stream origin. Any analytics or login features added by a host app remain governed by that host app’s own privacy policy.'
+        ]
+      },
+      {
+        title: 'Hardware & Temporary Resources',
+        list: [
+          { label: 'Hardware Acceleration', detail: 'Invokes VideoToolbox, Metal, AudioQueue/AudioUnit, MediaCodec, or Direct3D 11 locally for decoding and rendering.' },
+          { label: 'Embedded Fonts & Thumbnails', detail: 'MKV embedded fonts and seek thumbnails are extracted only inside local memory or the host sandbox when requested.' }
+        ]
+      },
+      {
+        title: 'Contact Us',
+        paragraphs: [
+          'For SDK compliance, open-source notices, or commercial support inquiries, contact support@thltv.com.'
+        ]
+      }
+    ]
+  },
   ...(import.meta.env.VITE_APP_PLATFORM === 'aliyun' ? {} : {
     'thl-haw': {
       name: 'THLRedLook',

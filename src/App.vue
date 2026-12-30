@@ -168,6 +168,8 @@
                 <router-link to="/app/thl-watch">{{ pick('糖葫芦修仙', 'THLCultivate') }}</router-link>
                 <router-link to="/app/thl-send">{{ pick('糖葫芦投送', 'THLSend') }}</router-link>
                 <router-link to="/app/thl-remote">{{ pick('糖葫芦遥控器', 'THLRemote') }}</router-link>
+                <router-link to="/app/thl-webplayer">{{ pick('糖葫芦 Reel', 'THL Reel') }}</router-link>
+                <router-link to="/app/thl-player">THLPlayer</router-link>
                 <router-link v-if="!isAliyun" to="/app/thl-haw">{{ pick('糖葫芦Haw', 'THLRedLook') }}</router-link>
                 <router-link v-if="!isAliyun" to="/app/thl-dytv">{{ pick('糖葫芦视界', 'THLDYTV') }}</router-link>
               </div>
@@ -189,6 +191,8 @@
               <router-link to="/privacy/thl-pdf">{{ pick('PDF隐私政策', 'THLPDF Privacy') }}</router-link>
               <router-link to="/privacy/thl-watch">{{ pick('修仙隐私政策', 'THLCultivate Privacy') }}</router-link>
               <router-link to="/privacy/thl-send">{{ pick('投送隐私政策', 'THLSend Privacy') }}</router-link>
+              <router-link to="/privacy/thl-webplayer">{{ pick('糖葫芦 Reel 隐私政策', 'THL Reel Privacy') }}</router-link>
+              <router-link to="/privacy/thl-player">{{ pick('THLPlayer 隐私政策', 'THLPlayer Privacy') }}</router-link>
               <router-link v-if="!isAliyun" to="/privacy/thl-haw">{{ pick('糖葫芦Haw 隐私政策', 'THLRedLook Privacy') }}</router-link>
               <router-link v-if="!isAliyun" to="/privacy/thl-dytv">{{ pick('视界隐私政策', 'THLDYTV Privacy') }}</router-link>
             </div>
